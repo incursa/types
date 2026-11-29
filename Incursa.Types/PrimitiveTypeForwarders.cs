@@ -25,6 +25,7 @@ using System.Runtime.CompilerServices;
 [assembly: TypeForwardedTo(typeof(Incursa.BigDecimalNonTerminatingDivisionException))]
 [assembly: TypeForwardedTo(typeof(Incursa.BigDecimalProfile))]
 [assembly: TypeForwardedTo(typeof(Incursa.BigDecimalRoundingMode))]
+[assembly: TypeForwardedTo(typeof(Incursa.CurrencyCode))]
 [assembly: TypeForwardedTo(typeof(Incursa.FastId))]
 [assembly: TypeForwardedTo(typeof(Incursa.IBvParsable<>))]
 [assembly: TypeForwardedTo(typeof(Incursa.IDecimalBackedType<>))]

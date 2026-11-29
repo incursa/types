@@ -25,6 +25,11 @@ namespace Incursa;
 [TypeConverter(typeof(CurrencyCodeTypeConverter))]
 public readonly record struct CurrencyCode : IParsable<CurrencyCode>, ISpanFormattable
 {
+    /// <summary>
+    /// Identifies the embedded currency-metadata snapshot used by this package.
+    /// </summary>
+    public const string MetadataRevision = "incursa-types-currency-metadata-1";
+
     public CurrencyCode(string code)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(code);
@@ -46,16 +51,17 @@ public readonly record struct CurrencyCode : IParsable<CurrencyCode>, ISpanForma
 
     public int MinorUnit { get; }
 
-    public override string ToString() => Code;
+    public override string ToString() => Code ?? string.Empty;
 
-    public string ToString(string? format, IFormatProvider? formatProvider) => Code;
+    public string ToString(string? format, IFormatProvider? formatProvider) => ToString();
 
     public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
     {
-        if (destination.Length >= Code.Length)
+        string code = Code ?? string.Empty;
+        if (destination.Length >= code.Length)
         {
-            Code.AsSpan().CopyTo(destination);
-            charsWritten = Code.Length;
+            code.AsSpan().CopyTo(destination);
+            charsWritten = code.Length;
             return true;
         }
 
@@ -137,7 +143,13 @@ public readonly record struct CurrencyCode : IParsable<CurrencyCode>, ISpanForma
 
         public override void Write(Utf8JsonWriter writer, CurrencyCode value, JsonSerializerOptions options)
         {
-            writer.WriteStringValue(value.ToString());
+            if (value.Code is null)
+            {
+                writer.WriteNullValue();
+                return;
+            }
+
+            writer.WriteStringValue(value.Code);
         }
     }
 }
