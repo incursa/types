@@ -338,7 +338,7 @@ public readonly partial record struct UsaState
 
     /// <summary>
     /// Matches the current enum value against all possible cases and executes the corresponding delegate.
-    /// Throws <see cref="ArgumentOutOfRangeException."/> if no match is found.
+    /// Throws <see cref="ArgumentOutOfRangeException"/> if no match is found.
     /// </summary>
     /// <param name="caseAlabama">The delegate to execute for the Alabama case.</param>
     /// <param name="caseAlaska">The delegate to execute for the Alaska case.</param>
@@ -391,7 +391,7 @@ public readonly partial record struct UsaState
     /// <param name="caseWestVirginia">The delegate to execute for the WestVirginia case.</param>
     /// <param name="caseWisconsin">The delegate to execute for the Wisconsin case.</param>
     /// <param name="caseWyoming">The delegate to execute for the Wyoming case.</param>
-    /// <exception cref="ArgumentOutOfRangeException.">Thrown when the current value is not handled by any case.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the current value is not handled by any case.</exception>
     public void Match(Action caseAlabama, Action caseAlaska, Action caseArizona, Action caseArkansas, Action caseCalifornia, Action caseColorado, Action caseConnecticut, Action caseDelaware, Action caseDistrictOfColumbia, Action caseFlorida, Action caseGeorgia, Action caseHawaii, Action caseIdaho, Action caseIllinois, Action caseIndiana, Action caseIowa, Action caseKansas, Action caseKentucky, Action caseLouisiana, Action caseMaine, Action caseMontana, Action caseNebraska, Action caseNevada, Action caseNewHampshire, Action caseNewJersey, Action caseNewMexico, Action caseNewYork, Action caseNorthCarolina, Action caseNorthDakota, Action caseOhio, Action caseOklahoma, Action caseOregon, Action caseMaryland, Action caseMassachusetts, Action caseMichigan, Action caseMinnesota, Action caseMississippi, Action caseMissouri, Action casePennsylvania, Action caseRhodeIsland, Action caseSouthCarolina, Action caseSouthDakota, Action caseTennessee, Action caseTexas, Action caseUtah, Action caseVermont, Action caseVirginia, Action caseWashington, Action caseWestVirginia, Action caseWisconsin, Action caseWyoming)
     {
         switch (Value)
@@ -556,7 +556,7 @@ public readonly partial record struct UsaState
 
     /// <summary>
     /// Matches the current enum value against all possible cases and returns the result of executing the corresponding delegate.
-    /// Throws <see cref="ArgumentOutOfRangeException."/> if no match is found.
+    /// Throws <see cref="ArgumentOutOfRangeException"/> if no match is found.
     /// </summary>
     /// <typeparam name="T">The type of the result.</typeparam>
     /// <param name="caseAlabama">The delegate to execute for the Alabama case.</param>
@@ -611,7 +611,7 @@ public readonly partial record struct UsaState
     /// <param name="caseWisconsin">The delegate to execute for the Wisconsin case.</param>
     /// <param name="caseWyoming">The delegate to execute for the Wyoming case.</param>
     /// <returns>The result of executing the matching delegate.</returns>
-    /// <exception cref="ArgumentOutOfRangeException.">Thrown when the current value is not handled by any case.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the current value is not handled by any case.</exception>
     public T Match<T>(Func<T> caseAlabama, Func<T> caseAlaska, Func<T> caseArizona, Func<T> caseArkansas, Func<T> caseCalifornia, Func<T> caseColorado, Func<T> caseConnecticut, Func<T> caseDelaware, Func<T> caseDistrictOfColumbia, Func<T> caseFlorida, Func<T> caseGeorgia, Func<T> caseHawaii, Func<T> caseIdaho, Func<T> caseIllinois, Func<T> caseIndiana, Func<T> caseIowa, Func<T> caseKansas, Func<T> caseKentucky, Func<T> caseLouisiana, Func<T> caseMaine, Func<T> caseMontana, Func<T> caseNebraska, Func<T> caseNevada, Func<T> caseNewHampshire, Func<T> caseNewJersey, Func<T> caseNewMexico, Func<T> caseNewYork, Func<T> caseNorthCarolina, Func<T> caseNorthDakota, Func<T> caseOhio, Func<T> caseOklahoma, Func<T> caseOregon, Func<T> caseMaryland, Func<T> caseMassachusetts, Func<T> caseMichigan, Func<T> caseMinnesota, Func<T> caseMississippi, Func<T> caseMissouri, Func<T> casePennsylvania, Func<T> caseRhodeIsland, Func<T> caseSouthCarolina, Func<T> caseSouthDakota, Func<T> caseTennessee, Func<T> caseTexas, Func<T> caseUtah, Func<T> caseVermont, Func<T> caseVirginia, Func<T> caseWashington, Func<T> caseWestVirginia, Func<T> caseWisconsin, Func<T> caseWyoming)
     {
         switch (Value)
