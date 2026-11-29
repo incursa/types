@@ -18,15 +18,16 @@ related:
   adrs: []
   files: []
   prs: []
-  issues:
-    - "https://app.clickup.com/t/1k5t0e20jd7"
-    - "https://app.clickup.com/t/1k5t0e20jdg"
+  issues: []
   branches:
     - users/samuelmcaravey/ty-12-currency-aware-money
 title: TY-12 currency-aware Money evolution
 ---
 
 # TASK-0012 - TY-12 currency-aware Money evolution
+
+ClickUp coordination: [TY-12](https://app.clickup.com/t/1k5t0e20jd7) and
+[FIN-06](https://app.clickup.com/t/1k5t0e20jdg).
 
 ## Summary
 
