@@ -29,7 +29,7 @@ permissions:
 jobs:
   version:
     if: ${{ inputs.unlist_legacy_versions != true }}
-    uses: incursa/.github/.github/workflows/dotnet-api-version.yml@1e3bc41980717243f145b25d69255a6bcfbdced1
+    uses: incursa/.github/.github/workflows/dotnet-api-version.yml@c5704d39344d195069ceb4c4105d248b09d051da
     with:
       projects_root: .
       first_release_version: 2.0.0
