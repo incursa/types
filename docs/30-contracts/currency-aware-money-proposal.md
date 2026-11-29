@@ -1,6 +1,6 @@
 ---
 workbench:
-  type: contract
+  type: spec
   workItems:
     - TASK-0012
   codeRefs:

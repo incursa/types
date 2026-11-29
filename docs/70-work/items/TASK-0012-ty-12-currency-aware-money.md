@@ -1,7 +1,7 @@
 ---
 id: TASK-0012
 type: task
-status: active
+status: in-progress
 priority: high
 owner: platform
 created: 2026-11-29
