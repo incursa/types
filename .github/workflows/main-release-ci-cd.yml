@@ -12,11 +12,6 @@ on:
         description: Optional explicit stable SemVer; must satisfy the calculated API bump
         required: false
         type: string
-      unlist_legacy_versions:
-        description: Unlist all four-part 2026 date versions after 2.0.0 is public
-        required: false
-        default: false
-        type: boolean
 
 concurrency:
   group: types-release-${{ github.ref }}
@@ -28,7 +23,6 @@ permissions:
 
 jobs:
   version:
-    if: ${{ inputs.unlist_legacy_versions != true }}
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
@@ -57,7 +51,6 @@ jobs:
             -SummaryPath $env:GITHUB_STEP_SUMMARY
 
   validate:
-    if: ${{ inputs.unlist_legacy_versions != true }}
     needs: version
     runs-on: ubuntu-latest
     outputs:
@@ -140,7 +133,7 @@ jobs:
           if-no-files-found: error
 
   publish_nuget_org:
-    if: github.ref == 'refs/heads/main' && inputs.unlist_legacy_versions != true
+    if: github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -215,7 +208,7 @@ jobs:
           set -euo pipefail
           for id in incursa.types incursa.types.primitives; do
             found=false
-            for attempt in 1 2 3 4 5 6; do
+            for attempt in {1..60}; do
               if curl --silent --show-error --fail "https://api.nuget.org/v3-flatcontainer/$id/index.json" |
                 jq -e --arg version "$PACKAGE_VERSION" '.versions[]? | select(ascii_downcase == ($version | ascii_downcase))' >/dev/null; then
                 found=true
@@ -227,7 +220,7 @@ jobs:
           done
 
   tag_release:
-    if: github.ref == 'refs/heads/main' && inputs.unlist_legacy_versions != true
+    if: github.ref == 'refs/heads/main'
     needs: [validate, publish_nuget_org]
     runs-on: ubuntu-latest
     permissions:
@@ -253,58 +246,3 @@ jobs:
           git tag -a "$tag" -m "Release $tag" "$GITHUB_SHA"
           git push origin "refs/tags/$tag"
 
-  unlist_legacy_versions:
-    needs: [validate, publish_nuget_org, tag_release]
-    if: >-
-      always() &&
-      (
-        (github.event_name == 'workflow_dispatch' && inputs.unlist_legacy_versions) ||
-        (
-          github.ref == 'refs/heads/main' &&
-          needs.validate.result == 'success' &&
-          needs.publish_nuget_org.result == 'success' &&
-          needs.tag_release.result == 'success' &&
-          needs.validate.outputs.package_version == '2.0.0'
-        )
-      )
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - name: Require the semantic baseline on nuget.org
-        shell: bash
-        run: |
-          set -euo pipefail
-          for id in incursa.types incursa.types.primitives; do
-            curl --silent --show-error --fail "https://api.nuget.org/v3-flatcontainer/$id/index.json" |
-              jq -e '.versions[]? | select(ascii_downcase == "2.0.0")' >/dev/null || {
-                echo "$id 2.0.0 must be public before legacy versions can be unlisted." >&2
-                exit 1
-              }
-          done
-
-      - name: Request short-lived nuget.org API key
-        id: nuget_login
-        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841
-        with:
-          user: McAravey
-
-      - name: Unlist four-part date versions
-        shell: bash
-        env:
-          NUGET_API_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
-        run: |
-          set -euo pipefail
-          for id in Incursa.Types Incursa.Types.Primitives; do
-            lower_id="$(tr '[:upper:]' '[:lower:]' <<<"$id")"
-            versions="$(curl --silent --show-error --fail "https://api.nuget.org/v3-flatcontainer/$lower_id/index.json" |
-              jq -r '.versions[] | select(test("^2026\\.[0-9]+\\.[0-9]+\\.[0-9]+$"))')"
-            [ -n "$versions" ] || { echo "No legacy date versions found for $id."; continue; }
-            while read -r version; do
-              dotnet nuget delete "$id" "$version" \
-                --source https://api.nuget.org/v3/index.json \
-                --api-key "$NUGET_API_KEY" \
-                --non-interactive
-            done <<<"$versions"
-          done
