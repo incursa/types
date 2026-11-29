@@ -65,6 +65,13 @@ This document provides quick guidance for the most commonly used value objects. 
 * `TryParse` now returns `false` for invalid input (no silent acceptance).
 * Useful for human-friendly invite codes, confirmation tokens, and feature flags.
 
+## AclKey
+* Represents a case-sensitive ACL key in the form `acl:v{positive-integer}:org:{organization}:actor:{actor}:res:{resource-path}`.
+* Organization and actor identifiers contain 1–128 ASCII letters, digits, periods, underscores, or hyphens.
+* Resource paths contain one or more slash-separated segments; each segment contains one or more colon-separated atoms using the same 1–128-character alphabet.
+* `TryParse` returns `false` for malformed values, while `Parse` throws `ArgumentOutOfRangeException` through the generated value-object contract.
+* Use it to validate and preserve ACL key identity; the type does not authorize access or interpret the resource hierarchy.
+
 ## BvFile
 * In-memory file payload storing `BinaryData`, file name, and MIME type.
 * Factory helpers for base64 strings and filesystem paths (MIME inferred by `MimeKit`).
