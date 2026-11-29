@@ -14,9 +14,9 @@ related:
   specs:
     - /docs/spec/types/Money.md
     - /docs/spec/types/CurrencyCode.md
-  adrs: []
-  files:
     - /docs/30-contracts/currency-aware-money-proposal.md
+  adrs: []
+  files: []
   prs: []
   issues:
     - "https://app.clickup.com/t/1k5t0e20jd7"
