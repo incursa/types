@@ -1,231 +1,310 @@
-name: "Main/Release CI/CD"
+name: Build and publish public packages
+
 on:
+  pull_request:
   push:
     branches:
-      - "main"
-      - "release/**"
+      - main
+      - release/**
+  workflow_dispatch:
+    inputs:
+      package_version:
+        description: Optional explicit stable SemVer; must satisfy the calculated API bump
+        required: false
+        type: string
+      unlist_legacy_versions:
+        description: Unlist all four-part 2026 date versions after 2.0.0 is public
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: types-release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  actions: read
 
 jobs:
-  build:
-    name: Main/Release - Build, Test, and Scan
+  version:
+    if: ${{ inputs.unlist_legacy_versions != true }}
     runs-on: ubuntu-latest
     outputs:
-      semver: ${{ steps.git_version.outputs.semVer }}
-      tests_passed: ${{ steps.test_metrics.outputs.tests_passed }}
-      tests_failed: ${{ steps.test_metrics.outputs.tests_failed }}
-      tests_skipped: ${{ steps.test_metrics.outputs.tests_skipped }}
-      tests_status: ${{ steps.test_metrics.outputs.tests_status }}
-      package_count: ${{ steps.package_metrics.outputs.package_count }}
-      package_status: ${{ steps.package_metrics.outputs.package_status }}
-      package_versions: ${{ steps.package_metrics.outputs.package_versions }}
+      version: ${{ steps.version.outputs.version }}
+      required_bump: ${{ steps.version.outputs.required_bump }}
+      change_kind: ${{ steps.version.outputs.change_kind }}
+      baseline_tag: ${{ steps.version.outputs.baseline_tag }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - name: Check out source and release history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Set-up dotnet
-        uses: actions/setup-dotnet@v4
+      - name: Resolve stable version from effective public API
+        id: version
+        shell: pwsh
+        env:
+          REQUESTED_VERSION: ${{ inputs.package_version || '' }}
+        run: |
+          ./eng/Resolve-DotNetApiVersion.ps1 `
+            -Repository $env:GITHUB_WORKSPACE `
+            -ProjectsRoot . `
+            -FirstReleaseVersion 2.0.0 `
+            -RequestedVersion $env:REQUESTED_VERSION `
+            -GitHubOutput $env:GITHUB_OUTPUT `
+            -SummaryPath $env:GITHUB_STEP_SUMMARY
+
+  validate:
+    if: ${{ inputs.unlist_legacy_versions != true }}
+    needs: version
+    runs-on: ubuntu-latest
+    outputs:
+      package_version: ${{ needs.version.outputs.version }}
+      artifact_name: types-packages-${{ needs.version.outputs.version }}
+    steps:
+      - name: Check out source and release history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
         with:
           global-json-file: global.json
 
-      - name: Cache NuGet
-        uses: actions/cache@v4
-        with:
-          path: ~/.nuget/packages
-          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
-          restore-keys: |
-            nuget-${{ runner.os }}-
-
-      - name: Install PowerShell
-        uses: PSModule/install-powershell@v1
-
-      - name: Determine Version
-        id: git_version
-        shell: pwsh
-        run: |
-          $now = [System.DateTime]::UtcNow
-          $revision = $now.Hour * 60 + $now.Minute
-          $baseVersion = "$($now.Year).$($now.Month).$($now.Day).$revision"
-          $version = $baseVersion
-
-          try {
-            $branchName = (git rev-parse --abbrev-ref HEAD).Trim()
-            Write-Host "Branch name: $branchName"
-            $mainBranches = @("main", "master")
-
-            if ($branchName -and ($mainBranches -notcontains $branchName.ToLowerInvariant())) {
-              $safeBranch = $branchName -replace '[^A-Za-z0-9-]', '-'
-              $version = "$baseVersion-$safeBranch"
-            }
-          } catch {
-            Write-Warning "Could not determine git branch. Using base version."
-          }
-
-          Write-Host "Calculated Version: $version"
-          echo "semVer=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-
-      - name: Restore dependencies
+      - name: Restore
         run: dotnet restore Incursa.Core.slnx
 
-      - name: Restore tools
+      - name: Restore repository tools
         run: dotnet tool restore
 
-      - name: Build solution
-        run: dotnet build Incursa.Core.slnx --no-restore --configuration Release -p:Version=${{ steps.git_version.outputs.semVer }}
+      - name: Build with public API analyzers
+        run: dotnet build Incursa.Core.slnx --configuration Release --no-restore --warnaserror -p:Version=${{ needs.version.outputs.version }} -p:ContinuousIntegrationBuild=true
 
-      - name: Run Tests
-        run: dotnet test Incursa.Core.slnx --no-build --configuration Release --results-directory ./TestResults --logger "trx;LogFileName=main-release-tests.trx"
+      - name: Test
+        run: dotnet test Incursa.Core.slnx --configuration Release --no-build
 
-      - name: Collect test metrics
-        id: test_metrics
-        if: always()
-        shell: bash
+      - name: Pack and validate packages
+        shell: pwsh
         run: |
-          trx_file="$(find TestResults -name main-release-tests.trx | head -n1 || true)"
-          if [[ -z "$trx_file" ]]; then trx_file="missing.trx"; fi
-          bash scripts/ci/collect-test-metrics.sh "$trx_file" artifacts/ci-metrics/main-release/test.json "$GITHUB_OUTPUT"
+          dotnet pack Incursa.Core.slnx `
+            --configuration Release `
+            --no-build `
+            --output artifacts/packages `
+            -p:PackageVersion=${{ needs.version.outputs.version }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Pack NuGet packages
-        run: dotnet pack Incursa.Core.slnx --configuration Release --output ./nupkgs -p:PackageVersion=${{ steps.git_version.outputs.semVer }}
+          $expected = @('Incursa.Types', 'Incursa.Types.Primitives')
+          $packages = @(Get-ChildItem artifacts/packages -Filter *.nupkg -File |
+            Where-Object Name -NotLike '*.symbols.nupkg')
+          if ($packages.Count -ne $expected.Count) {
+            throw "Expected $($expected.Count) packages; found $($packages.Count)."
+          }
+          foreach ($id in $expected) {
+            if (-not ($packages.Name -contains "$id.${{ needs.version.outputs.version }}.nupkg")) {
+              throw "Package '$id' was not produced at the resolved version."
+            }
+          }
 
-      - name: Collect package metrics
-        id: package_metrics
-        if: always()
-        shell: bash
+          ./scripts/verify-primitives-package.ps1 -PackageDirectory artifacts/packages
+          ./scripts/verify-package-compatibility.ps1 -PackageDirectory artifacts/packages
+
+      - name: Create immutable release manifest
+        shell: pwsh
+        env:
+          PACKAGE_VERSION: ${{ needs.version.outputs.version }}
+          REQUIRED_BUMP: ${{ needs.version.outputs.required_bump }}
+          CHANGE_KIND: ${{ needs.version.outputs.change_kind }}
+          BASELINE_TAG: ${{ needs.version.outputs.baseline_tag }}
         run: |
-          bash scripts/ci/collect-package-metrics.sh nupkgs artifacts/ci-metrics/main-release/packages.json "$GITHUB_OUTPUT"
+          ./eng/New-NuGetReleaseManifest.ps1 `
+            -PackageDirectory artifacts/packages `
+            -Version $env:PACKAGE_VERSION `
+            -SourceRepository $env:GITHUB_REPOSITORY `
+            -SourceCommitSha $env:GITHUB_SHA `
+            -RequiredBump $env:REQUIRED_BUMP `
+            -ChangeKind $env:CHANGE_KIND `
+            -BaselineTag $env:BASELINE_TAG
 
-      - name: Upload package artifact
-        if: always()
-        uses: actions/upload-artifact@v4
+      - name: Upload immutable packages
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: nupkgs
-          path: ./nupkgs/*.nupkg
-
-      - name: Upload main/release metrics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: main-release-ci-metrics
-          path: artifacts/ci-metrics/main-release
+          name: types-packages-${{ needs.version.outputs.version }}
+          path: |
+            artifacts/packages/*.nupkg
+            !artifacts/packages/*.snupkg
+            artifacts/packages/release-manifest.json
+          if-no-files-found: error
 
   publish_nuget_org:
-    needs: build
+    if: github.ref == 'refs/heads/main' && inputs.unlist_legacy_versions != true
+    needs: validate
     runs-on: ubuntu-latest
-    if: ${{ !contains(github.ref_name, '-') }}
     permissions:
       actions: read
       contents: read
       id-token: write
-    outputs:
-      publish_status: ${{ steps.publish_status.outputs.publish_status }}
-      publish_target: ${{ steps.publish_status.outputs.publish_target }}
-      publish_count: ${{ steps.publish_status.outputs.publish_count }}
     steps:
-      - uses: actions/download-artifact@v4
+      - name: Download immutable packages
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: nupkgs
-          path: out
-      - name: Request short-lived NuGet.org API key
+          name: ${{ needs.validate.outputs.artifact_name }}
+          path: release
+
+      - name: Validate release manifest and package allowlist
+        shell: pwsh
+        env:
+          EXPECTED_VERSION: ${{ needs.validate.outputs.package_version }}
+        run: |
+          $manifest = Get-Content release/release-manifest.json -Raw | ConvertFrom-Json
+          if ($manifest.sourceRepository -ne $env:GITHUB_REPOSITORY -or
+              $manifest.sourceCommitSha -ne $env:GITHUB_SHA -or
+              $manifest.releaseVersion -ne $env:EXPECTED_VERSION) {
+            throw 'Release manifest does not match this source revision and version.'
+          }
+          $expectedIds = @('Incursa.Types', 'Incursa.Types.Primitives')
+          $actualIds = @($manifest.artifacts.metadata.packageId | Sort-Object)
+          if (($actualIds -join ',') -ne (($expectedIds | Sort-Object) -join ',')) {
+            throw "Unexpected public package allowlist: $($actualIds -join ', ')."
+          }
+          foreach ($artifact in $manifest.artifacts) {
+            $path = Join-Path release $artifact.file
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing $path." }
+            $hash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($hash -ne $artifact.sha256) { throw "Hash mismatch for $path." }
+          }
+
+      - name: Reject an existing public version
+        shell: bash
+        env:
+          PACKAGE_VERSION: ${{ needs.validate.outputs.package_version }}
+        run: |
+          set -euo pipefail
+          for id in incursa.types incursa.types.primitives; do
+            if curl --silent --show-error --fail "https://api.nuget.org/v3-flatcontainer/$id/index.json" |
+              jq -e --arg version "$PACKAGE_VERSION" '.versions[]? | select(ascii_downcase == ($version | ascii_downcase))' >/dev/null; then
+              echo "$id $PACKAGE_VERSION already exists on nuget.org." >&2
+              exit 1
+            fi
+          done
+
+      - name: Request short-lived nuget.org API key
         id: nuget_login
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841
         with:
           user: McAravey
-      - name: Push to nuget.org
-        run: dotnet nuget push "out/*.nupkg" --api-key "${{ steps.nuget_login.outputs.NUGET_API_KEY }}" --source "https://api.nuget.org/v3/index.json" --skip-duplicate
-      - name: Export publish metrics
-        id: publish_status
-        if: always()
-        shell: bash
-        run: |
-          count="$(find out -name '*.nupkg' | wc -l | tr -d ' ')"
-          echo "publish_status=✅" >> "$GITHUB_OUTPUT"
-          echo "publish_target=nuget.org" >> "$GITHUB_OUTPUT"
-          echo "publish_count=${count:-0}" >> "$GITHUB_OUTPUT"
 
-  report:
-    name: Main/Release CI Report
-    runs-on: ubuntu-latest
-    if: always()
-    needs: [build, publish_nuget_org]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Render main/release summary
+      - name: Publish exact packages to nuget.org
         shell: bash
         env:
-          BUILD_RESULT: ${{ needs.build.result }}
-          PUBLISH_RESULT: ${{ needs.publish_nuget_org.result }}
-          TESTS_PASSED: ${{ needs.build.outputs.tests_passed }}
-          TESTS_FAILED: ${{ needs.build.outputs.tests_failed }}
-          TESTS_SKIPPED: ${{ needs.build.outputs.tests_skipped }}
-          TESTS_STATUS: ${{ needs.build.outputs.tests_status }}
-          PACKAGE_COUNT: ${{ needs.build.outputs.package_count }}
-          PACKAGE_STATUS: ${{ needs.build.outputs.package_status }}
-          PACKAGE_VERSIONS: ${{ needs.build.outputs.package_versions }}
-          SEMVER: ${{ needs.build.outputs.semver }}
-          PUBLISH_STATUS: ${{ needs.publish_nuget_org.outputs.publish_status }}
-          PUBLISH_TARGET: ${{ needs.publish_nuget_org.outputs.publish_target }}
-          PUBLISH_COUNT: ${{ needs.publish_nuget_org.outputs.publish_count }}
+          NUGET_API_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
         run: |
-          build_status="✅"
-          if [[ "$BUILD_RESULT" != "success" ]]; then build_status="❌"; fi
+          set -euo pipefail
+          jq -r '.artifacts[].file' release/release-manifest.json | while read -r package; do
+            dotnet nuget push "release/$package" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --no-symbols
+          done
 
-          test_status="${TESTS_STATUS:-❌}"
-          if [[ "${TESTS_FAILED:-0}" != "0" ]]; then test_status="❌"; fi
+      - name: Verify public versions
+        shell: bash
+        env:
+          PACKAGE_VERSION: ${{ needs.validate.outputs.package_version }}
+        run: |
+          set -euo pipefail
+          for id in incursa.types incursa.types.primitives; do
+            found=false
+            for attempt in 1 2 3 4 5 6; do
+              if curl --silent --show-error --fail "https://api.nuget.org/v3-flatcontainer/$id/index.json" |
+                jq -e --arg version "$PACKAGE_VERSION" '.versions[]? | select(ascii_downcase == ($version | ascii_downcase))' >/dev/null; then
+                found=true
+                break
+              fi
+              sleep 10
+            done
+            [ "$found" = true ] || { echo "$id $PACKAGE_VERSION is not visible on nuget.org." >&2; exit 1; }
+          done
 
-          package_status="${PACKAGE_STATUS:-❌}"
-          publish_status="⚠️"
-          publish_metric="skipped"
-          publish_threshold="stable releases"
-          publish_notes="job skipped by branch condition"
-          if [[ "$PUBLISH_RESULT" == "success" ]]; then
-            publish_status="${PUBLISH_STATUS:-✅}"
-            publish_metric="${PUBLISH_COUNT:-0} package(s)"
-            publish_threshold=">= 1 when publish runs"
-            publish_notes="${PUBLISH_TARGET:-nuget.org}"
-          elif [[ "$PUBLISH_RESULT" == "failure" ]]; then
-            publish_status="❌"
-            publish_metric="publish failed"
-            publish_notes="check publish_nuget_org logs"
+  tag_release:
+    if: github.ref == 'refs/heads/main' && inputs.unlist_legacy_versions != true
+    needs: [validate, publish_nuget_org]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+
+      - name: Tag the published source
+        shell: bash
+        env:
+          PACKAGE_VERSION: ${{ needs.validate.outputs.package_version }}
+        run: |
+          set -euo pipefail
+          tag="v$PACKAGE_VERSION"
+          if git rev-parse --verify "refs/tags/$tag" >/dev/null 2>&1; then
+            test "$(git rev-list -n 1 "$tag")" = "$GITHUB_SHA"
+            exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$tag" -m "Release $tag" "$GITHUB_SHA"
+          git push origin "refs/tags/$tag"
 
-          overall="✅ Passed"
-          if [[ "$build_status" != "✅" || "$test_status" != "✅" || "$package_status" != "✅" ]]; then
-            overall="❌ Failed"
-          fi
-          if [[ "$PUBLISH_RESULT" == "failure" ]]; then overall="❌ Failed"; fi
+  unlist_legacy_versions:
+    needs: [validate, publish_nuget_org, tag_release]
+    if: >-
+      always() &&
+      (
+        (github.event_name == 'workflow_dispatch' && inputs.unlist_legacy_versions) ||
+        (
+          github.ref == 'refs/heads/main' &&
+          needs.validate.result == 'success' &&
+          needs.publish_nuget_org.result == 'success' &&
+          needs.tag_release.result == 'success' &&
+          needs.validate.outputs.package_version == '2.0.0'
+        )
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Require the semantic baseline on nuget.org
+        shell: bash
+        run: |
+          set -euo pipefail
+          for id in incursa.types incursa.types.primitives; do
+            curl --silent --show-error --fail "https://api.nuget.org/v3-flatcontainer/$id/index.json" |
+              jq -e '.versions[]? | select(ascii_downcase == "2.0.0")' >/dev/null || {
+                echo "$id 2.0.0 must be public before legacy versions can be unlisted." >&2
+                exit 1
+              }
+          done
 
-          reporting_status="✅"
-          reporting_notes="all expected metrics captured"
-          if [[ -z "${TESTS_PASSED:-}" || -z "${TESTS_FAILED:-}" || -z "${PACKAGE_COUNT:-}" ]]; then
-            reporting_status="⚠️"
-            reporting_notes="some metrics unavailable; inspect main-release-ci-metrics artifact"
-          fi
+      - name: Request short-lived nuget.org API key
+        id: nuget_login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841
+        with:
+          user: McAravey
 
-          gate_rows=""
-          gate_rows+="| Build | ${build_status} | ${BUILD_RESULT} | success | Version ${SEMVER:-unknown} |\n"
-          gate_rows+="| 🧪 Tests | ${test_status} | ${TESTS_PASSED:-0} pass / ${TESTS_FAILED:-0} fail / ${TESTS_SKIPPED:-0} skipped | 0 fails | Unit tests |\n"
-          gate_rows+="| 📦 Packaging | ${package_status} | ${PACKAGE_COUNT:-0} packages | >= 1 | ${PACKAGE_VERSIONS:-metrics missing} |\n"
-          gate_rows+="| 🚀 Publish | ${publish_status} | ${publish_metric} | ${publish_threshold} | ${publish_notes} |\n"
-          gate_rows+="| 📝 Reporting Metrics | ${reporting_status} | metric extraction | best-effort | ${reporting_notes} |"
-
-          artifact_rows="- \`nupkgs\` (built package artifacts)\n- \`main-release-ci-metrics\` (test/package JSON)"
-
-          actions=""
-          if [[ "$overall" != "✅ Passed" ]]; then
-            actions="- Open the failing job logs.\n- Inspect \`main-release-ci-metrics\` for extracted values."
-          fi
-
-          SUMMARY_TITLE="Main/Release CI Summary" \
-          SUMMARY_RESULT="$overall" \
-          SUMMARY_GATE_ROWS="$gate_rows" \
-          SUMMARY_ARTIFACT_ROWS="$artifact_rows" \
-          SUMMARY_ACTIONS="$actions" \
-          bash scripts/ci/render-workflow-summary.sh
+      - name: Unlist four-part date versions
+        shell: bash
+        env:
+          NUGET_API_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
+        run: |
+          set -euo pipefail
+          for id in Incursa.Types Incursa.Types.Primitives; do
+            lower_id="$(tr '[:upper:]' '[:lower:]' <<<"$id")"
+            versions="$(curl --silent --show-error --fail "https://api.nuget.org/v3-flatcontainer/$lower_id/index.json" |
+              jq -r '.versions[] | select(test("^2026\\.[0-9]+\\.[0-9]+\\.[0-9]+$"))')"
+            [ -n "$versions" ] || { echo "No legacy date versions found for $id."; continue; }
+            while read -r version; do
+              dotnet nuget delete "$id" "$version" \
+                --source https://api.nuget.org/v3/index.json \
+                --api-key "$NUGET_API_KEY" \
+                --non-interactive
+            done <<<"$versions"
+          done
