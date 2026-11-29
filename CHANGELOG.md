@@ -5,6 +5,7 @@ All notable changes to this project are documented in this file.
 ## [Unreleased]
 
 ### Added
+- `AclKey`, a source-generated value object for validated, versioned ACL keys with organization, actor, and hierarchical resource-path components.
 - Regression hardening test suite covering strict parsing, boundary semantics, deterministic recurring windows, default-value safety, converter failure behavior, and invariant numeric serialization.
 - Spec-driven low-coverage test suite for `CountryCode`, `CurrencyCode`, `IpAddress`, `PhoneNumber`, `ShortCode`, and `UsaState` covering parse/tryparse, formatting, converter, and serialization contracts.
 - Wave-1 hardening test suite for `JsonContext`, `MonthOnly`, `BvFile`, `EmailAddress`, `EncryptedString`, `TimeZoneId`, `Url`, `Percentage`, and `MoneyExtensions`.

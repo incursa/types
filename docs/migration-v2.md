@@ -7,8 +7,7 @@ workbench:
     - TASK-0009
     - TASK-0010
   codeRefs: []
-  pathHistory:
-    - "C:/docs/migration-v2.md"
+  pathHistory: []
   path: /docs/migration-v2.md
 ---
 

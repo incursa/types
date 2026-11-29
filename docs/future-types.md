@@ -3,8 +3,7 @@ workbench:
   type: doc
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/future-types.md"
+  pathHistory: []
   path: /docs/future-types.md
 ---
 

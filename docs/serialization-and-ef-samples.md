@@ -3,8 +3,7 @@ workbench:
   type: doc
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/serialization-and-ef-samples.md"
+  pathHistory: []
   path: /docs/serialization-and-ef-samples.md
 ---
 

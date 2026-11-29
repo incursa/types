@@ -6,8 +6,7 @@ workbench:
   codeRefs:
     - benchmarks/Incursa.Types.BigDecimal.Benchmarks/Program.cs
   path: /docs/60-tracking/bigdecimal-baseline-benchmark-2026-11-27.md
-  pathHistory:
-    - "C:/docs/60-tracking/bigdecimal-baseline-benchmark-2026-11-27.md"
+  pathHistory: []
 ---
 
 # BigDecimal baseline benchmark 2026-11-27

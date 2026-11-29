@@ -5,14 +5,15 @@ workbench:
     - TASK-0001
     - TASK-0002
   codeRefs: []
-  pathHistory:
-    - "C:/docs/spec/README.md"
+  pathHistory: []
   path: /docs/spec/README.md
 ---
 
 # Behavioral Specification Guide
 
-This directory is the source of truth for expected behavior of public concrete types in `Incursa.Types`.
+The native structured specifications in the SpecAttest `incursa-types` project
+are the normative source of truth. This directory is a reviewable repository
+mirror and implementation aid for expected behavior of public concrete types.
 
 ## Purpose
 
@@ -24,7 +25,8 @@ Specifications define:
 - converter and serialization behavior
 - compatibility decisions when behavior changes are proposed
 
-Tests must validate these specs. Tests are not the source of truth.
+Repository specs and tests must trace to the stable native requirement IDs.
+Neither Markdown nor passing tests substitute for normative SpecAttest records.
 
 ## Required files
 
@@ -40,7 +42,8 @@ Each type spec should declare status:
 
 ## Change workflow
 
-1. Update or add spec first.
-2. Record compatibility decision if behavior changes from existing runtime behavior.
-3. Update tests and traceability mapping.
-4. Merge only when spec + tests + traceability are all present.
+1. Create or revise the native SpecAttest requirement first, preserving stable identity and revision history.
+2. Update or add the repository mirror.
+3. Record a compatibility decision if behavior changes from existing runtime behavior.
+4. Update tests and traceability mapping.
+5. Merge only when native requirements, repository mirror, tests, and traceability are all present.

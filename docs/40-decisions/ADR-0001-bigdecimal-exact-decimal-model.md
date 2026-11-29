@@ -7,8 +7,7 @@ workbench:
     - TASK-0007
   codeRefs: []
   path: /docs/40-decisions/ADR-0001-bigdecimal-exact-decimal-model.md
-  pathHistory:
-    - "C:/docs/40-decisions/ADR-0001-bigdecimal-exact-decimal-model.md"
+  pathHistory: []
 ---
 
 # BigDecimal exact decimal model and arithmetic policy

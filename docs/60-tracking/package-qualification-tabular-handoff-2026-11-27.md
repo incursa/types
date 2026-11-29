@@ -6,8 +6,7 @@ workbench:
   codeRefs:
     - scripts/verify-package-compatibility.ps1
   path: /docs/60-tracking/package-qualification-tabular-handoff-2026-11-27.md
-  pathHistory:
-    - "C:/docs/60-tracking/package-qualification-tabular-handoff-2026-11-27.md"
+  pathHistory: []
 ---
 
 # Package qualification and Tabular handoff 2026-11-27

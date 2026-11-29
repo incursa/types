@@ -75,8 +75,8 @@ Console.WriteLine(maybeEmail.GetValueOrDefault("no-email@example.com"));
 # restore and run analyzers/tests
 dotnet test
 
-# enforce coverage thresholds locally (line+branch >= 85%)
-dotnet test Incursa.Core.slnx -c Release /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura /p:Threshold=85 /p:ThresholdType=line,branch /p:ThresholdStat=total
+# enforce the current CI coverage thresholds locally (line >= 65%, branch >= 50%)
+dotnet test Incursa.Core.slnx -c Release /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura /p:Threshold=65%2c50 /p:ThresholdType=line%2cbranch /p:ThresholdStat=total
 
 # build the library only
 dotnet build Incursa.Types/Incursa.Types.csproj
@@ -85,8 +85,11 @@ dotnet build Incursa.Types/Incursa.Types.csproj
 dotnet format --verify-no-changes
 
 # run mutation tests (same gate strategy used in CI)
-dotnet tool install --tool-path .tools dotnet-stryker --version 4.9.0
-./.tools/dotnet-stryker -p Incursa.Types/Incursa.Types.csproj -tp Incursa.Types.Tests/Incursa.Types.Tests.csproj -l Basic -b 70 --threshold-low 70 --threshold-high 85
+dotnet tool install --tool-path .tools dotnet-stryker --version 5.1.0
+Push-Location Incursa.Types.Tests
+../.tools/dotnet-stryker -p Incursa.Types.Primitives.csproj -l Basic -L -m "**/Money.cs" -m "**/Percentage.cs" -b 35 --threshold-low 35 --threshold-high 55 --break-on-initial-test-failure
+../.tools/dotnet-stryker -p Incursa.Types.csproj -l Basic -L -m "**/JsonContext.cs" -m "**/MonthOnly.cs" -m "**/TimeZoneId.cs" -b 35 --threshold-low 35 --threshold-high 55 --break-on-initial-test-failure
+Pop-Location
 ```
 
 ## Tooling and style
@@ -96,8 +99,9 @@ dotnet tool install --tool-path .tools dotnet-stryker --version 4.9.0
   * formatting/analyzers
   * deterministic build/pack reproducibility checks
   * unit tests
-  * coverage threshold (`line` + `branch` >= 85%)
-  * mutation threshold (Stryker `break-at` 70%)
+  * coverage thresholds (line >= 65%, branch >= 50%)
+  * mutation thresholds (Stryker `break-at` 35%, low 35%, high 55%)
+* The staged path toward 85% line and 85% branch coverage is documented in [`docs/coverage-ratchet-plan.md`](docs/coverage-ratchet-plan.md); 85/85 is not the current gate.
 * Enable XML documentation on public APIs. When adding new types, include `<summary>` and parameter remarks so reference docs stay complete.
 * Use `dotnet pack Incursa.Types/Incursa.Types.csproj -p:ContinuousIntegrationBuild=true -o ./artifacts` to validate the NuGet package layout locally. Packages are generated on build because `GeneratePackageOnBuild` is enabled.
 
@@ -113,6 +117,7 @@ dotnet tool install --tool-path .tools dotnet-stryker --version 4.9.0
 * **Period** – ISO 8601 time interval composed of a start and `Duration`; uses half-open semantics `[start, end)`.
 * **RecurringPeriod** – Cron expression wrapper that materializes deterministic `Period` windows from the provided reference time.
 * **ShortCode** – validated uppercase Crockford-style code value object with strict parse behavior.
+* **AclKey** – case-sensitive, versioned ACL resource key with validated organization, actor, and hierarchical resource-path grammar.
 * **VirtualPath** – Directory separator-aware virtual path with JSON converter and System.IO helpers.
 * **BvFile** – In-memory file payload with MIME inference and base64/path factories.
 * **Maybe<T>** – Lightweight option monad with LINQ-like combinators.

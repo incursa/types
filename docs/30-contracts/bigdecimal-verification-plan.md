@@ -7,8 +7,7 @@ workbench:
     - TASK-0007
   codeRefs: []
   path: /docs/30-contracts/bigdecimal-verification-plan.md
-  pathHistory:
-    - "C:/docs/30-contracts/bigdecimal-verification-plan.md"
+  pathHistory: []
 ---
 
 # BigDecimal golden vectors and benchmark plan
