@@ -29,11 +29,32 @@ permissions:
 jobs:
   version:
     if: ${{ inputs.unlist_legacy_versions != true }}
-    uses: incursa/.github/.github/workflows/dotnet-api-version.yml@c5704d39344d195069ceb4c4105d248b09d051da
-    with:
-      projects_root: .
-      first_release_version: 2.0.0
-      requested_version: ${{ inputs.package_version || '' }}
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      required_bump: ${{ steps.version.outputs.required_bump }}
+      change_kind: ${{ steps.version.outputs.change_kind }}
+      baseline_tag: ${{ steps.version.outputs.baseline_tag }}
+    steps:
+      - name: Check out source and release history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Resolve stable version from effective public API
+        id: version
+        shell: pwsh
+        env:
+          REQUESTED_VERSION: ${{ inputs.package_version || '' }}
+        run: |
+          ./eng/Resolve-DotNetApiVersion.ps1 `
+            -Repository $env:GITHUB_WORKSPACE `
+            -ProjectsRoot . `
+            -FirstReleaseVersion 2.0.0 `
+            -RequestedVersion $env:REQUESTED_VERSION `
+            -GitHubOutput $env:GITHUB_OUTPUT `
+            -SummaryPath $env:GITHUB_STEP_SUMMARY
 
   validate:
     if: ${{ inputs.unlist_legacy_versions != true }}
