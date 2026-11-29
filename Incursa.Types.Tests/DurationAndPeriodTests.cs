@@ -60,9 +60,11 @@ public class DurationAndPeriodTests
         var cron = CronExpression.Parse("0 0 * * *"); // daily UTC midnight
         var recurring = new RecurringPeriod(cron);
 
-        var window = recurring.GetPeriod(DateTime.UtcNow);
+        var reference = new DateTime(2025, 3, 15, 10, 30, 0, DateTimeKind.Utc);
 
-        Assert.NotEqual(default, window);
-        Assert.True(window.EndExclusive > window.StartInclusive);
+        var window = recurring.GetPeriod(reference);
+
+        Assert.Equal(new DateTimeOffset(2025, 3, 15, 0, 0, 0, TimeSpan.Zero), window.StartInclusive);
+        Assert.Equal(new DateTimeOffset(2025, 3, 16, 0, 0, 0, TimeSpan.Zero), window.EndExclusive);
     }
 }
