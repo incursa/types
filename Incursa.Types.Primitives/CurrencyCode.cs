@@ -25,6 +25,12 @@ namespace Incursa;
 [TypeConverter(typeof(CurrencyCodeTypeConverter))]
 public readonly record struct CurrencyCode : IParsable<CurrencyCode>, ISpanFormattable
 {
+    private const uint StandardCategory = 1u << 30;
+    private const uint CharacterMask = 0x1Fu;
+    private const int MinorUnitShift = 15;
+    private const uint MinorUnitMask = 0x7u;
+    private readonly uint packedIdentity;
+
     /// <summary>
     /// Identifies the embedded currency-metadata snapshot used by this package.
     /// </summary>
@@ -40,16 +46,34 @@ public readonly record struct CurrencyCode : IParsable<CurrencyCode>, ISpanForma
             throw new ArgumentException($"Invalid ISO 4217 currency code '{code}'.", nameof(code));
         }
 
-        Code = normalized;
-        NumericCode = metadata.NumericCode;
-        MinorUnit = metadata.MinorUnit;
+        if ((uint)metadata.MinorUnit > MinorUnitMask)
+        {
+            throw new InvalidOperationException(
+                $"Currency '{normalized}' has unsupported minor-unit precision {metadata.MinorUnit}.");
+        }
+
+        packedIdentity = PackStandardCode(normalized, metadata.MinorUnit);
     }
 
-    public string Code { get; }
+    public string Code => packedIdentity == 0
+        ? null!
+        : string.Create(
+            3,
+            packedIdentity,
+            static (characters, packed) =>
+            {
+                characters[0] = UnpackCharacter(packed);
+                characters[1] = UnpackCharacter(packed >> 5);
+                characters[2] = UnpackCharacter(packed >> 10);
+            });
 
-    public int NumericCode { get; }
+    public int NumericCode => TryGetMetadata(out CurrencyMetadata metadata)
+        ? metadata.NumericCode
+        : 0;
 
-    public int MinorUnit { get; }
+    public int MinorUnit => packedIdentity == 0
+        ? 0
+        : (int)((packedIdentity >> MinorUnitShift) & MinorUnitMask);
 
     public override string ToString() => Code ?? string.Empty;
 
@@ -57,17 +81,46 @@ public readonly record struct CurrencyCode : IParsable<CurrencyCode>, ISpanForma
 
     public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format, IFormatProvider? provider)
     {
-        string code = Code ?? string.Empty;
-        if (destination.Length >= code.Length)
+        if (packedIdentity == 0)
         {
-            code.AsSpan().CopyTo(destination);
-            charsWritten = code.Length;
+            charsWritten = 0;
+            return true;
+        }
+
+        if (destination.Length >= 3)
+        {
+            destination[0] = UnpackCharacter(packedIdentity);
+            destination[1] = UnpackCharacter(packedIdentity >> 5);
+            destination[2] = UnpackCharacter(packedIdentity >> 10);
+            charsWritten = 3;
             return true;
         }
 
         charsWritten = 0;
         return false;
     }
+
+    private bool TryGetMetadata(out CurrencyMetadata metadata)
+    {
+        if (packedIdentity == 0)
+        {
+            metadata = default;
+            return false;
+        }
+
+        return Iso4217CurrencyData.Metadata.TryGetValue(Code, out metadata);
+    }
+
+    private static uint PackStandardCode(string normalized, int minorUnit) =>
+        StandardCategory |
+        PackCharacter(normalized[0]) |
+        PackCharacter(normalized[1]) << 5 |
+        PackCharacter(normalized[2]) << 10 |
+        ((uint)minorUnit & MinorUnitMask) << MinorUnitShift;
+
+    private static uint PackCharacter(char value) => (uint)(value - 'A' + 1) & CharacterMask;
+
+    private static char UnpackCharacter(uint value) => (char)('A' + ((value & CharacterMask) - 1));
 
     public static CurrencyCode Parse(string s, IFormatProvider? provider) => Parse(s);
 

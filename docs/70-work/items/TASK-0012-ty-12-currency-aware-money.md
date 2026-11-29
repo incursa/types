@@ -50,6 +50,11 @@ or authorize downstream removal of `MonetaryAmount`.
   outside Money.
 - [ ] Recheck BigDecimal correctness suites and the existing performance
   harness after the Money changes.
+- [ ] Replace per-value currency strings/metadata and the separate Boolean with
+  a compact deterministic standard-ISO identity; verify CurrencyCode and Money
+  sizes rather than assuming packing.
+- [ ] Bound custom currencies until a deterministic, versioned, cross-process
+  identity contract is reviewed.
 - [ ] Prove source, ordinary compiled-consumer, serialization, package graph,
   and value-type layout compatibility separately.
 - [ ] Add granular draft SpecAttest requirements and independent scenarios.

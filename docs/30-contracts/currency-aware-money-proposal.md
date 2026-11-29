@@ -31,8 +31,9 @@ midpoint-to-even. The prototype `MonetaryAmount` instead couples exact
 - `Money(decimal)`, legacy parsers, operators, equality, formatting, words,
   converters, default/zero behavior, and JSON string output are established
   observable behavior.
-- `CurrencyCode` carries code, numeric code, and embedded minor unit. Because
-  it is a record struct, all three fields currently participate in equality.
+- Baseline `CurrencyCode` carried code, numeric code, and embedded minor unit.
+  Because it was a record struct, all three fields participated in equality;
+  the packed candidate retains the same logical identity through one value.
 - `CurrencyCode.MetadataRevision` names the package snapshot, but a
   `CurrencyCode` value does not carry that revision and cannot reproduce a
   different historical snapshot.
@@ -65,7 +66,7 @@ Primary references:
 | --- | --- | --- | --- |
 | Keep legacy Money and retain public `MonetaryAmount` | No change to Money | Exact intermediate and finalized values remain conflated; two permanent amount authorities | Rejected as the destination |
 | Wrap two-decimal Money with currency | Money unchanged | Cannot represent JPY/KWD/CLF correctly and loses pre-finalization precision | Rejected |
-| Evolve Money with optional explicit currency | Legacy source/API/wire behavior can remain; value-type layout grows | Decimal-backed finalized value; 0/2/3/4 minor units; BigDecimal only at explicit calculation boundaries | Recommended, subject to layout/major-version review |
+| Evolve Money with optional compact explicit currency | Legacy source/API/wire behavior can remain; raw layout changes | Decimal-backed finalized value; 0/2/3/4 minor units; BigDecimal only at explicit calculation boundaries | Recommended and proven at 24 bytes on x64 |
 | Replace Money with BigDecimal-backed type | Broad behavioral and serialization break | Supports unnecessary finalized range and scale; duplicates existing exact numeric primitive | Rejected without new evidence |
 
 ## Recommended public contract
@@ -98,6 +99,40 @@ object with invariant string `amount` and ISO `currency`. This makes the new
 identity explicit without changing old payloads. Non-USD values reject the
 legacy English dollar/cent word formatter; explicit localization is future
 work, not an implicit label substitution.
+
+## Compact currency identity
+
+The proving representation keeps `decimal` unchanged and stores one four-byte
+`CurrencyCode` beside it. CurrencyCode packs standard ISO identity as follows:
+
+- value `0`: currency unknown/unspecified; never USD;
+- bits 0–14: three uppercase A–Z characters at five bits each;
+- bits 15–17: the finalized minor-unit precision selected from the catalog;
+- bits 18–29: reserved;
+- bit 30: standard ISO category;
+- bit 31: reserved for a future reviewed custom category.
+
+The public `Code`, `NumericCode`, and `MinorUnit` behavior remains recognizable.
+The alphabetic code is decoded from the packed identity, numeric code is
+resolved from the shared versioned catalog, and the packed minor unit avoids a
+catalog/string allocation in ordinary Money arithmetic while binding the
+finalized scale to the value. Money no longer stores a string reference,
+duplicated numeric-code integer, or separate `hasCurrency` Boolean. No unsafe
+layout directive or custom decimal arithmetic is used.
+
+`Unsafe.SizeOf<CurrencyCode>()` is 4 bytes and `Unsafe.SizeOf<Money>()` is 24
+bytes on the verified x64 runtime. A regression test enforces CurrencyCode at
+four bytes and Money at or below the reviewed 24-byte target.
+
+Custom currencies remain a design contract, not a process-local registry
+handle. A future custom identity needs a canonical namespace and code plus a
+versioned catalog that assigns a stable, never-reused identifier in the custom
+category and detects conflicts. Serialization must carry a deterministic
+external identity sufficient to resolve that catalog entry across processes.
+Truncating a hash into the remaining bits is not collision-free and is not an
+accepted identity. The current proving implementation therefore supports zero
+and the embedded standard ISO catalog only; custom Money construction remains
+blocked until that contract is reviewed.
 
 Currency-aware parsing retains invariant input as `BigDecimal` until the
 currency scale and rounding mode are applied. It also accepts the legacy
@@ -152,15 +187,15 @@ passes the existing test suite, restores as a package with zero runtime
 dependencies, and runs a pre-split compiled consumer unchanged through the
 existing forwarder. These facts do not prove universal binary compatibility.
 
-Adding currency state increases the managed value-type layout. Direct
-measurement on x64 showed `Unsafe.SizeOf<Money>()` increasing from 16 bytes at
-baseline `4bb4f15` to 40 bytes in the candidate. Unsafe/native layout, interop,
-raw-memory persistence, and consumers that assumed a fixed size are therefore
-breaking surfaces. The owner acknowledged this impact on 2026-11-29 and
-prioritized correctness and ease of use for the known primary consumer over
-preserving raw layout. That direction permits continued proving work but does
-not itself publish a package or approve unrelated breaking changes. Ordinary
-managed IL consumer success remains necessary evidence.
+Adding currency state changes the managed value-type layout. The first proving
+candidate measured 40 bytes because it embedded CurrencyCode's string and
+metadata fields plus a Boolean. The revised packed candidate measures 24 bytes
+on x64: the unchanged 16-byte decimal plus a four-byte compact CurrencyCode and
+normal managed alignment. Unsafe/native layout, interop, raw-memory persistence,
+and consumers that assumed 16 bytes remain breaking surfaces. The owner
+acknowledged that impact on 2026-11-29 and prioritized correctness and ease of
+use for the known primary consumer. No package publication or unrelated
+breaking change is authorized by that direction.
 
 ## BigDecimal correctness and performance evidence
 
@@ -170,13 +205,14 @@ every rounding mode, non-terminating division failure, Decimal38 comparison to
 `SqlDecimal`, and independent generated vectors. The hosted Types quality gate
 also runs coverage and mutation testing.
 
-The unchanged benchmark harness was rerun on 2026-11-29 after this Money slice.
-Representative operations remained in the same allocation classes as the
-2026-11-27 baseline: parse 1,379 ns / 192 B, format 256 ns / 112 B, add 773 ns /
-416 B, multiply 687 ns / 424 B, exact divide 661 ns / 312 B, rounded divide
-1,097 ns / 488 B, and quantize 507 ns / 336 B per operation. Stopwatch results
+The unchanged benchmark harness was rerun on 2026-11-29 after the packed Money
+slice. Representative operations remained in the same allocation classes as
+the 2026-11-27 baseline: parse 1,551 ns / 192 B, format 332 ns / 112 B, add 990
+ns / 416 B, multiply 647 ns / 424 B, exact divide 696 ns / 312 B, rounded divide
+1,030 ns / 488 B, and quantize 523 ns / 336 B per operation. Stopwatch results
 are workstation evidence rather than a cross-machine performance guarantee;
-no BigDecimal implementation changed in this slice.
+no BigDecimal implementation changed in this slice. The detailed comparison is
+recorded in `docs/60-tracking/bigdecimal-baseline-benchmark-2026-11-27.md`.
 
 ## Metadata and historical reproduction
 
@@ -217,6 +253,9 @@ historical string.
 | explicit KWD JSON round trip | amount and currency preserved |
 | exact CLF text `1.23445`, ties-to-even | CLF `1.2344`; no pre-rounding through decimal |
 | database amount with absent currency | remains unresolved raw numeric data; no implicit USD |
+| packed identity zero | currency unknown/unspecified; never USD |
+| standard CurrencyCode/Money layout | 4 bytes / 24 bytes on verified x64 runtime |
+| unsupported custom code | rejected pending deterministic custom identity contract |
 | legacy Money passed into currency-required flow | `RequireCurrency()` fails |
 | USD multiplied by numeric `0.9` | scaled USD; never EUR or an implicit exchange |
 | default Money | equal to legacy zero; no currency |
@@ -226,9 +265,10 @@ historical string.
 
 ## Owner direction and choices still required
 
-- Layout growth is acknowledged and is no longer the primary design gate for
-  the known owner-operated migration; release/versioning still must disclose
-  it.
+- The 24-byte packed layout is the preferred proving direction; release and
+  migration notes still must disclose the change from the 16-byte legacy value.
+- Approve a deterministic/versioned custom-currency identity and catalog
+  contract before custom values are stored in Money.
 - Confirm the explicit-currency JSON property names and whether numeric amount
   tokens are accepted in addition to canonical strings.
 - Confirm CurrencyCode identity semantics if metadata snapshots can vary.

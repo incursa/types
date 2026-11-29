@@ -84,7 +84,6 @@ public readonly record struct Money
 
     private readonly decimal rawValue;
     private readonly CurrencyCode currency;
-    private readonly bool hasCurrency;
 
     /// <summary>
     /// Represents a zero monetary value ($0.00).
@@ -192,7 +191,6 @@ public readonly record struct Money
     {
         rawValue = NormalizeToTwoDecimalPlaces(value);
         currency = default;
-        hasCurrency = false;
     }
 
     /// <summary>
@@ -216,7 +214,6 @@ public readonly record struct Money
             .Quantize(currency.MinorUnit, roundingMode)
             .ToDecimalExact();
         this.currency = currency;
-        hasCurrency = true;
     }
 
     public static Money From(decimal value) => new Money(value);
@@ -237,16 +234,16 @@ public readonly record struct Money
     }
 
     /// <summary>Gets whether this value carries an explicit currency.</summary>
-    public bool HasCurrency => hasCurrency;
+    public bool HasCurrency => currency != default;
 
     /// <summary>
     /// Gets the explicit currency, or <see langword="null"/> for a legacy
     /// currency-less value.
     /// </summary>
-    public CurrencyCode? Currency => hasCurrency ? currency : null;
+    public CurrencyCode? Currency => HasCurrency ? currency : null;
 
     /// <summary>Gets the finalized fractional-digit scale.</summary>
-    public int FractionalDigits => hasCurrency ? currency.MinorUnit : 2;
+    public int FractionalDigits => HasCurrency ? currency.MinorUnit : 2;
 
     /// <summary>Returns the exact finite-decimal representation of this finalized value.</summary>
     public BigDecimal ToBigDecimalExact() => BigDecimal.FromDecimalExact(rawValue);
@@ -255,7 +252,7 @@ public readonly record struct Money
     /// Returns the explicit currency or throws when this is a legacy
     /// currency-unspecified value.
     /// </summary>
-    public CurrencyCode RequireCurrency() => hasCurrency
+    public CurrencyCode RequireCurrency() => HasCurrency
         ? currency
         : throw new InvalidOperationException(
             "This Money value has no explicit currency. Resolve the currency at the data boundary before continuing.");
@@ -283,17 +280,17 @@ public readonly record struct Money
 
     private static void EnsureCompatible(Money left, Money right)
     {
-        if (left.hasCurrency != right.hasCurrency ||
-            left.hasCurrency && left.currency != right.currency)
+        if (left.HasCurrency != right.HasCurrency ||
+            left.HasCurrency && left.currency != right.currency)
         {
-            string leftIdentity = left.hasCurrency ? left.currency.ToString() : "legacy currency-less";
-            string rightIdentity = right.hasCurrency ? right.currency.ToString() : "legacy currency-less";
+            string leftIdentity = left.HasCurrency ? left.currency.ToString() : "legacy currency-less";
+            string rightIdentity = right.HasCurrency ? right.currency.ToString() : "legacy currency-less";
             throw new InvalidOperationException(
                 $"Mixed-currency Money operations are not allowed: {leftIdentity} and {rightIdentity}.");
         }
     }
 
-    private static Money CreateLike(Money template, decimal value) => template.hasCurrency
+    private static Money CreateLike(Money template, decimal value) => template.HasCurrency
         ? new Money(value, template.currency)
         : new Money(value);
 
@@ -632,7 +629,7 @@ public readonly record struct Money
     /// Returns an unambiguous invariant representation containing the currency
     /// code for attributed values while retaining legacy numeric text.
     /// </summary>
-    public string ToCurrencyCodeString() => hasCurrency
+    public string ToCurrencyCodeString() => HasCurrency
         ? $"{currency.Code} {rawValue.ToString($"F{FractionalDigits}", CultureInfo.InvariantCulture)}"
         : rawValue.ToString("F2", CultureInfo.InvariantCulture);
 
@@ -647,7 +644,7 @@ public readonly record struct Money
             amount *= -1;
         }
 
-        if (hasCurrency)
+        if (HasCurrency)
         {
             string numeric = amount.ToString("N", GetFormatInfo(MoneyAccountingFormatInfo));
             return includeCurrencySymbol ? $"{currency.Code} {numeric}" : numeric;
@@ -668,7 +665,7 @@ public readonly record struct Money
     /// </summary>
     public string ToCurrency()
     {
-        if (hasCurrency)
+        if (HasCurrency)
         {
             return ToCurrencyCodeString();
         }
@@ -696,11 +693,9 @@ public readonly record struct Money
     public override string ToString() => ToDecimal().ToString(CultureInfo.InvariantCulture);
 
     public bool Equals(Money other) =>
-        rawValue == other.rawValue &&
-        hasCurrency == other.hasCurrency &&
-        (!hasCurrency || currency == other.currency);
+        rawValue == other.rawValue && currency == other.currency;
 
-    public override int GetHashCode() => hasCurrency
+    public override int GetHashCode() => HasCurrency
         ? HashCode.Combine(rawValue, currency)
         : rawValue.GetHashCode();
 
@@ -717,7 +712,7 @@ public readonly record struct Money
 
     private NumberFormatInfo GetFormatInfo(NumberFormatInfo template)
     {
-        if (!hasCurrency)
+        if (!HasCurrency)
         {
             return template;
         }
@@ -740,7 +735,7 @@ public readonly record struct Money
     /// </remarks>
     public string ToWords()
     {
-        if (hasCurrency && !string.Equals(currency.Code, "USD", StringComparison.Ordinal))
+        if (HasCurrency && !string.Equals(currency.Code, "USD", StringComparison.Ordinal))
         {
             throw new NotSupportedException(
                 "The legacy English dollar-and-cent formatter is only valid for legacy values or explicit USD.");
@@ -887,7 +882,7 @@ public readonly record struct Money
 
         public override void Write(Utf8JsonWriter writer, Money value, JsonSerializerOptions options)
         {
-            if (!value.hasCurrency)
+            if (!value.HasCurrency)
             {
                 writer.WriteStringValue(value.rawValue.ToString(CultureInfo.InvariantCulture));
                 return;

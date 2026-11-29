@@ -79,6 +79,21 @@ public class SpecDrivenLowCoverageTypesTests
     }
 
     [Fact]
+    public void CurrencyCode_PackedIdentityRoundTripsEntireEmbeddedCatalog()
+    {
+        foreach ((string code, CurrencyMetadata metadata) in Iso4217CurrencyData.Metadata)
+        {
+            CurrencyCode parsed = CurrencyCode.Parse(code);
+
+            parsed.Code.ShouldBe(code);
+            parsed.ToString().ShouldBe(code);
+            parsed.NumericCode.ShouldBe(metadata.NumericCode);
+            parsed.MinorUnit.ShouldBe(metadata.MinorUnit);
+            CurrencyCode.Parse(parsed.ToString()).ShouldBe(parsed);
+        }
+    }
+
+    [Fact]
     public void CountryCode_Parse_AcceptsAlpha2_Alpha3_AndCultureTags()
     {
         CountryCode fromTwo = CountryCode.Parse("us");

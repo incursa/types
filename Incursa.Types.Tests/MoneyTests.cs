@@ -15,6 +15,7 @@
 using Incursa;
 using System.ComponentModel;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Xunit;
 
@@ -22,6 +23,18 @@ namespace Incursa.Types.Tests;
 
 public class MoneyTests
 {
+    [Fact]
+    public void CurrencyIdentityAndMoneyStorageStayCompact()
+    {
+        Assert.Equal(4, Unsafe.SizeOf<CurrencyCode>());
+        Assert.True(
+            Unsafe.SizeOf<Money>() <= 24,
+            $"Money should remain at or below the reviewed 24-byte target; actual size is {Unsafe.SizeOf<Money>()} bytes.");
+        Assert.Equal(string.Empty, default(CurrencyCode).ToString());
+        Assert.Equal(0, default(CurrencyCode).NumericCode);
+        Assert.Equal(0, default(CurrencyCode).MinorUnit);
+    }
+
     [Theory]
     [InlineData(123.4567, 123.46)]
     [InlineData(0.999, 1.00)]
@@ -195,6 +208,26 @@ public class MoneyTests
         Assert.Equal(even, parsed);
         Assert.False(Money.TryParse("not-an-amount", clf, out _));
         Assert.False(Money.TryParse("1.00", default(CurrencyCode), out _));
+        Assert.False(Money.TryParse("1e100", clf, out _));
+        Assert.Throws<OverflowException>(() => Money.Parse("1e100", clf));
+    }
+
+    [Theory]
+    [InlineData("JPY", "2.5", "2")]
+    [InlineData("USD", "1.005", "1.00")]
+    [InlineData("KWD", "1.2345", "1.234")]
+    [InlineData("CLF", "1.23445", "1.2344")]
+    public void CurrencyParse_TiesToEvenAtCurrencyScale(
+        string currencyCode,
+        string input,
+        string expected)
+    {
+        CurrencyCode currency = CurrencyCode.Parse(currencyCode);
+
+        Money parsed = Money.Parse(input, currency);
+
+        Assert.Equal(decimal.Parse(expected, CultureInfo.InvariantCulture), parsed.Value);
+        Assert.Equal(currency, parsed.RequireCurrency());
     }
 
     [Fact]
