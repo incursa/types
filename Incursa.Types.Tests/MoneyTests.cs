@@ -138,6 +138,119 @@ public class MoneyTests
         Assert.Equal(money, JsonSerializer.Deserialize<Money>(json));
     }
 
+    [Theory]
+    [InlineData("JPY", "123.5", "124")]
+    [InlineData("USD", "123.455", "123.46")]
+    [InlineData("KWD", "123.4565", "123.456")]
+    [InlineData("CLF", "123.45675", "123.4568")]
+    public void CurrencyConstruction_UsesDynamicMinorUnitPrecision(
+        string code,
+        string input,
+        string expected)
+    {
+        CurrencyCode currency = CurrencyCode.Parse(code);
+        Money money = new(decimal.Parse(input, CultureInfo.InvariantCulture), currency);
+
+        Assert.True(money.HasCurrency);
+        Assert.Equal(currency, money.Currency);
+        Assert.Equal(currency.MinorUnit, money.FractionalDigits);
+        Assert.Equal(decimal.Parse(expected, CultureInfo.InvariantCulture), money.Value);
+    }
+
+    [Fact]
+    public void FromExact_FinalizesOnceWithSelectedRoundingMode()
+    {
+        CurrencyCode usd = CurrencyCode.Parse("USD");
+
+        Money even = Money.FromExact(
+            BigDecimal.Parse("1.005"),
+            usd,
+            BigDecimalRoundingMode.ToNearestTiesToEven);
+        Money away = Money.FromExact(
+            BigDecimal.Parse("1.005"),
+            usd,
+            BigDecimalRoundingMode.ToNearestTiesAwayFromZero);
+
+        Assert.Equal(1.00m, even.Value);
+        Assert.Equal(1.01m, away.Value);
+    }
+
+    [Fact]
+    public void CurrencyArithmetic_RequiresMatchingExplicitIdentity()
+    {
+        Money usd = new(1.23m, CurrencyCode.Parse("USD"));
+        Money usdOther = new(2.34m, CurrencyCode.Parse("USD"));
+        Money eur = new(1.23m, CurrencyCode.Parse("EUR"));
+        Money legacy = new(1.23m);
+
+        Assert.Equal(new Money(3.57m, CurrencyCode.Parse("USD")), usd + usdOther);
+        Assert.Throws<InvalidOperationException>(() => usd + eur);
+        Assert.Throws<InvalidOperationException>(() => usd + legacy);
+        Assert.Throws<InvalidOperationException>(() => usd.CompareTo(eur));
+        Assert.Throws<InvalidOperationException>(() => usd.CalculateRelativePercentageFrom(eur));
+        Assert.Throws<InvalidOperationException>(() => Money.CalculateRelativePercentage(usd, eur));
+    }
+
+    [Fact]
+    public void CurrencyZero_RetainsCurrencyDuringZeroSensitiveOperations()
+    {
+        CurrencyCode usd = CurrencyCode.Parse("USD");
+        Money zero = new(0m, usd);
+        Money one = new(1m, usd);
+
+        Assert.Equal(Percentage.Zero, one.CalculateRelativePercentageFrom(zero));
+        Assert.Equal(Percentage.Hundred, Money.CalculateRelativePercentage(zero, zero));
+        Assert.Equal(new Money(1m, usd), zero + one);
+    }
+
+    [Fact]
+    public void CurrencyIdentity_ParticipatesInEqualityAndHashing()
+    {
+        Money legacy = new(1.23m);
+        Money usd = new(1.23m, CurrencyCode.Parse("USD"));
+        Money eur = new(1.23m, CurrencyCode.Parse("EUR"));
+
+        Assert.NotEqual(legacy, usd);
+        Assert.NotEqual(usd, eur);
+        Assert.Equal(legacy.Value.GetHashCode(), legacy.GetHashCode());
+    }
+
+    [Fact]
+    public void CurrencyJson_UsesExplicitObjectWhileLegacyShapeRemainsUnchanged()
+    {
+        Money legacy = new(12.345m);
+        Money kwd = new(12.3456m, CurrencyCode.Parse("KWD"));
+
+        Assert.Equal("\"12.34\"", JsonSerializer.Serialize(legacy));
+        string json = JsonSerializer.Serialize(kwd);
+        Assert.Equal("{\"amount\":\"12.346\",\"currency\":\"KWD\"}", json);
+        Assert.Equal(kwd, JsonSerializer.Deserialize<Money>(json));
+    }
+
+    [Fact]
+    public void DefaultAndZero_RemainLegacyCurrencyLessValues()
+    {
+        Assert.Equal(default, Money.Zero);
+        Assert.False(default(Money).HasCurrency);
+        Assert.Null(default(Money).Currency);
+        Assert.Equal("0.00", Money.Zero.ToCurrencyCodeString());
+    }
+
+    [Fact]
+    public void CurrencyCodeFormatting_IsUnambiguousAndNonUsdWordsAreRejected()
+    {
+        Money kwd = new(1.234m, CurrencyCode.Parse("KWD"));
+        Money usd = new(1.01m, CurrencyCode.Parse("USD"));
+
+        Assert.Equal("KWD 1.234", kwd.ToCurrencyCodeString());
+        Assert.Equal("KWD 1.234", kwd.ToCurrency());
+        Assert.Equal("KWD 1.234", kwd.ToAccounting());
+        Assert.Equal("1.234", kwd.ToNumberString());
+        Assert.Equal("1.234", kwd.ToPlainNumberString());
+        Assert.Throws<NotSupportedException>(() => kwd.ToWords());
+        Assert.Equal("one dollar and one cent", usd.ToWords());
+    }
+
     [Fact]
     public void TypeConverter_ConvertsToAndFromString()
     {

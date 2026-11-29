@@ -1,0 +1,50 @@
+---
+id: TASK-0012
+type: task
+status: active
+priority: high
+owner: platform
+created: 2026-11-29
+updated: 2026-11-29
+tags:
+  - money
+  - currency
+  - compatibility
+related:
+  specs:
+    - /docs/spec/types/Money.md
+    - /docs/spec/types/CurrencyCode.md
+  adrs: []
+  files:
+    - /docs/30-contracts/currency-aware-money-proposal.md
+  prs: []
+  issues:
+    - "https://app.clickup.com/t/1k5t0e20jd7"
+    - "https://app.clickup.com/t/1k5t0e20jdg"
+  branches:
+    - users/samuelmcaravey/ty-12-currency-aware-money
+title: TY-12 currency-aware Money evolution
+---
+
+# TASK-0012 - TY-12 currency-aware Money evolution
+
+## Summary
+
+Prepare a reviewable evolution of the existing `Money` value so an explicit
+`CurrencyCode` selects the applicable minor-unit precision. Preserve every
+legacy currency-less behavior and wire shape while separating exact numeric
+intermediates from finalized monetary values. This work is a bounded proving
+candidate; it does not approve a value-type layout change, publish packages,
+or authorize downstream removal of `MonetaryAmount`.
+
+## Acceptance criteria
+
+- [ ] Preserve the approved legacy `Money` contract and requirement IDs.
+- [ ] Demonstrate 0, 2, 3, and 4 fractional-digit currencies and explicit
+  rounding modes at a finalization boundary.
+- [ ] Reject mixed explicit currencies and legacy/explicit arithmetic.
+- [ ] Prove source, ordinary compiled-consumer, serialization, package graph,
+  and value-type layout compatibility separately.
+- [ ] Add granular draft SpecAttest requirements and independent scenarios.
+- [ ] Coordinate a staged Financial Calculations migration without publishing
+  or creating a second permanent monetary authority.

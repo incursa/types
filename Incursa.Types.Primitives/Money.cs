@@ -18,7 +18,8 @@ using System.Globalization;
 namespace Incursa;
 
 /// <summary>
-/// Represents a monetary value, normalized to two decimal places using banker's rounding (midpoint-to-even).
+/// Represents either a legacy two-decimal monetary value or a finalized value
+/// attributed to an explicit currency.
 /// </summary>
 [DebuggerDisplay("{ToAccounting(false, true)}")]
 [JsonConverter(typeof(MoneyJsonConverter))]
@@ -82,6 +83,8 @@ public readonly record struct Money
     ];
 
     private readonly decimal rawValue;
+    private readonly CurrencyCode currency;
+    private readonly bool hasCurrency;
 
     /// <summary>
     /// Represents a zero monetary value ($0.00).
@@ -188,25 +191,116 @@ public readonly record struct Money
     public Money(decimal value)
     {
         rawValue = NormalizeToTwoDecimalPlaces(value);
+        currency = default;
+        hasCurrency = false;
+    }
+
+    /// <summary>
+    /// Initializes a currency-attributed value using the currency minor-unit
+    /// scale and midpoint-to-even rounding.
+    /// </summary>
+    public Money(decimal value, CurrencyCode currency)
+        : this(value, currency, BigDecimalRoundingMode.ToNearestTiesToEven)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a currency-attributed value using the currency minor-unit
+    /// scale and the selected rounding mode.
+    /// </summary>
+    public Money(decimal value, CurrencyCode currency, BigDecimalRoundingMode roundingMode)
+    {
+        ValidateCurrency(currency);
+        ValidateRoundingMode(roundingMode);
+        rawValue = BigDecimal.FromDecimalExact(value)
+            .Quantize(currency.MinorUnit, roundingMode)
+            .ToDecimalExact();
+        this.currency = currency;
+        hasCurrency = true;
     }
 
     public static Money From(decimal value) => new Money(value);
     public static Money? From(decimal? value) => value.HasValue ? new Money(value.Value) : null;
+
+    /// <summary>
+    /// Finalizes an exact intermediate as currency-attributed Money.
+    /// </summary>
+    public static Money FromExact(
+        BigDecimal value,
+        CurrencyCode currency,
+        BigDecimalRoundingMode roundingMode = BigDecimalRoundingMode.ToNearestTiesToEven)
+    {
+        ValidateCurrency(currency);
+        ValidateRoundingMode(roundingMode);
+        decimal finalized = value.Quantize(currency.MinorUnit, roundingMode).ToDecimalExact();
+        return new Money(finalized, currency, roundingMode);
+    }
+
+    /// <summary>Gets whether this value carries an explicit currency.</summary>
+    public bool HasCurrency => hasCurrency;
+
+    /// <summary>
+    /// Gets the explicit currency, or <see langword="null"/> for a legacy
+    /// currency-less value.
+    /// </summary>
+    public CurrencyCode? Currency => hasCurrency ? currency : null;
+
+    /// <summary>Gets the finalized fractional-digit scale.</summary>
+    public int FractionalDigits => hasCurrency ? currency.MinorUnit : 2;
+
+    /// <summary>Returns the exact finite-decimal representation of this finalized value.</summary>
+    public BigDecimal ToBigDecimalExact() => BigDecimal.FromDecimalExact(rawValue);
 
     private static decimal NormalizeToTwoDecimalPlaces(decimal value)
     {
         return Math.Round(value, 2, MidpointRounding.ToEven);
     }
 
-    public static Money operator +(Money a, Money b) => new(a.rawValue + b.rawValue);
+    private static void ValidateCurrency(CurrencyCode currency)
+    {
+        if (string.IsNullOrWhiteSpace(currency.Code))
+        {
+            throw new ArgumentException("A valid currency is required.", nameof(currency));
+        }
+    }
 
-    public static Money operator +(Money a, decimal b) => new(a.rawValue + b);
+    private static void ValidateRoundingMode(BigDecimalRoundingMode roundingMode)
+    {
+        if (!Enum.IsDefined(roundingMode))
+        {
+            throw new ArgumentOutOfRangeException(nameof(roundingMode));
+        }
+    }
 
-    public static Money operator +(decimal a, Money b) => new(a + b.rawValue);
+    private static void EnsureCompatible(Money left, Money right)
+    {
+        if (left.hasCurrency != right.hasCurrency ||
+            left.hasCurrency && left.currency != right.currency)
+        {
+            string leftIdentity = left.hasCurrency ? left.currency.ToString() : "legacy currency-less";
+            string rightIdentity = right.hasCurrency ? right.currency.ToString() : "legacy currency-less";
+            throw new InvalidOperationException(
+                $"Mixed-currency Money operations are not allowed: {leftIdentity} and {rightIdentity}.");
+        }
+    }
 
-    public static Money operator +(Money a, int b) => new(a.rawValue + b);
+    private static Money CreateLike(Money template, decimal value) => template.hasCurrency
+        ? new Money(value, template.currency)
+        : new Money(value);
 
-    public static Money operator +(int a, Money b) => new(a + b.rawValue);
+    public static Money operator +(Money a, Money b)
+    {
+        EnsureCompatible(a, b);
+        return CreateLike(a, a.rawValue + b.rawValue);
+    }
+
+    public static Money operator +(Money a, decimal b) => CreateLike(a, a.rawValue + b);
+
+    public static Money operator +(decimal a, Money b) => CreateLike(b, a + b.rawValue);
+
+    public static Money operator +(Money a, int b) => CreateLike(a, a.rawValue + b);
+
+    public static Money operator +(int a, Money b) => CreateLike(b, a + b.rawValue);
 
     public static bool operator ==(Money a, decimal b) => a.rawValue == b;
 
@@ -224,71 +318,88 @@ public readonly record struct Money
 
     public static bool operator !=(int a, Money b) => a != b.rawValue;
 
-    public static bool operator >(Money a, Money b) => a.rawValue > b.rawValue;
+    public static bool operator >(Money a, Money b) => a.CompareTo(b) > 0;
 
     public static bool operator >(Money a, int b) => a.rawValue > b;
 
     public static bool operator >(Money a, decimal b) => a.rawValue > b;
 
-    public static bool operator >=(Money a, Money b) => a.rawValue >= b.rawValue;
+    public static bool operator >=(Money a, Money b) => a.CompareTo(b) >= 0;
 
     public static bool operator >=(Money a, int b) => a.rawValue >= b;
 
     public static bool operator >=(Money a, decimal b) => a.rawValue >= b;
 
-    public static bool operator <(Money a, Money b) => a.rawValue < b.rawValue;
+    public static bool operator <(Money a, Money b) => a.CompareTo(b) < 0;
 
     public static bool operator <(Money a, int b) => a.rawValue < b;
 
     public static bool operator <(Money a, decimal b) => a.rawValue < b;
 
-    public static bool operator <=(Money a, Money b) => a.rawValue <= b.rawValue;
+    public static bool operator <=(Money a, Money b) => a.CompareTo(b) <= 0;
 
     public static bool operator <=(Money a, int b) => a.rawValue <= b;
 
     public static bool operator <=(Money a, decimal b) => a.rawValue <= b;
 
-    public static Money operator *(Money a, Percentage b) => new(a.rawValue * b.Value);
+    public static Money operator *(Money a, Percentage b) => CreateLike(a, a.rawValue * b.Value);
 
-    public static Money operator *(Percentage a, Money b) => new(a.Value * b.rawValue);
+    public static Money operator *(Percentage a, Money b) => CreateLike(b, a.Value * b.rawValue);
 
-    public static Money operator *(Money a, int b) => new(a.rawValue * b);
+    public static Money operator *(Money a, int b) => CreateLike(a, a.rawValue * b);
 
-    public static Money operator *(int a, Money b) => new(a * b.rawValue);
+    public static Money operator *(int a, Money b) => CreateLike(b, a * b.rawValue);
 
-    public static Money operator *(Money a, decimal b) => new(a.rawValue * b);
+    public static Money operator *(Money a, decimal b) => CreateLike(a, a.rawValue * b);
 
-    public static Money operator *(decimal a, Money b) => new(a * b.rawValue);
+    public static Money operator *(decimal a, Money b) => CreateLike(b, a * b.rawValue);
 
-    public static Money operator /(Money a, int b) => new(a.rawValue / b);
+    public static Money operator /(Money a, int b) => CreateLike(a, a.rawValue / b);
 
-    public static Money operator /(Money a, decimal b) => new(a.rawValue / b);
+    public static Money operator /(Money a, decimal b) => CreateLike(a, a.rawValue / b);
 
-    public static decimal operator /(Money a, Money b) => a.rawValue / b.rawValue;
+    public static decimal operator /(Money a, Money b)
+    {
+        EnsureCompatible(a, b);
+        return a.rawValue / b.rawValue;
+    }
 
-    public static Money operator %(Money a, decimal b) => new(a.rawValue % b);
+    public static Money operator %(Money a, decimal b) => CreateLike(a, a.rawValue % b);
 
-    public static Money operator %(Money a, Money b) => new(a.rawValue % b.rawValue);
+    public static Money operator %(Money a, Money b)
+    {
+        EnsureCompatible(a, b);
+        return CreateLike(a, a.rawValue % b.rawValue);
+    }
 
-    public static Money operator -(Money a, Money b) => new(a.rawValue - b.rawValue);
+    public static Money operator -(Money a, Money b)
+    {
+        EnsureCompatible(a, b);
+        return CreateLike(a, a.rawValue - b.rawValue);
+    }
 
-    public static Money operator -(Money a, decimal b) => new(a.rawValue - b);
+    public static Money operator -(Money a, decimal b) => CreateLike(a, a.rawValue - b);
 
-    public static Money operator -(decimal a, Money b) => new(a - b.rawValue);
+    public static Money operator -(decimal a, Money b) => CreateLike(b, a - b.rawValue);
 
-    public static Money operator -(Money a, int b) => new(a.rawValue - b);
+    public static Money operator -(Money a, int b) => CreateLike(a, a.rawValue - b);
 
-    public static Money operator -(int a, Money b) => new(a - b.rawValue);
+    public static Money operator -(int a, Money b) => CreateLike(b, a - b.rawValue);
 
-    public static Money operator -(Money a) => new(-a.rawValue);
+    public static Money operator -(Money a) => CreateLike(a, -a.rawValue);
 
     public static Money operator +(Money a) => a;
 
     public static Percentage CalculateRelativePercentage(Money? numerator, Money? denominator)
     {
-        if (!denominator.HasValue || denominator == Zero)
+        if (numerator.HasValue && denominator.HasValue)
         {
-            if (!numerator.HasValue || numerator == Zero)
+            EnsureCompatible(numerator.Value, denominator.Value);
+        }
+
+        if (!denominator.HasValue || denominator.Value.rawValue == decimal.Zero)
+        {
+            if (!numerator.HasValue || numerator.Value.rawValue == decimal.Zero)
             {
                 return Percentage.Hundred;
             }
@@ -357,9 +468,9 @@ public readonly record struct Money
         return false;
     }
 
-    public decimal ToDecimal() => NormalizeToTwoDecimalPlaces(rawValue);
+    public decimal ToDecimal() => rawValue;
 
-    public Money Normalize() => new(ToDecimal());
+    public Money Normalize() => CreateLike(this, ToDecimal());
 
     /// <summary>
     /// Calculates the relative percentage where the current instance is considered the numerator, and the provided denominator is the denominator.
@@ -368,7 +479,8 @@ public readonly record struct Money
     /// <returns>The relative percentage.</returns>
     public Percentage CalculateRelativePercentageFrom(Money denominator)
     {
-        if (denominator == Zero)
+        EnsureCompatible(this, denominator);
+        if (denominator.rawValue == decimal.Zero)
         {
             return Percentage.Zero;
         }
@@ -383,7 +495,8 @@ public readonly record struct Money
     /// <returns>The relative percentage.</returns>
     public Percentage CalculateRelativePercentageTo(Money numerator)
     {
-        if (this == Zero)
+        EnsureCompatible(this, numerator);
+        if (rawValue == decimal.Zero)
         {
             return Percentage.Zero;
         }
@@ -393,6 +506,7 @@ public readonly record struct Money
 
     public int CompareTo(Money other)
     {
+        EnsureCompatible(this, other);
         return rawValue.CompareTo(other.rawValue);
     }
 
@@ -400,7 +514,7 @@ public readonly record struct Money
     {
         if (obj is Money id)
         {
-            return rawValue.CompareTo(id.rawValue);
+            return CompareTo(id);
         }
 
         return rawValue.CompareTo(obj);
@@ -409,7 +523,7 @@ public readonly record struct Money
     /// <summary>
     /// Gets returns the fractional (cents) part of the value as a long.
     /// </summary>
-    public long FractionalValue => (long)((ToDecimal() % 1.0m) * 100);
+    public long FractionalValue => (long)((ToDecimal() % 1.0m) * DecimalScale(FractionalDigits));
 
     /// <summary>
     /// Gets returns the integer (dollars) part of the value as a long.
@@ -422,6 +536,14 @@ public readonly record struct Money
     public decimal Value => ToDecimal();
 
     /// <summary>
+    /// Returns an unambiguous invariant representation containing the currency
+    /// code for attributed values while retaining legacy numeric text.
+    /// </summary>
+    public string ToCurrencyCodeString() => hasCurrency
+        ? $"{currency.Code} {rawValue.ToString($"F{FractionalDigits}", CultureInfo.InvariantCulture)}"
+        : rawValue.ToString("F2", CultureInfo.InvariantCulture);
+
+    /// <summary>
     /// Returns the value formatted in accounting style (optionally flipping sign and including currency symbol).
     /// </summary>
     public string ToAccounting(bool flipSign = false, bool includeCurrencySymbol = true)
@@ -430,6 +552,12 @@ public readonly record struct Money
         if (flipSign)
         {
             amount *= -1;
+        }
+
+        if (hasCurrency)
+        {
+            string numeric = amount.ToString("N", GetFormatInfo(MoneyAccountingFormatInfo));
+            return includeCurrencySymbol ? $"{currency.Code} {numeric}" : numeric;
         }
 
         if (includeCurrencySymbol)
@@ -447,13 +575,18 @@ public readonly record struct Money
     /// </summary>
     public string ToCurrency()
     {
+        if (hasCurrency)
+        {
+            return ToCurrencyCodeString();
+        }
+
         return ToDecimal().ToString("C", MoneyFormatInfo);
     }
 
     /// <summary>
     /// Returns the value formatted as a number string with group separators.
     /// </summary>
-    public string ToNumberString() => ToDecimal().ToString("N", MoneyFormatInfo);
+    public string ToNumberString() => ToDecimal().ToString("N", GetFormatInfo(MoneyFormatInfo));
 
     /// <summary>
     /// No group separators.
@@ -462,12 +595,45 @@ public readonly record struct Money
     /// <summary>
     /// Returns the value formatted as a plain number string (no group separators).
     /// </summary>
-    public string ToPlainNumberString() => ToDecimal().ToString("N", MoneyNumericFormatInfo);
+    public string ToPlainNumberString() => ToDecimal().ToString("N", GetFormatInfo(MoneyNumericFormatInfo));
 
     /// <summary>
     /// Returns the value as a string.
     /// </summary>
     public override string ToString() => ToDecimal().ToString(CultureInfo.InvariantCulture);
+
+    public bool Equals(Money other) =>
+        rawValue == other.rawValue &&
+        hasCurrency == other.hasCurrency &&
+        (!hasCurrency || currency == other.currency);
+
+    public override int GetHashCode() => hasCurrency
+        ? HashCode.Combine(rawValue, currency)
+        : rawValue.GetHashCode();
+
+    private static decimal DecimalScale(int fractionalDigits)
+    {
+        decimal scale = 1m;
+        for (int index = 0; index < fractionalDigits; index++)
+        {
+            scale *= 10m;
+        }
+
+        return scale;
+    }
+
+    private NumberFormatInfo GetFormatInfo(NumberFormatInfo template)
+    {
+        if (!hasCurrency)
+        {
+            return template;
+        }
+
+        NumberFormatInfo result = (NumberFormatInfo)template.Clone();
+        result.CurrencyDecimalDigits = FractionalDigits;
+        result.NumberDecimalDigits = FractionalDigits;
+        return result;
+    }
 
     /// <summary>
     /// Returns the normalized value in deterministic English words.
@@ -481,6 +647,12 @@ public readonly record struct Money
     /// </remarks>
     public string ToWords()
     {
+        if (hasCurrency && !string.Equals(currency.Code, "USD", StringComparison.Ordinal))
+        {
+            throw new NotSupportedException(
+                "The legacy English dollar-and-cent formatter is only valid for legacy values or explicit USD.");
+        }
+
         decimal amount = ToDecimal();
         bool isNegative = amount < decimal.Zero;
         decimal absoluteAmount = decimal.Abs(amount);
@@ -574,16 +746,50 @@ public readonly record struct Money
                 return Parse(reader.GetString());
             }
 
-            if (reader.TryGetDecimal(out var dec))
+            if (reader.TokenType == JsonTokenType.Number && reader.TryGetDecimal(out var dec))
             {
                 return new Money(dec);
+            }
+
+            if (reader.TokenType == JsonTokenType.StartObject)
+            {
+                using JsonDocument document = JsonDocument.ParseValue(ref reader);
+                JsonElement root = document.RootElement;
+                if (!root.TryGetProperty("amount", out JsonElement amountElement) ||
+                    !root.TryGetProperty("currency", out JsonElement currencyElement) ||
+                    currencyElement.ValueKind != JsonValueKind.String)
+                {
+                    throw new JsonException("Currency-aware Money requires amount and currency properties.");
+                }
+
+                decimal amount = amountElement.ValueKind switch
+                {
+                    JsonValueKind.String => decimal.Parse(
+                        amountElement.GetString()!,
+                        NumberStyles.Number,
+                        CultureInfo.InvariantCulture),
+                    JsonValueKind.Number when amountElement.TryGetDecimal(out decimal numeric) => numeric,
+                    _ => throw new JsonException("Money amount must be an invariant decimal string or number."),
+                };
+                return new Money(amount, CurrencyCode.Parse(currencyElement.GetString()!));
             }
 
             throw new JsonException();
         }
 
-        public override void Write(Utf8JsonWriter writer, Money value, JsonSerializerOptions options) =>
-            writer.WriteStringValue(value.rawValue.ToString(CultureInfo.InvariantCulture));
+        public override void Write(Utf8JsonWriter writer, Money value, JsonSerializerOptions options)
+        {
+            if (!value.hasCurrency)
+            {
+                writer.WriteStringValue(value.rawValue.ToString(CultureInfo.InvariantCulture));
+                return;
+            }
+
+            writer.WriteStartObject();
+            writer.WriteString("amount", value.rawValue.ToString(CultureInfo.InvariantCulture));
+            writer.WriteString("currency", value.currency.Code);
+            writer.WriteEndObject();
+        }
     }
 
     // TypeConverter for Money to and from string and decimal
@@ -632,17 +838,40 @@ public readonly record struct Money
 
 public static class MoneyExtensions
 {
-    public static Money Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, Money> selector) => new(source.Sum(s => selector(s).ToDecimal()));
+    public static Money Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, Money> selector)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        ArgumentNullException.ThrowIfNull(selector);
+        using IEnumerator<TSource> enumerator = source.GetEnumerator();
+        if (!enumerator.MoveNext())
+        {
+            return Money.Zero;
+        }
+
+        Money total = selector(enumerator.Current);
+        while (enumerator.MoveNext())
+        {
+            total += selector(enumerator.Current);
+        }
+
+        return total;
+    }
 
     public static Money? Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, Money?> selector)
     {
-        decimal? result = source.Sum(s => selector(s)?.ToDecimal());
-        if (result.HasValue)
+        ArgumentNullException.ThrowIfNull(source);
+        ArgumentNullException.ThrowIfNull(selector);
+        Money? total = null;
+        foreach (TSource item in source)
         {
-            return new Money(result.Value);
+            Money? value = selector(item);
+            if (value.HasValue)
+            {
+                total = total.HasValue ? total.Value + value.Value : value.Value;
+            }
         }
 
-        return null;
+        return total ?? Money.Zero;
     }
 
     public static Money Sum(this IEnumerable<Money> source)
@@ -652,6 +881,16 @@ public static class MoneyExtensions
 
     public static Money Sum(this IEnumerable<Money?> source)
     {
-        return source.Sum(s => s ?? Money.Zero);
+        ArgumentNullException.ThrowIfNull(source);
+        Money? total = null;
+        foreach (Money? value in source)
+        {
+            if (value.HasValue)
+            {
+                total = total.HasValue ? total.Value + value.Value : value.Value;
+            }
+        }
+
+        return total ?? Money.Zero;
     }
 }

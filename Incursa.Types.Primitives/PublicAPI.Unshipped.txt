@@ -1,1 +1,9 @@
 #nullable enable
+Incursa.Money.Currency.get -> Incursa.CurrencyCode?
+Incursa.Money.FractionalDigits.get -> int
+Incursa.Money.HasCurrency.get -> bool
+Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency) -> void
+Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> void
+Incursa.Money.ToBigDecimalExact() -> Incursa.BigDecimal
+static Incursa.Money.FromExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money
+~Incursa.Money.ToCurrencyCodeString() -> string
