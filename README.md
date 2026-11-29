@@ -113,6 +113,7 @@ dotnet tool install --tool-path .tools dotnet-stryker --version 4.9.0
 * **Period** – ISO 8601 time interval composed of a start and `Duration`; uses half-open semantics `[start, end)`.
 * **RecurringPeriod** – Cron expression wrapper that materializes deterministic `Period` windows from the provided reference time.
 * **ShortCode** – validated uppercase Crockford-style code value object with strict parse behavior.
+* **AclKey** – case-sensitive, versioned ACL resource key with validated organization, actor, and hierarchical resource-path grammar.
 * **VirtualPath** – Directory separator-aware virtual path with JSON converter and System.IO helpers.
 * **BvFile** – In-memory file payload with MIME inference and base64/path factories.
 * **Maybe<T>** – Lightweight option monad with LINQ-like combinators.

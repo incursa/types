@@ -29,6 +29,7 @@ this assembly for compiled-consumer compatibility.
 - Money and percentage value objects
 - Duration, period, and recurring period primitives
 - Strictly validated short codes and encrypted payload wrappers
+- Versioned ACL keys with strict organization, actor, and resource-path grammar
 - Path, URL, IP, and CIDR types
 - Locale, country, currency, and timezone wrappers
 - JSON-friendly types designed for reliable API and persistence boundaries
