@@ -52,3 +52,30 @@ is selected in TY-07: there is no competing implementation or end-to-end
 Tabular column benchmark demonstrating a material benefit with identical
 failure semantics. TY-10 can use this harness plus typed-column measurements
 when evaluating integration performance.
+
+## TY-12 packed-Money rerun — 2026-11-29
+
+The same harness and workstation were used after the currency-aware Money
+candidate moved to a compact CurrencyCode. BigDecimal implementation code did
+not change. `Unsafe.SizeOf<CurrencyCode>()` was 4 bytes and
+`Unsafe.SizeOf<Money>()` was 24 bytes.
+
+| Case | 2026-11-27 ns/op | TY-12 ns/op | TY-12 B/op | Direction |
+| --- | ---: | ---: | ---: | --- |
+| parse | 1,288.8 | 1,550.7 | 192.0 | +20.3% |
+| format | 337.6 | 332.2 | 112.0 | -1.6% |
+| compare | 565.2 | 350.4 | 136.0 | -38.0% |
+| hash | 56.7 | 57.8 | 24.0 | +1.9% |
+| add | 1,315.4 | 989.9 | 416.0 | -24.7% |
+| multiply | 600.9 | 646.5 | 424.0 | +7.6% |
+| divide exact | 586.5 | 696.1 | 312.0 | +18.7% |
+| divide rounded | 1,008.1 | 1,029.5 | 488.0 | +2.1% |
+| quantize | 573.4 | 522.6 | 336.0 | -8.9% |
+| coefficient/exponent access | 27.5 | 24.1 | 40.0 | -12.4% |
+
+The allocation counts are unchanged from the baseline for every case. Timing
+movement is mixed and this Stopwatch harness is not a statistically controlled
+cross-run benchmark; it shows no broad regression or evidence justifying a
+speculative BigDecimal rewrite. Parse and exact-divide timing remain candidates
+for future repeated BenchmarkDotNet measurement if end-to-end workloads show a
+material bottleneck.

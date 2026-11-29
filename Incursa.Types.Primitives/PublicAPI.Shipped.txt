@@ -624,3 +624,15 @@ static readonly Incursa.ShortCode.Empty -> Incursa.ShortCode
 ~static readonly Incursa.Money.MoneyAccountingFormatInfo -> System.Globalization.NumberFormatInfo
 ~static readonly Incursa.Money.MoneyFormatInfo -> System.Globalization.NumberFormatInfo
 ~static readonly Incursa.Money.MoneyNumericFormatInfo -> System.Globalization.NumberFormatInfo
+Incursa.Money.Currency.get -> Incursa.CurrencyCode?
+Incursa.Money.FractionalDigits.get -> int
+Incursa.Money.HasCurrency.get -> bool
+Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency) -> void
+Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> void
+Incursa.Money.RequireCurrency() -> Incursa.CurrencyCode
+Incursa.Money.ToBigDecimalExact() -> Incursa.BigDecimal
+~Incursa.Money.ToCurrencyCodeString() -> string
+static Incursa.Money.FromExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money
+~static Incursa.Money.Parse(string value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money
+static Incursa.Money.TryParse(string? value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode, out Incursa.Money result) -> bool
+static Incursa.Money.TryParse(string? value, Incursa.CurrencyCode currency, out Incursa.Money result) -> bool

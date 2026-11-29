@@ -5,6 +5,9 @@ All notable changes to this project are documented in this file.
 ## [Unreleased]
 
 ### Added
+- Currency-aware `Money` construction, exact parsing/finalization, explicit
+  currency guards, dynamic ISO minor-unit precision, and canonical
+  amount/currency JSON while preserving legacy currency-unspecified shapes.
 - `AclKey`, a source-generated value object for validated, versioned ACL keys with organization, actor, and hierarchical resource-path components.
 - Regression hardening test suite covering strict parsing, boundary semantics, deterministic recurring windows, default-value safety, converter failure behavior, and invariant numeric serialization.
 - Spec-driven low-coverage test suite for `CountryCode`, `CurrencyCode`, `IpAddress`, `PhoneNumber`, `ShortCode`, and `UsaState` covering parse/tryparse, formatting, converter, and serialization contracts.
@@ -20,6 +23,11 @@ All notable changes to this project are documented in this file.
 - `EncryptedString` invariant enforcement partial implementation for Base64 ciphertext validation.
 
 ### Changed
+- `CurrencyCode` now uses a deterministic four-byte packed standard-ISO
+  identity; `Money` remains decimal-backed and measures 24 bytes on the
+  qualified x64 runtime. Zero currency identity means unspecified, never USD.
+- Mixed currencies and currency-unspecified/attributed Money values now fail
+  arithmetic and comparison instead of permitting implicit interpretation.
 - `ShortCode` converted to strict value semantics (`readonly record struct`) with validated parsing.
 - `ShortCode` generation now rejects curated multilingual profanity, slurs, hostile slang, and supported digit substitutions without changing parsing compatibility.
 - `Duration` canonical formatting/comparison corrected, including negative component round-tripping and zero canonical form (`P0D`).

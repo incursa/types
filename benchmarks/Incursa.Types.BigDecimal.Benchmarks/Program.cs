@@ -13,9 +13,11 @@
 // limitations under the License.
 
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Incursa;
 
 const int Iterations = 200_000;
+Console.WriteLine($"CurrencyCode size {Unsafe.SizeOf<CurrencyCode>()} bytes; Money size {Unsafe.SizeOf<Money>()} bytes");
 BigDecimal left = BigDecimal.Parse("12345678901234567890.125");
 BigDecimal right = BigDecimal.Parse("2500.25");
 BigDecimal terminatingDivisor = BigDecimal.Parse("125");
