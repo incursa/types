@@ -5,8 +5,7 @@ workbench:
     - TASK-0001
     - TASK-0002
   codeRefs: []
-  pathHistory:
-    - "C:/docs/spec/README.md"
+  pathHistory: []
   path: /docs/spec/README.md
 ---
 

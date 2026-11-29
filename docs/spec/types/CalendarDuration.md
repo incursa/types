@@ -6,8 +6,7 @@ workbench:
   codeRefs:
     - Incursa.Types.Primitives/CalendarDuration.cs
   path: /docs/spec/types/CalendarDuration.md
-  pathHistory:
-    - "C:/docs/spec/types/CalendarDuration.md"
+  pathHistory: []
 ---
 
 # CalendarDuration Behavioral Specification

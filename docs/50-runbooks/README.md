@@ -3,8 +3,7 @@ workbench:
   type: runbook
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/50-runbooks/README.md"
+  pathHistory: []
   path: /docs/50-runbooks/README.md
 ---
 

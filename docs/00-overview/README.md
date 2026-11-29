@@ -3,8 +3,7 @@ workbench:
   type: doc
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/00-overview/README.md"
+  pathHistory: []
   path: /docs/00-overview/README.md
 ---
 

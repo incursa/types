@@ -8,8 +8,7 @@ workbench:
     - TASK-0004
     - TASK-0009
   codeRefs: []
-  pathHistory:
-    - "C:/docs/spec/test-traceability.md"
+  pathHistory: []
   path: /docs/spec/test-traceability.md
 ---
 

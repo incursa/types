@@ -4,8 +4,7 @@ workbench:
   workItems:
     - TASK-0004
   codeRefs: []
-  pathHistory:
-    - "C:/docs/spec/types/TimeZoneId.md"
+  pathHistory: []
   path: /docs/spec/types/TimeZoneId.md
 ---
 

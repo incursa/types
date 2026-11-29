@@ -3,8 +3,7 @@ workbench:
   type: doc
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/coverage-ratchet-plan.md"
+  pathHistory: []
   path: /docs/coverage-ratchet-plan.md
 ---
 

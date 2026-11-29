@@ -8,8 +8,7 @@ workbench:
     - Incursa.Types.Primitives/BigDecimal.cs
     - Incursa.Types.Primitives/BigDecimalProfile.cs
   path: /docs/spec/types/BigDecimal.md
-  pathHistory:
-    - "C:/docs/spec/types/BigDecimal.md"
+  pathHistory: []
 ---
 
 # BigDecimal Behavioral Specification

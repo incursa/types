@@ -6,8 +6,7 @@ workbench:
   codeRefs:
     - Incursa.Types.Primitives/LocalDateTime.cs
   path: /docs/spec/types/LocalDateTime.md
-  pathHistory:
-    - "C:/docs/spec/types/LocalDateTime.md"
+  pathHistory: []
 ---
 
 # LocalDateTime Behavioral Specification

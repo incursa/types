@@ -7,8 +7,7 @@ workbench:
     - TASK-0004
     - TASK-0010
   codeRefs: []
-  pathHistory:
-    - "C:/docs/spec/compat-decisions.md"
+  pathHistory: []
   path: /docs/spec/compat-decisions.md
 ---
 

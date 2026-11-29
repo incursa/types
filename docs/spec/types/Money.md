@@ -4,8 +4,7 @@ workbench:
   workItems:
     - TASK-0003
   codeRefs: []
-  pathHistory:
-    - "C:/docs/spec/types/Money.md"
+  pathHistory: []
   path: /docs/spec/types/Money.md
 ---
 
