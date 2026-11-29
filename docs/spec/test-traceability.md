@@ -103,6 +103,11 @@ This file maps behavioral specification clauses to concrete tests.
 | SHORTCODE-FORMAT-001 | `docs/spec/types/ShortCode.md` / Formatting/ToString | `Incursa.Types.Tests.SpecDrivenLowCoverageTypesTests.ShortCode_Parse_Generate_Format_And_Converters_AreConsistent` | Implemented |
 | SHORTCODE-CONVERT-001 | `docs/spec/types/ShortCode.md` / Converters/Serialization | `Incursa.Types.Tests.SpecDrivenLowCoverageTypesTests.ShortCode_Parse_Generate_Format_And_Converters_AreConsistent` | Implemented |
 | SHORTCODE-GENERATE-SAFETY-001 | `docs/spec/types/ShortCode.md` / Generation | `Incursa.Types.Tests.ShortCodeGenerationPolicyTests` | Implemented |
+| ACLKEY-GRAMMAR-001 | `docs/spec/types/AclKey.md` / Input Contract | `Incursa.Types.Tests.AclKeyTests.TryParse_ValidGrantKeys_ReturnsTrue`; `IdentifierAndResourceAtomLengthBoundaries_AreExact` | Implemented |
+| ACLKEY-CASE-001 | `docs/spec/types/AclKey.md` / Canonical Value Model | `Incursa.Types.Tests.AclKeyTests.GrammarLabels_AreCaseSensitive`; `EqualityAndHashing_UseExactAcceptedIdentity` | Implemented |
+| ACLKEY-TRYPARSE-001 | `docs/spec/types/AclKey.md` / Parse/TryParse | `Incursa.Types.Tests.AclKeyTests.TryParse_ValidGrantKeys_ReturnsTrue`; `TryParse_InvalidGrantKeys_ReturnsFalse` | Implemented |
+| ACLKEY-PARSE-001 | `docs/spec/types/AclKey.md` / Parse/TryParse | `Incursa.Types.Tests.AclKeyTests.Parse_ValidGrantKeys_PreservesExactIdentity`; `Parse_InvalidGrantKeys_Throws` | Implemented |
+| ACLKEY-BOUNDARY-001 | `docs/spec/types/AclKey.md` / Input Contract | `Incursa.Types.Tests.AclKeyTests.IdentifierAndResourceAtomLengthBoundaries_AreExact`; `ValidGrantKeys`; `InvalidGrantKeys` | Implemented |
 | BVFILE-CONSTRUCT-001 | `docs/spec/types/BvFile.md` / Construction | `Incursa.Types.Tests.AdditionalValueObjectTests.BvFile_FromBase64_CapturesMetadata` | Implemented |
 | BVFILE-PARSE-001 | `docs/spec/types/BvFile.md` / Parse/TryParse | `Incursa.Types.Tests.SpecDrivenSupportingTypesTests.BvFile_FromBase64_DefaultOverload_UsesDefaults` | Implemented |
 | BVFILE-TRYPARSE-001 | `docs/spec/types/BvFile.md` / Factory Validation | `Incursa.Types.Tests.SpecDrivenWaveOneHardeningTests.BvFile_PathFactories_ValidateInputs_AndResolveMimeTypes` | Implemented |

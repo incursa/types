@@ -14,6 +14,7 @@ $requiredSpecs = @(
     'RecurringPeriod',
     'VirtualPath',
     'ShortCode',
+    'AclKey',
     'BvFile',
     'Maybe',
     'EmailAddress',

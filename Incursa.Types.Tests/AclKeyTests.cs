@@ -48,6 +48,16 @@ public sealed class AclKeyTests
     }
 
     [Theory]
+    [MemberData(nameof(ValidGrantKeys))]
+    public void Parse_ValidGrantKeys_PreservesExactIdentity(string caseName, string input)
+    {
+        AclKey parsed = AclKey.Parse(input);
+
+        parsed.Value.ShouldBe(input, caseName);
+        parsed.ToString().ShouldBe(input, caseName);
+    }
+
+    [Theory]
     [MemberData(nameof(InvalidGrantKeys))]
     public void TryParse_InvalidGrantKeys_ReturnsFalse(string caseName, string input)
     {
@@ -59,5 +69,40 @@ public sealed class AclKeyTests
     public void Parse_InvalidGrantKeys_Throws(string caseName, string input)
     {
         Should.Throw<ArgumentOutOfRangeException>(() => AclKey.Parse(input), caseName);
+    }
+
+    [Fact]
+    public void IdentifierAndResourceAtomLengthBoundaries_AreExact()
+    {
+        string accepted = new('a', 128);
+        string rejected = new('a', 129);
+
+        AclKey.TryParse($"acl:v1:org:{accepted}:actor:{accepted}:res:{accepted}", out _).ShouldBeTrue();
+        AclKey.TryParse($"acl:v1:org:{rejected}:actor:a:res:a", out _).ShouldBeFalse();
+        AclKey.TryParse($"acl:v1:org:a:actor:{rejected}:res:a", out _).ShouldBeFalse();
+        AclKey.TryParse($"acl:v1:org:a:actor:a:res:{rejected}", out _).ShouldBeFalse();
+    }
+
+    [Theory]
+    [InlineData("Acl:v1:org:o:actor:a:res:r")]
+    [InlineData("acl:V1:org:o:actor:a:res:r")]
+    [InlineData("acl:v1:Org:o:actor:a:res:r")]
+    [InlineData("acl:v1:org:o:Actor:a:res:r")]
+    [InlineData("acl:v1:org:o:actor:a:Res:r")]
+    public void GrammarLabels_AreCaseSensitive(string input)
+    {
+        AclKey.TryParse(input, out _).ShouldBeFalse();
+    }
+
+    [Fact]
+    public void EqualityAndHashing_UseExactAcceptedIdentity()
+    {
+        AclKey upperIdentifier = AclKey.Parse("acl:v1:org:Org:actor:Actor:res:Resource");
+        AclKey sameUpperIdentifier = AclKey.Parse("acl:v1:org:Org:actor:Actor:res:Resource");
+        AclKey lowerIdentifier = AclKey.Parse("acl:v1:org:org:actor:actor:res:resource");
+
+        upperIdentifier.ShouldBe(sameUpperIdentifier);
+        upperIdentifier.GetHashCode().ShouldBe(sameUpperIdentifier.GetHashCode());
+        upperIdentifier.ShouldNotBe(lowerIdentifier);
     }
 }
