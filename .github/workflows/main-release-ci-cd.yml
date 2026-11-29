@@ -254,7 +254,19 @@ jobs:
           git push origin "refs/tags/$tag"
 
   unlist_legacy_versions:
-    if: github.event_name == 'workflow_dispatch' && inputs.unlist_legacy_versions
+    needs: [validate, publish_nuget_org, tag_release]
+    if: >-
+      always() &&
+      (
+        (github.event_name == 'workflow_dispatch' && inputs.unlist_legacy_versions) ||
+        (
+          github.ref == 'refs/heads/main' &&
+          needs.validate.result == 'success' &&
+          needs.publish_nuget_org.result == 'success' &&
+          needs.tag_release.result == 'success' &&
+          needs.validate.outputs.package_version == '2.0.0'
+        )
+      )
     runs-on: ubuntu-latest
     permissions:
       contents: read
