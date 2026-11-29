@@ -3,8 +3,7 @@ workbench:
   type: doc
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/60-tracking/migration-coherent-v1-2026-02-20.md"
+  pathHistory: []
   path: /docs/60-tracking/migration-coherent-v1-2026-02-20.md
 owner: platform
 status: active

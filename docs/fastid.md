@@ -3,8 +3,7 @@ workbench:
   type: doc
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/fastid.md"
+  pathHistory: []
   path: /docs/fastid.md
 ---
 

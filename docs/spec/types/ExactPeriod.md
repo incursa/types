@@ -6,8 +6,7 @@ workbench:
   codeRefs:
     - Incursa.Types.Primitives/ExactPeriod.cs
   path: /docs/spec/types/ExactPeriod.md
-  pathHistory:
-    - "C:/docs/spec/types/ExactPeriod.md"
+  pathHistory: []
 ---
 
 # ExactPeriod Behavioral Specification

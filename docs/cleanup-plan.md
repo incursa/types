@@ -3,8 +3,7 @@ workbench:
   type: doc
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/cleanup-plan.md"
+  pathHistory: []
   path: /docs/cleanup-plan.md
 ---
 

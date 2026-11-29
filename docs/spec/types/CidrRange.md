@@ -3,8 +3,7 @@ workbench:
   type: doc
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/spec/types/CidrRange.md"
+  pathHistory: []
   path: /docs/spec/types/CidrRange.md
 ---
 

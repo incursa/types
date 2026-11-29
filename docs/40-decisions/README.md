@@ -3,8 +3,7 @@ workbench:
   type: adr
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/40-decisions/README.md"
+  pathHistory: []
   path: /docs/40-decisions/README.md
 ---
 

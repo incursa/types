@@ -3,8 +3,7 @@ workbench:
   type: doc
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/quality-gate-execution-plan.md"
+  pathHistory: []
   path: /docs/quality-gate-execution-plan.md
 ---
 

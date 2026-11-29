@@ -6,8 +6,7 @@ workbench:
   codeRefs:
     - Incursa.Types.Primitives/ElapsedDuration.cs
   path: /docs/spec/types/ElapsedDuration.md
-  pathHistory:
-    - "C:/docs/spec/types/ElapsedDuration.md"
+  pathHistory: []
 ---
 
 # ElapsedDuration Behavioral Specification

@@ -3,8 +3,7 @@ workbench:
   type: guide
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/20-architecture/README.md"
+  pathHistory: []
   path: /docs/20-architecture/README.md
 ---
 
