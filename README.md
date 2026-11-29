@@ -4,7 +4,7 @@ A set of reusable value objects and helper abstractions that can be shared acros
 
 ## Release status
 
-The current hardening release introduces **breaking behavioral changes** to improve safety. Review migration notes before upgrading:
+The current hardening release introduces **breaking behavioral changes** to improve safety. Review the [semantic-versioning policy](docs/versioning.md) and migration notes before upgrading:
 
 - [`docs/migration-v2.md`](docs/migration-v2.md)
 - [`CHANGELOG.md`](CHANGELOG.md)

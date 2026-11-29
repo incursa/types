@@ -46,28 +46,11 @@ jobs:
       - name: Install PowerShell
         uses: PSModule/install-powershell@v1
 
-      - name: Determine Version
+      - name: Determine development version
         id: git_version
         shell: pwsh
         run: |
-          $now = [System.DateTime]::UtcNow
-          $revision = $now.Hour * 60 + $now.Minute
-          $baseVersion = "$($now.Year).$($now.Month).$($now.Day).$revision"
-          $version = $baseVersion
-
-          try {
-            $branchName = (git rev-parse --abbrev-ref HEAD).Trim()
-            Write-Host "Branch name: $branchName"
-            $mainBranches = @("main", "master")
-
-            if ($branchName -and ($mainBranches -notcontains $branchName.ToLowerInvariant())) {
-              $safeBranch = $branchName -replace '[^A-Za-z0-9-]', '-'
-              $version = "$baseVersion-$safeBranch"
-            }
-          } catch {
-            Write-Warning "Could not determine git branch. Using base version."
-          }
-
+          $version = "0.0.0-ci.${{ github.run_number }}.${{ github.run_attempt }}"
           Write-Host "Calculated Version: $version"
           echo "semVer=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
