@@ -51,6 +51,34 @@ public class SpecDrivenLowCoverageTypesTests
     }
 
     [Fact]
+    public void CurrencyCode_Default_IsAnInvalidButNonThrowingSentinel()
+    {
+        CurrencyCode value = default;
+
+        value.Code.ShouldBeNull();
+        value.NumericCode.ShouldBe(0);
+        value.MinorUnit.ShouldBe(0);
+        value.ToString().ShouldBeEmpty();
+
+        Span<char> destination = stackalloc char[0];
+        value.TryFormat(destination, out int written, default, null).ShouldBeTrue();
+        written.ShouldBe(0);
+        JsonSerializer.Serialize(value).ShouldBe("null");
+    }
+
+    [Fact]
+    public void CurrencyCode_MetadataSnapshot_IsVersionedAndStableForReferenceCases()
+    {
+        CurrencyCode.MetadataRevision.ShouldBe("incursa-types-currency-metadata-1");
+
+        CurrencyCode.Parse("USD").ShouldBe(new CurrencyCode("usd"));
+        CurrencyCode.Parse("JPY").MinorUnit.ShouldBe(0);
+        CurrencyCode.Parse("BHD").MinorUnit.ShouldBe(3);
+        CurrencyCode.Parse("CLF").MinorUnit.ShouldBe(4);
+        CurrencyCode.Parse("XTS").NumericCode.ShouldBe(963);
+    }
+
+    [Fact]
     public void CountryCode_Parse_AcceptsAlpha2_Alpha3_AndCultureTags()
     {
         CountryCode fromTwo = CountryCode.Parse("us");

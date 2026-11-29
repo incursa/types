@@ -23,6 +23,7 @@ public sealed class PrimitivePackageBoundaryTests
         typeof(BigDecimal),
         typeof(BigDecimalProfile),
         typeof(CalendarDuration),
+        typeof(CurrencyCode),
         typeof(Duration),
         typeof(ElapsedDuration),
         typeof(ExactPeriod),
@@ -56,7 +57,9 @@ public sealed class PrimitivePackageBoundaryTests
         Assembly primitivesAssembly = typeof(FastId).Assembly;
         Type[] forwardedTypes = typeof(BvFile).Assembly.GetForwardedTypes();
 
-        primitivesAssembly.GetExportedTypes().ShouldAllBe(type => forwardedTypes.Contains(type));
+        primitivesAssembly.GetExportedTypes().ShouldAllBe(type =>
+            forwardedTypes.Contains(type) ||
+            (type.DeclaringType != null && forwardedTypes.Contains(type.DeclaringType)));
     }
 
     [Fact]
@@ -73,6 +76,15 @@ public sealed class PrimitivePackageBoundaryTests
         Type? resolvedType = Type.GetType("Incursa.BigDecimal, Incursa.Types", throwOnError: true);
 
         resolvedType.ShouldBe(typeof(BigDecimal));
+    }
+
+    [Fact]
+    public void AssemblyQualifiedCurrencyCodeIdentityResolvesThroughRichPackageForwarder()
+    {
+        Type? resolvedType = Type.GetType("Incursa.CurrencyCode, Incursa.Types", throwOnError: true);
+
+        resolvedType.ShouldBe(typeof(CurrencyCode));
+        typeof(CurrencyCode).Assembly.GetName().Name.ShouldBe("Incursa.Types.Primitives");
     }
 
     [Fact]

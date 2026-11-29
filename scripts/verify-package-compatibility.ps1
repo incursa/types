@@ -146,6 +146,7 @@ using Incursa;
 using System.Text.Json;
 
 BigDecimal exact = BigDecimal.Parse("12345678901234567890.0100");
+CurrencyCode currency = CurrencyCode.Parse("USD");
 CalendarDuration calendar = CalendarDuration.Parse("P1Y1DT1.0000001S");
 ElapsedDuration elapsed = ElapsedDuration.Parse("-PT1.0000001S");
 LocalDateTime local = LocalDateTime.Parse("2024-02-29T12:34:56.1234567");
@@ -156,6 +157,8 @@ if (exact.ToString() != "1234567890123456789001e-2" ||
     elapsed.Units != -10000001 ||
     LocalDateTime.FromTicks(local.Ticks) != local ||
     period.Elapsed.Units != 1 ||
+    currency.NumericCode != 840 ||
+    typeof(CurrencyCode).Assembly.GetName().Name != "Incursa.Types.Primitives" ||
     JsonSerializer.Deserialize<CalendarDuration>(JsonSerializer.Serialize(calendar)) != calendar)
 {
     return 1;
@@ -213,6 +216,17 @@ return 0;
         "--configuration", "Release",
         "-p:PackageVersion=0.9.0-compatbaseline"
     )
+    $baselinePrimitivesProject = Join-Path $baselineRoot "Incursa.Types.Primitives/Incursa.Types.Primitives.csproj"
+    if (Test-Path -LiteralPath $baselinePrimitivesProject) {
+        Invoke-DotNet @(
+            "pack",
+            $baselinePrimitivesProject,
+            "--configuration", "Release",
+            "--output", $baselinePackages,
+            "--no-build",
+            "-p:PackageVersion=0.9.0-compatbaseline"
+        )
+    }
     Invoke-DotNet @(
         "pack",
         (Join-Path $baselineRoot "Incursa.Types/Incursa.Types.csproj"),
@@ -233,12 +247,15 @@ return 0;
 using Incursa;
 
 Money money = new(12.34m);
+CurrencyCode currency = CurrencyCode.Parse("usd");
 Duration duration = Duration.Parse("PT1H");
 Percentage percentage = Percentage.ParseScaled("12.5");
 
-if (money.Value != 12.34m || duration.Hours != 1 || percentage.Value != 0.125m ||
+if (money.Value != 12.34m || duration.Hours != 1 || percentage.Value != 0.125m || currency.Code != "USD" ||
     typeof(Money).Assembly.GetName().Name != "Incursa.Types.Primitives" ||
-    Type.GetType("Incursa.Money, Incursa.Types", throwOnError: true) != typeof(Money))
+    typeof(CurrencyCode).Assembly.GetName().Name != "Incursa.Types.Primitives" ||
+    Type.GetType("Incursa.Money, Incursa.Types", throwOnError: true) != typeof(Money) ||
+    Type.GetType("Incursa.CurrencyCode, Incursa.Types", throwOnError: true) != typeof(CurrencyCode))
 {
     return 1;
 }
