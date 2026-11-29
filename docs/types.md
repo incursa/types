@@ -94,6 +94,7 @@ This document provides quick guidance for the most commonly used value objects. 
 * Combine with JSON/type converters for consistent serialization and model binding.
 
 ## Specification source
-* Authoritative expected behavior for concrete types is documented in `docs/spec/types/*.md`.
+* Native structured specifications in the SpecAttest `incursa-types` project are the normative authority.
+* `docs/spec/types/*.md` files are reviewable repository mirrors and implementation guidance; they do not replace the native requirements.
 * Compatibility decisions are tracked in `docs/spec/compat-decisions.md`.
 * Test-to-spec mapping is tracked in `docs/spec/test-traceability.md`.
