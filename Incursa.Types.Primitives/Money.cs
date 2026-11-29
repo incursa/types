@@ -251,6 +251,15 @@ public readonly record struct Money
     /// <summary>Returns the exact finite-decimal representation of this finalized value.</summary>
     public BigDecimal ToBigDecimalExact() => BigDecimal.FromDecimalExact(rawValue);
 
+    /// <summary>
+    /// Returns the explicit currency or throws when this is a legacy
+    /// currency-unspecified value.
+    /// </summary>
+    public CurrencyCode RequireCurrency() => hasCurrency
+        ? currency
+        : throw new InvalidOperationException(
+            "This Money value has no explicit currency. Resolve the currency at the data boundary before continuing.");
+
     private static decimal NormalizeToTwoDecimalPlaces(decimal value)
     {
         return Math.Round(value, 2, MidpointRounding.ToEven);
@@ -422,6 +431,27 @@ public readonly record struct Money
 
     public static Money Parse(string value) => new(decimal.Parse(value, NumberStyles.Number, CultureInfo.InvariantCulture));
 
+    /// <summary>
+    /// Parses an invariant amount and finalizes it using the supplied currency.
+    /// Exact ungrouped decimal text is parsed through <see cref="BigDecimal"/>;
+    /// legacy invariant group separators are also accepted.
+    /// </summary>
+    public static Money Parse(
+        string value,
+        CurrencyCode currency,
+        BigDecimalRoundingMode roundingMode = BigDecimalRoundingMode.ToNearestTiesToEven)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        ValidateCurrency(currency);
+        ValidateRoundingMode(roundingMode);
+        if (!TryParseCurrencyAmount(value, out BigDecimal exact))
+        {
+            throw new FormatException("The value is not a valid invariant monetary amount.");
+        }
+
+        return FromExact(exact, currency, roundingMode);
+    }
+
     public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out Money result)
     {
         if (decimal.TryParse(s, NumberStyles.Number, provider ?? CultureInfo.InvariantCulture, out var id))
@@ -465,6 +495,69 @@ public readonly record struct Money
         }
 
         id = default;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to parse and finalize an invariant amount using the supplied
+    /// currency and midpoint-to-even rounding.
+    /// </summary>
+    public static bool TryParse(
+        [NotNullWhen(true)] string? value,
+        CurrencyCode currency,
+        out Money result) =>
+        TryParse(value, currency, BigDecimalRoundingMode.ToNearestTiesToEven, out result);
+
+    /// <summary>
+    /// Attempts to parse and finalize an invariant amount using the supplied
+    /// currency and rounding mode.
+    /// </summary>
+    public static bool TryParse(
+        [NotNullWhen(true)] string? value,
+        CurrencyCode currency,
+        BigDecimalRoundingMode roundingMode,
+        out Money result)
+    {
+        result = default;
+        if (string.IsNullOrWhiteSpace(currency.Code) ||
+            !Enum.IsDefined(roundingMode) ||
+            !TryParseCurrencyAmount(value, out BigDecimal exact))
+        {
+            return false;
+        }
+
+        try
+        {
+            result = FromExact(exact, currency, roundingMode);
+            return true;
+        }
+        catch (OverflowException)
+        {
+            result = default;
+            return false;
+        }
+    }
+
+    private static bool TryParseCurrencyAmount(
+        [NotNullWhen(true)] string? value,
+        out BigDecimal result)
+    {
+        if (BigDecimal.TryParse(value, out result))
+        {
+            return true;
+        }
+
+        if (decimal.TryParse(
+                value,
+                NumberStyles.Number,
+                CultureInfo.InvariantCulture,
+                out decimal grouped))
+        {
+            result = BigDecimal.FromDecimalExact(grouped);
+            return true;
+        }
+
+        result = default;
         return false;
     }
 
@@ -762,16 +855,31 @@ public readonly record struct Money
                     throw new JsonException("Currency-aware Money requires amount and currency properties.");
                 }
 
-                decimal amount = amountElement.ValueKind switch
+                if (!CurrencyCode.TryParse(currencyElement.GetString(), out CurrencyCode parsedCurrency))
                 {
-                    JsonValueKind.String => decimal.Parse(
-                        amountElement.GetString()!,
-                        NumberStyles.Number,
-                        CultureInfo.InvariantCulture),
-                    JsonValueKind.Number when amountElement.TryGetDecimal(out decimal numeric) => numeric,
-                    _ => throw new JsonException("Money amount must be an invariant decimal string or number."),
-                };
-                return new Money(amount, CurrencyCode.Parse(currencyElement.GetString()!));
+                    throw new JsonException("Money currency must be a recognized currency code.");
+                }
+                if (amountElement.ValueKind == JsonValueKind.String)
+                {
+                    try
+                    {
+                        return Parse(amountElement.GetString()!, parsedCurrency);
+                    }
+                    catch (Exception exception) when (exception is FormatException or OverflowException)
+                    {
+                        throw new JsonException(
+                            "Money amount must be a representable invariant decimal string.",
+                            exception);
+                    }
+                }
+
+                if (amountElement.ValueKind == JsonValueKind.Number &&
+                    amountElement.TryGetDecimal(out decimal numeric))
+                {
+                    return new Money(numeric, parsedCurrency);
+                }
+
+                throw new JsonException("Money amount must be an invariant decimal string or number.");
             }
 
             throw new JsonException();

@@ -4,6 +4,10 @@ Incursa.Money.FractionalDigits.get -> int
 Incursa.Money.HasCurrency.get -> bool
 Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency) -> void
 Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> void
+Incursa.Money.RequireCurrency() -> Incursa.CurrencyCode
 Incursa.Money.ToBigDecimalExact() -> Incursa.BigDecimal
+~static Incursa.Money.Parse(string value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money
 static Incursa.Money.FromExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money
+static Incursa.Money.TryParse(string? value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode, out Incursa.Money result) -> bool
+static Incursa.Money.TryParse(string? value, Incursa.CurrencyCode currency, out Incursa.Money result) -> bool
 ~Incursa.Money.ToCurrencyCodeString() -> string

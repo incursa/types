@@ -76,9 +76,11 @@ The bounded candidate adds, without removing existing members:
 new Money(decimal value, CurrencyCode currency)
 new Money(decimal value, CurrencyCode currency, BigDecimalRoundingMode mode)
 Money.FromExact(BigDecimal value, CurrencyCode currency, BigDecimalRoundingMode mode)
+Money.Parse(string value, CurrencyCode currency, BigDecimalRoundingMode mode)
 
 bool HasCurrency { get; }
 CurrencyCode? Currency { get; }
+CurrencyCode RequireCurrency()
 int FractionalDigits { get; }
 BigDecimal ToBigDecimalExact()
 string ToCurrencyCodeString()
@@ -97,6 +99,31 @@ identity explicit without changing old payloads. Non-USD values reject the
 legacy English dollar/cent word formatter; explicit localization is future
 work, not an implicit label substitution.
 
+Currency-aware parsing retains invariant input as `BigDecimal` until the
+currency scale and rounding mode are applied. It also accepts the legacy
+invariant grouped numeric form. `TryParse` returns `false` for malformed,
+unrepresentable, invalid-currency, and invalid-rounding inputs. Explicit JSON
+string amounts use the same exact path rather than parsing to `decimal` first.
+
+## Missing currency at data boundaries
+
+Absence of currency means **unknown or unspecified**, never USD. The ingestion
+rule depends on what the source actually guarantees:
+
+| Source state | Required handling |
+| --- | --- |
+| amount and currency columns are present | Parse/finalize them together with `Money.Parse(text, currency)` or `new Money(decimal, currency)` |
+| currency is defined by the account, ledger, file, or job | Resolve that context first, then construct Money; record that provenance outside Money |
+| currency is genuinely unknown | Retain the raw `decimal`/`BigDecimal` and nullable currency metadata outside Money; do not finalize or invent USD |
+| known legacy two-decimal finalized value | `new Money(decimal)` remains supported as currency-unspecified compatibility data |
+
+The last case is deliberately not a holding area for arbitrary unresolved
+amounts: the legacy constructor immediately rounds to two decimals. A KWD or
+CLF source can therefore lose information if it is first placed in legacy
+Money. `RequireCurrency()` provides a fail-fast guard before currency-required
+processing. Currency-unspecified Money cannot be combined or compared with an
+explicit-currency value.
+
 ## Calculation boundary
 
 `BigDecimal` is the exact finite-decimal intermediate. Algorithms retain
@@ -105,6 +132,13 @@ separate `BigDecimal` values and an explicit `CurrencyCode`, then call
 prices remain numeric inputs, not `Money`. Line-versus-total stages,
 allocation residual order, settlement/cash increments, and reconciliation are
 Financial Calculations policies, not `Money` state.
+
+Money provides no exchange operation. Multiplication by a numeric scalar keeps
+the source currency and cannot produce a target-currency value. FX conversion
+requires a separately owned exchange-rate operation with explicit source and
+target currencies, rate provenance/effective time, intermediate precision,
+and a target finalization policy. Adding USD to EUR remains an error; applying
+a decimal scalar to USD still returns USD and must not be presented as EUR.
 
 For authoritative finalized invoice lines, sum `Money` values. For calculated
 unrounded lines, sum `BigDecimal` values under an explicit total-stage policy,
@@ -122,10 +156,27 @@ Adding currency state increases the managed value-type layout. Direct
 measurement on x64 showed `Unsafe.SizeOf<Money>()` increasing from 16 bytes at
 baseline `4bb4f15` to 40 bytes in the candidate. Unsafe/native layout, interop,
 raw-memory persistence, and consumers that assumed a fixed size are therefore
-breaking surfaces. This candidate must
-not ship as an ordinary minor release until the owner accepts a major-version
-boundary or selects a different reviewed representation. Ordinary managed IL
-consumer success is necessary but not sufficient evidence.
+breaking surfaces. The owner acknowledged this impact on 2026-11-29 and
+prioritized correctness and ease of use for the known primary consumer over
+preserving raw layout. That direction permits continued proving work but does
+not itself publish a package or approve unrelated breaking changes. Ordinary
+managed IL consumer success remains necessary evidence.
+
+## BigDecimal correctness and performance evidence
+
+The existing BigDecimal suites cover bounded parsing, malformed and oversized
+input, canonical formatting, exact decimal/integer conversion, arithmetic,
+every rounding mode, non-terminating division failure, Decimal38 comparison to
+`SqlDecimal`, and independent generated vectors. The hosted Types quality gate
+also runs coverage and mutation testing.
+
+The unchanged benchmark harness was rerun on 2026-11-29 after this Money slice.
+Representative operations remained in the same allocation classes as the
+2026-11-27 baseline: parse 1,379 ns / 192 B, format 256 ns / 112 B, add 773 ns /
+416 B, multiply 687 ns / 424 B, exact divide 661 ns / 312 B, rounded divide
+1,097 ns / 488 B, and quantize 507 ns / 336 B per operation. Stopwatch results
+are workstation evidence rather than a cross-machine performance guarantee;
+no BigDecimal implementation changed in this slice.
 
 ## Metadata and historical reproduction
 
@@ -164,15 +215,20 @@ historical string.
 | USD plus EUR | classified mixed-currency failure |
 | USD plus legacy Money | classified missing-currency failure |
 | explicit KWD JSON round trip | amount and currency preserved |
+| exact CLF text `1.23445`, ties-to-even | CLF `1.2344`; no pre-rounding through decimal |
+| database amount with absent currency | remains unresolved raw numeric data; no implicit USD |
+| legacy Money passed into currency-required flow | `RequireCurrency()` fails |
+| USD multiplied by numeric `0.9` | scaled USD; never EUR or an implicit exchange |
 | default Money | equal to legacy zero; no currency |
 | three finalized USD `0.34` lines | USD `1.02` |
 | three exact USD `0.335` inputs under total-stage policy | USD `1.00`, with stage disclosed |
 | BigDecimal beyond decimal range | explicit finalization overflow; no approximation |
 
-## Owner choices still required
+## Owner direction and choices still required
 
-- Accept a major-version/layout boundary for the evolved struct, or request a
-  different compatibility tradeoff.
+- Layout growth is acknowledged and is no longer the primary design gate for
+  the known owner-operated migration; release/versioning still must disclose
+  it.
 - Confirm the explicit-currency JSON property names and whether numeric amount
   tokens are accepted in addition to canonical strings.
 - Confirm CurrencyCode identity semantics if metadata snapshots can vary.

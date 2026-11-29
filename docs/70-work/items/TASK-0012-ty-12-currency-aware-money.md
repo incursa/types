@@ -44,6 +44,12 @@ or authorize downstream removal of `MonetaryAmount`.
 - [ ] Demonstrate 0, 2, 3, and 4 fractional-digit currencies and explicit
   rounding modes at a finalization boundary.
 - [ ] Reject mixed explicit currencies and legacy/explicit arithmetic.
+- [ ] Treat missing source currency as unresolved, never implicit USD, and
+  prove that legacy two-decimal Money is not an unrounded holding value.
+- [ ] Prove exact currency-aware text/JSON parsing and keep exchange conversion
+  outside Money.
+- [ ] Recheck BigDecimal correctness suites and the existing performance
+  harness after the Money changes.
 - [ ] Prove source, ordinary compiled-consumer, serialization, package graph,
   and value-type layout compatibility separately.
 - [ ] Add granular draft SpecAttest requirements and independent scenarios.
