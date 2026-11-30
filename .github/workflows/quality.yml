@@ -346,7 +346,8 @@ jobs:
         working-directory: Incursa.Types.Tests
         run: |
           ../.tools/dotnet-stryker \
-            -p ../Incursa.Types/Incursa.Types.csproj \
+            -p Incursa.Types.csproj \
+            --target-framework net8.0 \
             -l Basic \
             -L \
             -m "**/Money.cs" \
@@ -366,7 +367,8 @@ jobs:
         working-directory: Incursa.Types.Tests
         run: |
           ../.tools/dotnet-stryker \
-            -p ../Incursa.Types/Incursa.Types.csproj \
+            -p Incursa.Types.csproj \
+            --target-framework net8.0 \
             -l Basic \
             -L \
             -m "**/JsonContext.cs" \

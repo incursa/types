@@ -102,7 +102,7 @@ jobs:
   publish_github_packages:
     needs: build
     runs-on: ubuntu-latest
-    if: ${{ contains(github.ref_name, '-') }}
+    if: ${{ github.ref_type == 'tag' && contains(github.ref_name, '-') }}
     outputs:
       publish_status: ${{ steps.publish_status.outputs.publish_status }}
       publish_target: ${{ steps.publish_status.outputs.publish_target }}
