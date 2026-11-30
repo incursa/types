@@ -304,12 +304,12 @@ jobs:
         run: dotnet restore Incursa.Core.slnx
 
       - name: Run platform timezone and temporal matrix
-        run: dotnet test Incursa.Core.slnx --configuration Release --filter "FullyQualifiedName~TimeZoneId|FullyQualifiedName~TemporalPrimitiveTests"
+        run: dotnet test Incursa.Core.slnx --configuration Release --framework net8.0 --filter "FullyQualifiedName~TimeZoneId|FullyQualifiedName~TemporalPrimitiveTests"
 
       - name: Verify invariant-globalization failure contract
         env:
           DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: 1
-        run: dotnet test Incursa.Core.slnx --configuration Release --filter "FullyQualifiedName~InvariantGlobalizationReportsUnavailablePlatformData"
+        run: dotnet test Incursa.Core.slnx --configuration Release --framework net8.0 --filter "FullyQualifiedName~InvariantGlobalizationReportsUnavailablePlatformData"
 
   mutation:
     name: Mutation Testing (Stryker)

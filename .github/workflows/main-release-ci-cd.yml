@@ -78,7 +78,7 @@ jobs:
         run: dotnet build Incursa.Core.slnx --configuration Release --no-restore --warnaserror -p:Version=${{ needs.version.outputs.version }} -p:ContinuousIntegrationBuild=true
 
       - name: Test
-        run: dotnet test Incursa.Core.slnx --configuration Release --no-build
+        run: dotnet test Incursa.Core.slnx --configuration Release --framework net8.0 --no-build
 
       - name: Pack and validate packages
         shell: pwsh
