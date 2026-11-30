@@ -14,10 +14,7 @@ tags:
 related:
   specs: []
   adrs: []
-  files:
-    - /docs/migration-v2.md
-    - /docs/spec/compat-decisions.md
-    - /docs/60-tracking/ty-11-currency-boundary-2026-11-28.md
+  files: []
   prs: []
   issues: []
   branches:
