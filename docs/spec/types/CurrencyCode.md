@@ -65,9 +65,11 @@ unit metadata; it does not define monetary, cash-rounding, or historical policy.
 - `MinorUnit` is reproducible snapshot metadata only. It is not a cash denomination, rounding mandate, jurisdictional rule, or effective-dated historical answer.
 
 ## Package ownership and compatibility
-- `CurrencyCode` is defined once by `Incursa.Types.Primitives` in namespace `Incursa`.
-- `Incursa.Types` forwards `CurrencyCode`; CLR forwarding of the declaring type preserves access to its public nested converter types for previously compiled full-package consumers.
-- The primitives package must retain zero external runtime NuGet dependencies.
+- `CurrencyCode` is defined by `Incursa.Types` in namespace `Incursa`.
+- The removed `Incursa.Types.Primitives` assembly is not retained as a
+  compatibility package; consumers of that assembly identity must recompile.
+- The .NET 8 asset keeps modern framework interfaces. The .NET Standard 2.0
+  asset keeps concrete string-based parsing without those interfaces.
 - Consumers must not introduce a competing currency type or metadata catalog.
 
 ## Error Contracts

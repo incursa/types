@@ -22,11 +22,14 @@ namespace Incursa;
 
 [JsonConverter(typeof(CountryCodeJsonConverter))]
 [TypeConverter(typeof(CountryCodeTypeConverter))]
-public readonly record struct CountryCode : IParsable<CountryCode>, ISpanFormattable
+public readonly record struct CountryCode
+#if NET8_0_OR_GREATER
+    : IParsable<CountryCode>, ISpanFormattable
+#endif
 {
     public CountryCode(string code)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(code);
+        CompatGuard.ThrowIfNullOrWhiteSpace(code);
 
         RegionInfo region = CreateRegionInfo(code);
         TwoLetterCode = region.TwoLetterISORegionName.ToUpperInvariant();
@@ -62,7 +65,7 @@ public readonly record struct CountryCode : IParsable<CountryCode>, ISpanFormatt
 
         try
         {
-            result = new CountryCode(s);
+            result = new CountryCode(s!);
             return true;
         }
         catch

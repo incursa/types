@@ -3,14 +3,15 @@ workbench:
   type: doc
   workItems: []
   codeRefs:
-    - Incursa.Types.Primitives/CurrencyCode.cs
-    - Incursa.Types/PrimitiveTypeForwarders.cs
-    - scripts/verify-package-compatibility.ps1
+    - Incursa.Types/Primitives/CurrencyCode.cs
+    - scripts/verify-types-packages.ps1
   pathHistory: []
   path: /docs/60-tracking/ty-11-currency-boundary-2026-11-28.md
 ---
 
 # TY-11 currency boundary qualification
+
+> Superseded for package ownership by [TY-13](../70-work/items/TASK-0013-ty-13-types-consolidation-netstandard.md). The CurrencyCode value remains in the core `Incursa.Types` package; the separate Primitives package and type forwarders are removed.
 
 ## Decision candidate
 

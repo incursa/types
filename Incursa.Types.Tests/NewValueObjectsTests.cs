@@ -4,6 +4,14 @@ namespace Incursa.Types.Tests;
 
 public class NewValueObjectsTests
 {
+#if NETFRAMEWORK
+    private const string EasternZoneId = "Eastern Standard Time";
+    private const string PacificZoneId = "Pacific Standard Time";
+#else
+    private const string EasternZoneId = "America/New_York";
+    private const string PacificZoneId = "America/Los_Angeles";
+#endif
+
     [Fact]
     public void EmailAddress_Normalizes_Domain_And_Local()
     {
@@ -27,7 +35,7 @@ public class NewValueObjectsTests
     [InlineData("+44 20 7031 3000", "+442070313000", "GB")]
     public void PhoneNumber_Formats_To_E164(string raw, string expected, string region)
     {
-        var number = PhoneNumber.Parse(raw);
+        var number = PhoneNumberParser.Parse(raw, region);
 
         number.Number.ShouldBe(expected);
         number.RegionCode.ShouldBe(region);
@@ -38,7 +46,7 @@ public class NewValueObjectsTests
     [InlineData("12345")]
     public void PhoneNumber_Rejects_ShortCodes(string value)
     {
-        Should.Throw<FormatException>(() => PhoneNumber.Parse(value));
+        Should.Throw<FormatException>(() => PhoneNumberParser.Parse(value, "GB"));
     }
 
     [Fact]
@@ -67,7 +75,11 @@ public class NewValueObjectsTests
     {
         var tz = TimeZoneId.Parse("Pacific Standard Time");
 
+#if NETFRAMEWORK
+        tz.CanonicalId.ShouldBe(PacificZoneId);
+#else
         tz.CanonicalId.ShouldBe("America/Los_Angeles");
+#endif
         tz.TimeZoneInfo.DisplayName.ShouldContain("Pacific");
     }
 
@@ -117,7 +129,7 @@ public class NewValueObjectsTests
             Phone = PhoneNumber.Parse("+14155552671"),
             Country = CountryCode.Parse("US"),
             Currency = CurrencyCode.Parse("USD"),
-            TimeZone = TimeZoneId.Parse("America/New_York"),
+            TimeZone = TimeZoneId.Parse(EasternZoneId),
             Locale = Locale.Parse("fr-FR"),
             Url = Url.Parse("https://example.com/foo"),
             Ip = IpAddress.Parse("127.0.0.1"),
@@ -131,7 +143,7 @@ public class NewValueObjectsTests
         roundtrip["Phone"].GetString().ShouldBe("+14155552671");
         roundtrip["Country"].GetString().ShouldBe("US");
         roundtrip["Currency"].GetString().ShouldBe("USD");
-        roundtrip["TimeZone"].GetString().ShouldBe(TimeZoneId.Parse("America/New_York").ToString());
+        roundtrip["TimeZone"].GetString().ShouldBe(TimeZoneId.Parse(EasternZoneId).ToString());
         roundtrip["Locale"].GetString().ShouldBe("fr-FR");
         roundtrip["Url"].GetString().ShouldBe("https://example.com/foo");
         roundtrip["Ip"].GetString().ShouldBe("127.0.0.1");

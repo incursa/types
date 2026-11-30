@@ -22,11 +22,14 @@ namespace Incursa;
 
 [JsonConverter(typeof(LocaleJsonConverter))]
 [TypeConverter(typeof(LocaleTypeConverter))]
-public readonly record struct Locale : IParsable<Locale>, ISpanFormattable
+public readonly record struct Locale
+#if NET8_0_OR_GREATER
+    : IParsable<Locale>, ISpanFormattable
+#endif
 {
     public Locale(string tag)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(tag);
+        CompatGuard.ThrowIfNullOrWhiteSpace(tag);
 
         CultureInfo culture = CreateCulture(tag);
         Bcp47Tag = culture.Name;
@@ -59,7 +62,7 @@ public readonly record struct Locale : IParsable<Locale>, ISpanFormattable
 
         try
         {
-            result = new Locale(s);
+            result = new Locale(s!);
             return true;
         }
         catch

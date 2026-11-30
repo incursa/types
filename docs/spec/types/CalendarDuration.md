@@ -4,7 +4,7 @@ workbench:
   workItems:
     - TASK-0009
   codeRefs:
-    - Incursa.Types.Primitives/CalendarDuration.cs
+    - Incursa.Types/Primitives/CalendarDuration.cs
   path: /docs/spec/types/CalendarDuration.md
   pathHistory: []
 ---
@@ -68,8 +68,7 @@ conformance.
 ### Serialization and compatibility
 
 - JSON is a canonical string and invalid input throws `JsonException`.
-- The type lives in dependency-free `Incursa.Types.Primitives` and is forwarded
-  by `Incursa.Types`.
+- The type lives in the core `Incursa.Types` assembly.
 - Legacy `Duration` remains source, binary, behavioral, and wire compatible;
   adoption is opt-in by type name.
 

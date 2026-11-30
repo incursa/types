@@ -387,8 +387,8 @@ public class MoneyTests
     {
         var words = new Money(123m).ToWords();
 
-        Assert.Contains("dollars", words, StringComparison.Ordinal);
-        Assert.DoesNotContain("cents", words, StringComparison.Ordinal);
+        Assert.True(words.IndexOf("dollars", StringComparison.Ordinal) >= 0);
+        Assert.True(words.IndexOf("cents", StringComparison.Ordinal) < 0);
     }
 
     [Theory]

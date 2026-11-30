@@ -13,6 +13,23 @@ on:
       - hotfix/**
 
 jobs:
+  net48-tests:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore .NET Framework test target
+        run: dotnet restore Incursa.Types.Tests/Incursa.Types.Tests.csproj
+
+      - name: Run tests against the .NET Standard 2.0 assets on .NET Framework 4.8
+        run: dotnet test Incursa.Types.Tests/Incursa.Types.Tests.csproj --configuration Release --framework net48 --no-restore
+
   verify:
     runs-on: ubuntu-latest
     env:
@@ -67,6 +84,7 @@ jobs:
         run: |
           # Ratcheting baseline: increase these values toward long-term 85/85 as coverage expands.
           dotnet test Incursa.Core.slnx \
+            --framework net8.0 \
             --no-build \
             --configuration Release \
             --results-directory ./TestResults \
@@ -94,7 +112,7 @@ jobs:
         run: |
           dotnet tool install --tool-path .tools dotnet-reportgenerator-globaltool --version 5.*
           ./.tools/reportgenerator \
-            "-reports:**/coverage.cobertura.xml" \
+            "-reports:**/coverage*.cobertura.xml" \
             "-targetdir:artifacts/coverage-report" \
             "-reporttypes:HtmlInline;MarkdownSummaryGithub"
 
@@ -103,7 +121,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          coverage_file="$(find . -name coverage.cobertura.xml | head -n1 || true)"
+          coverage_file="$(find . -name 'coverage*.cobertura.xml' | head -n1 || true)"
           if [[ -z "$coverage_file" ]]; then
             coverage_file="missing.xml"
           fi
@@ -145,13 +163,9 @@ jobs:
             -o artifacts/repro2 \
             --no-restore
 
-      - name: Verify Primitives package-only consumer
+      - name: Verify multi-target package assets and dependency boundaries
         shell: pwsh
-        run: ./scripts/verify-primitives-package.ps1 -PackageDirectory artifacts/repro1
-
-      - name: Verify package compatibility and old compiled consumer
-        shell: pwsh
-        run: ./scripts/verify-package-compatibility.ps1 -PackageDirectory artifacts/repro1
+        run: ./scripts/verify-types-packages.ps1 -PackageDirectory artifacts/repro1
 
       - name: Compare nupkg contents (normalized, multi-package)
         id: compare
@@ -290,12 +304,12 @@ jobs:
         run: dotnet restore Incursa.Core.slnx
 
       - name: Run platform timezone and temporal matrix
-        run: dotnet test Incursa.Core.slnx --configuration Release --filter "FullyQualifiedName~TimeZoneId|FullyQualifiedName~TemporalPrimitiveTests"
+        run: dotnet test Incursa.Core.slnx --configuration Release --framework net8.0 --filter "FullyQualifiedName~TimeZoneId|FullyQualifiedName~TemporalPrimitiveTests"
 
       - name: Verify invariant-globalization failure contract
         env:
           DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: 1
-        run: dotnet test Incursa.Core.slnx --configuration Release --filter "FullyQualifiedName~InvariantGlobalizationReportsUnavailablePlatformData"
+        run: dotnet test Incursa.Core.slnx --configuration Release --framework net8.0 --filter "FullyQualifiedName~InvariantGlobalizationReportsUnavailablePlatformData"
 
   mutation:
     name: Mutation Testing (Stryker)
@@ -327,12 +341,13 @@ jobs:
       - name: Install Stryker
         run: dotnet tool install --tool-path .tools dotnet-stryker --version 5.1.0
 
-      - name: Run Primitives mutation tests
+      - name: Run core numeric mutation tests
         id: stryker
         working-directory: Incursa.Types.Tests
         run: |
           ../.tools/dotnet-stryker \
-            -p Incursa.Types.Primitives.csproj \
+            -p Incursa.Types.csproj \
+            --target-framework net8.0 \
             -l Basic \
             -L \
             -m "**/Money.cs" \
@@ -353,6 +368,7 @@ jobs:
         run: |
           ../.tools/dotnet-stryker \
             -p Incursa.Types.csproj \
+            --target-framework net8.0 \
             -l Basic \
             -L \
             -m "**/JsonContext.cs" \

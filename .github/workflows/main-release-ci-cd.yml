@@ -78,7 +78,7 @@ jobs:
         run: dotnet build Incursa.Core.slnx --configuration Release --no-restore --warnaserror -p:Version=${{ needs.version.outputs.version }} -p:ContinuousIntegrationBuild=true
 
       - name: Test
-        run: dotnet test Incursa.Core.slnx --configuration Release --no-build
+        run: dotnet test Incursa.Core.slnx --configuration Release --framework net8.0 --no-build
 
       - name: Pack and validate packages
         shell: pwsh
@@ -90,9 +90,9 @@ jobs:
             -p:PackageVersion=${{ needs.version.outputs.version }}
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-          $expected = @('Incursa.Types', 'Incursa.Types.Primitives')
+          $expected = @('Incursa.Types', 'Incursa.Types.PhoneNumbers', 'Incursa.Types.Email.MimeKit', 'Incursa.Types.Recurrence.Cron')
           $packages = @(Get-ChildItem artifacts/packages -Filter *.nupkg -File |
-            Where-Object Name -NotLike '*.symbols.nupkg')
+            Where-Object { $_.Extension -eq '.nupkg' -and $_.Name -NotLike '*.symbols.nupkg' })
           if ($packages.Count -ne $expected.Count) {
             throw "Expected $($expected.Count) packages; found $($packages.Count)."
           }
@@ -102,8 +102,7 @@ jobs:
             }
           }
 
-          ./scripts/verify-primitives-package.ps1 -PackageDirectory artifacts/packages
-          ./scripts/verify-package-compatibility.ps1 -PackageDirectory artifacts/packages
+          ./scripts/verify-types-packages.ps1 -PackageDirectory artifacts/packages
 
       - name: Create immutable release manifest
         shell: pwsh
@@ -158,7 +157,7 @@ jobs:
               $manifest.releaseVersion -ne $env:EXPECTED_VERSION) {
             throw 'Release manifest does not match this source revision and version.'
           }
-          $expectedIds = @('Incursa.Types', 'Incursa.Types.Primitives')
+          $expectedIds = @('Incursa.Types', 'Incursa.Types.PhoneNumbers', 'Incursa.Types.Email.MimeKit', 'Incursa.Types.Recurrence.Cron')
           $actualIds = @($manifest.artifacts.metadata.packageId | Sort-Object)
           if (($actualIds -join ',') -ne (($expectedIds | Sort-Object) -join ',')) {
             throw "Unexpected public package allowlist: $($actualIds -join ', ')."
@@ -176,7 +175,7 @@ jobs:
           PACKAGE_VERSION: ${{ needs.validate.outputs.package_version }}
         run: |
           set -euo pipefail
-          for id in incursa.types incursa.types.primitives; do
+          for id in incursa.types incursa.types.phonenumbers incursa.types.email.mimekit incursa.types.recurrence.cron; do
             if curl --silent --show-error --fail "https://api.nuget.org/v3-flatcontainer/$id/index.json" |
               jq -e --arg version "$PACKAGE_VERSION" '.versions[]? | select(ascii_downcase == ($version | ascii_downcase))' >/dev/null; then
               echo "$id $PACKAGE_VERSION already exists on nuget.org." >&2
@@ -206,7 +205,7 @@ jobs:
           PACKAGE_VERSION: ${{ needs.validate.outputs.package_version }}
         run: |
           set -euo pipefail
-          for id in incursa.types incursa.types.primitives; do
+          for id in incursa.types incursa.types.phonenumbers incursa.types.email.mimekit incursa.types.recurrence.cron; do
             found=false
             for attempt in {1..60}; do
               if curl --silent --show-error --fail "https://api.nuget.org/v3-flatcontainer/$id/index.json" |

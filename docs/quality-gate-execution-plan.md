@@ -81,7 +81,7 @@ Actions completed:
 2. Keep Stryker file logging (`-L`) in CI and publish mutation artifacts for diagnostics.
 3. Expand CI mutation scope from `Money.cs` to wave B files with ratcheted break threshold.
 4. Add wave-1 low-coverage type tests and expand traceability mapping for parse/format/convert contracts.
-5. Approve wave-1 specifications (`JsonContext`, `MonthOnly`, `BvFile`, `EmailAddress`, `EncryptedString`, `TimeZoneId`, `Url`).
+5. Approve wave-1 specifications (`JsonContext`, `MonthOnly`, `BinaryFile`, `EmailAddress`, `EncryptedString`, `TimeZoneId`, `Url`).
 6. Add mutation-targeted assertions for strict comparison operators, converter fallbacks, and parse-boundary behavior in `Money`, `JsonContext`, and `MonthOnly`.
 7. Raise CI mutation threshold from `15` to `35` (`threshold-high` to `55`) for sustained enforcement.
 8. Pilot `Percentage` and `TimeZoneId` mutation runs, harden targeted assertions, and expand CI mutation scope to include both files.

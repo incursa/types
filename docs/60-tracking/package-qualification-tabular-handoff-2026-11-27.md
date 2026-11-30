@@ -4,7 +4,7 @@ workbench:
   workItems:
     - TASK-0010
   codeRefs:
-    - scripts/verify-package-compatibility.ps1
+    - scripts/verify-types-packages.ps1
   path: /docs/60-tracking/package-qualification-tabular-handoff-2026-11-27.md
   pathHistory: []
 ---
@@ -39,7 +39,8 @@ setting was changed.
 
 ## Automated consumer qualification
 
-`scripts/verify-package-compatibility.ps1` performs three isolated checks from
+`scripts/verify-types-packages.ps1` verifies the consolidated package assets and
+dependency boundaries. The historical compatibility script performed three isolated checks from
 built nupkgs rather than project references:
 
 1. A Primitives-only consumer restores, builds, and runs BigDecimal and exact

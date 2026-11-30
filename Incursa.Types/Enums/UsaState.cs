@@ -15,7 +15,6 @@
 
 using System.ComponentModel;
 using System.Globalization;
-using CommunityToolkit.Diagnostics;
 
 namespace Incursa;
 
@@ -24,8 +23,11 @@ namespace Incursa;
 public readonly partial record struct UsaState
         : IComparable,
           IComparable<UsaState>,
-          IEquatable<UsaState>,
+          IEquatable<UsaState>
+#if NET8_0_OR_GREATER
+          ,
           IParsable<UsaState>
+#endif
 {
     public const string AlabamaValue = "AL";
     public const string AlaskaValue = "AK";
@@ -241,7 +243,11 @@ public readonly partial record struct UsaState
         ProcessValue(value);
     }
 
+#if NET8_0_OR_GREATER
     public static IReadOnlySet<UsaState> AllValues { get; } = new HashSet<UsaState>
+#else
+    public static IReadOnlyCollection<UsaState> AllValues { get; } = new HashSet<UsaState>
+#endif
     {
         Alabama,
         Alaska,
@@ -313,7 +319,7 @@ public readonly partial record struct UsaState
 
     public override int GetHashCode()
     {
-        return this.ToString().GetHashCode(StringComparison.Ordinal);
+        return StringComparer.Ordinal.GetHashCode(this.ToString());
     }
 
     public int CompareTo(UsaState other)
@@ -1282,7 +1288,7 @@ public readonly partial record struct UsaState
 
     public static UsaState Parse(string s, IFormatProvider? provider)
     {
-        Guard.IsNotNull(s);
+        CompatGuard.ThrowIfNull(s);
 
         if (TryParse(s, provider, out UsaState parsed))
         {

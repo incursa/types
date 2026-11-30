@@ -4,7 +4,7 @@ workbench:
   workItems:
     - TASK-0008
   codeRefs:
-    - Incursa.Types.Primitives/LocalDateTime.cs
+    - Incursa.Types/Primitives/LocalDateTime.cs
   path: /docs/spec/types/LocalDateTime.md
   pathHistory: []
 ---

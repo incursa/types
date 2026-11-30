@@ -34,7 +34,7 @@ public class SpecDrivenLowCoverageTypesTests
         Span<char> buffer = stackalloc char[3];
         parsed.TryFormat(buffer, out int written, default, null).ShouldBeTrue();
         written.ShouldBe(3);
-        new string(buffer).ShouldBe("EUR");
+        new string(buffer.ToArray()).ShouldBe("EUR");
     }
 
     [Fact]
@@ -81,8 +81,10 @@ public class SpecDrivenLowCoverageTypesTests
     [Fact]
     public void CurrencyCode_PackedIdentityRoundTripsEntireEmbeddedCatalog()
     {
-        foreach ((string code, CurrencyMetadata metadata) in Iso4217CurrencyData.Metadata)
+        foreach (KeyValuePair<string, CurrencyMetadata> entry in Iso4217CurrencyData.Metadata)
         {
+            string code = entry.Key;
+            CurrencyMetadata metadata = entry.Value;
             CurrencyCode parsed = CurrencyCode.Parse(code);
 
             parsed.Code.ShouldBe(code);
@@ -119,7 +121,7 @@ public class SpecDrivenLowCoverageTypesTests
         Span<char> buffer = stackalloc char[2];
         parsed.TryFormat(buffer, out int written, default, null).ShouldBeTrue();
         written.ShouldBe(2);
-        new string(buffer).ShouldBe("GB");
+        new string(buffer.ToArray()).ShouldBe("GB");
 
         Span<char> tooSmall = stackalloc char[1];
         parsed.TryFormat(tooSmall, out int tooSmallWritten, default, null).ShouldBeFalse();
@@ -170,15 +172,15 @@ public class SpecDrivenLowCoverageTypesTests
     [Fact]
     public void PhoneNumber_Parse_TryParse_Compare_And_Converters_AreConsistent()
     {
-        PhoneNumber parsed = PhoneNumber.Parse("+1 (415) 555-2671");
+        PhoneNumber parsed = PhoneNumberParser.Parse("+1 (415) 555-2671", "US");
         parsed.Value.ShouldBe("+14155552671");
         parsed.Number.ShouldBe("+14155552671");
         parsed.RegionCode.ShouldBe("US");
 
-        PhoneNumber.Parse("+1 (415) 555-2671", provider: null).ShouldBe(parsed);
-        PhoneNumber.TryParse("+1 (415) 555-2671", out PhoneNumber parsedTry).ShouldBeTrue();
+        PhoneNumber.Parse("+14155552671", provider: null).ShouldBe(parsed);
+        PhoneNumber.TryParse("+14155552671", out PhoneNumber parsedTry).ShouldBeTrue();
         parsedTry.ShouldBe(parsed);
-        PhoneNumber.TryParse("+1 (415) 555-2671", provider: null, out PhoneNumber parsedTryWithProvider).ShouldBeTrue();
+        PhoneNumber.TryParse("+14155552671", provider: null, out PhoneNumber parsedTryWithProvider).ShouldBeTrue();
         parsedTryWithProvider.ShouldBe(parsed);
 
         PhoneNumber.TryParse("abc", out _).ShouldBeFalse();
@@ -186,7 +188,7 @@ public class SpecDrivenLowCoverageTypesTests
         Should.Throw<FormatException>(() => PhoneNumber.Parse("abc"));
 
         TypeConverter converter = TypeDescriptor.GetConverter(typeof(PhoneNumber));
-        PhoneNumber fromConverter = (PhoneNumber)converter.ConvertFrom("+1 415 555 2671")!;
+        PhoneNumber fromConverter = (PhoneNumber)converter.ConvertFrom("+14155552671")!;
         converter.ConvertTo(fromConverter, typeof(string)).ShouldBe("+14155552671");
         Should.Throw<FormatException>(() => converter.ConvertFrom("not-a-phone"));
 

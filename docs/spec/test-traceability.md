@@ -107,11 +107,11 @@ This file maps behavioral specification clauses to concrete tests.
 | ACLKEY-TRYPARSE-001 | `docs/spec/types/AclKey.md` / Parse/TryParse | `Incursa.Types.Tests.AclKeyTests.TryParse_ValidGrantKeys_ReturnsTrue`; `TryParse_InvalidGrantKeys_ReturnsFalse` | Implemented |
 | ACLKEY-PARSE-001 | `docs/spec/types/AclKey.md` / Parse/TryParse | `Incursa.Types.Tests.AclKeyTests.Parse_ValidGrantKeys_PreservesExactIdentity`; `Parse_InvalidGrantKeys_Throws` | Implemented |
 | ACLKEY-BOUNDARY-001 | `docs/spec/types/AclKey.md` / Input Contract | `Incursa.Types.Tests.AclKeyTests.IdentifierAndResourceAtomLengthBoundaries_AreExact`; `ValidGrantKeys`; `InvalidGrantKeys` | Implemented |
-| BVFILE-CONSTRUCT-001 | `docs/spec/types/BvFile.md` / Construction | `Incursa.Types.Tests.AdditionalValueObjectTests.BvFile_FromBase64_CapturesMetadata` | Implemented |
-| BVFILE-PARSE-001 | `docs/spec/types/BvFile.md` / Parse/TryParse | `Incursa.Types.Tests.SpecDrivenSupportingTypesTests.BvFile_FromBase64_DefaultOverload_UsesDefaults` | Implemented |
-| BVFILE-TRYPARSE-001 | `docs/spec/types/BvFile.md` / Factory Validation | `Incursa.Types.Tests.SpecDrivenWaveOneHardeningTests.BvFile_PathFactories_ValidateInputs_AndResolveMimeTypes` | Implemented |
-| BVFILE-FORMAT-001 | `docs/spec/types/BvFile.md` / Object Serialization | `Incursa.Types.Tests.SpecDrivenWaveOneHardeningTests.BvFile_JsonConstructor_RoundTrips` | Implemented |
-| BVFILE-CONVERT-001 | `docs/spec/types/BvFile.md` / Base64 Factories | `Incursa.Types.Tests.SpecDrivenWaveOneHardeningTests.BvFile_Constructors_And_Factories_PreserveMetadataAndData` | Implemented |
+| BINARYFILE-CONSTRUCT-001 | `docs/spec/types/BinaryFile.md` / Construction | `Incursa.Types.Tests.AdditionalValueObjectTests.BinaryFile_FromBase64_CapturesMetadata` | Implemented |
+| BINARYFILE-PARSE-001 | `docs/spec/types/BinaryFile.md` / Parse/TryParse | `Incursa.Types.Tests.SpecDrivenSupportingTypesTests.BinaryFile_FromBase64_DefaultOverload_UsesDefaults` | Implemented |
+| BINARYFILE-TRYPARSE-001 | `docs/spec/types/BinaryFile.md` / Factory Validation | `Incursa.Types.Tests.SpecDrivenWaveOneHardeningTests.BinaryFile_PathFactories_ValidateInputs_AndResolveMimeTypes` | Implemented |
+| BINARYFILE-FORMAT-001 | `docs/spec/types/BinaryFile.md` / Object Serialization | `Incursa.Types.Tests.SpecDrivenWaveOneHardeningTests.BinaryFile_JsonConstructor_RoundTrips` | Implemented |
+| BINARYFILE-CONVERT-001 | `docs/spec/types/BinaryFile.md` / Base64 Factories | `Incursa.Types.Tests.SpecDrivenWaveOneHardeningTests.BinaryFile_Constructors_And_Factories_PreserveMetadataAndData` | Implemented |
 | MAYBE-CONSTRUCT-001 | `docs/spec/types/Maybe.md` / Construction | `Incursa.Types.Tests.AdditionalValueObjectTests.Maybe_MatchAndSelect` | Implemented |
 | MAYBE-TRYPARSE-001 | `docs/spec/types/Maybe.md` / Parse/TryParse | `Incursa.Types.Tests.SpecDrivenSupportingTypesTests.Maybe_TryGetValue_None_ReturnsFalse` | Implemented |
 | EMAILADDRESS-CONSTRUCT-001 | `docs/spec/types/EmailAddress.md` / Construction | `Incursa.Types.Tests.NewValueObjectsTests.EmailAddress_Normalizes_Domain_And_Local` | Implemented |
@@ -136,9 +136,9 @@ This file maps behavioral specification clauses to concrete tests.
 | CURRENCYCODE-CONVERT-001 | `docs/spec/types/CurrencyCode.md` / Converters/Serialization | `Incursa.Types.Tests.SpecDrivenLowCoverageTypesTests.CurrencyCode_Converters_RoundTrip_And_RejectInvalidInput` | Implemented |
 | CURRENCYCODE-DEFAULT-001 | `docs/spec/types/CurrencyCode.md` / Canonical Value Model | `Incursa.Types.Tests.SpecDrivenLowCoverageTypesTests.CurrencyCode_Default_IsAnInvalidButNonThrowingSentinel` | Implemented |
 | CURRENCYCODE-METADATA-001 | `docs/spec/types/CurrencyCode.md` / Metadata contract | `Incursa.Types.Tests.SpecDrivenLowCoverageTypesTests.CurrencyCode_MetadataSnapshot_IsVersionedAndStableForReferenceCases` | Implemented |
-| CURRENCYCODE-OWNERSHIP-001 | `docs/spec/types/CurrencyCode.md` / Package ownership and compatibility | `Incursa.Types.Tests.PrimitivePackageBoundaryTests.MovedTypesAreDefinedOnlyByPrimitivesAssembly` | Implemented |
-| CURRENCYCODE-FORWARDING-001 | `docs/spec/types/CurrencyCode.md` / Package ownership and compatibility | `Incursa.Types.Tests.PrimitivePackageBoundaryTests.AssemblyQualifiedCurrencyCodeIdentityResolvesThroughRichPackageForwarder`; `scripts/verify-package-compatibility.ps1` | Implemented |
-| CURRENCYCODE-PACKAGE-CLOSURE-001 | `docs/spec/types/CurrencyCode.md` / Package ownership and compatibility | `Incursa.Types.Tests.PrimitivePackageBoundaryTests.PrimitivesAssemblyHasNoExternalRuntimeReferences`; `scripts/verify-primitives-package.ps1` | Implemented |
+| CURRENCYCODE-OWNERSHIP-001 | `docs/spec/types/CurrencyCode.md` / Package ownership and compatibility | `Incursa.Types.Tests.TypesConsolidationTests.MovedTypesAreDefinedByTheTypesAssembly` | Implemented |
+| CURRENCYCODE-FORWARDING-001 | `docs/spec/types/CurrencyCode.md` / Package ownership and compatibility | Removed: primitive assembly forwarding is no longer part of the package model | Superseded by TY-13 |
+| CURRENCYCODE-PACKAGE-CLOSURE-001 | `docs/spec/types/CurrencyCode.md` / Package ownership and compatibility | `Incursa.Types.Tests.TypesConsolidationTests.TypesAssemblyHasNoPrimitivePackageReference`; `scripts/verify-types-packages.ps1` | Implemented |
 | LOCALE-CONSTRUCT-001 | `docs/spec/types/Locale.md` / Construction | `Incursa.Types.Tests.NewValueObjectsTests.Locale_Normalizes_Bcp47` | Implemented |
 | LOCALE-CONVERT-001 | `docs/spec/types/Locale.md` / Converters/Serialization | `Incursa.Types.Tests.SpecDrivenSupportingTypesTests.Locale_TypeConverter_RoundTripsString` | Implemented |
 | TIMEZONEID-PARSE-001 | `docs/spec/types/TimeZoneId.md` / Parse/TryParse | `Incursa.Types.Tests.NewValueObjectsTests.TimeZoneId_Bridges_Windows_And_Iana` | Implemented |

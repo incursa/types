@@ -11,7 +11,7 @@ All notable changes to this project are documented in this file.
 - `AclKey`, a source-generated value object for validated, versioned ACL keys with organization, actor, and hierarchical resource-path components.
 - Regression hardening test suite covering strict parsing, boundary semantics, deterministic recurring windows, default-value safety, converter failure behavior, and invariant numeric serialization.
 - Spec-driven low-coverage test suite for `CountryCode`, `CurrencyCode`, `IpAddress`, `PhoneNumber`, `ShortCode`, and `UsaState` covering parse/tryparse, formatting, converter, and serialization contracts.
-- Wave-1 hardening test suite for `JsonContext`, `MonthOnly`, `BvFile`, `EmailAddress`, `EncryptedString`, `TimeZoneId`, `Url`, `Percentage`, and `MoneyExtensions`.
+- Wave-1 hardening test suite for `JsonContext`, `MonthOnly`, `BinaryFile`, `EmailAddress`, `EncryptedString`, `TimeZoneId`, `Url`, `Percentage`, and `MoneyExtensions`.
 - Wave-2 hardening test suite for `JsonContext`, `Maybe<T>`, `CidrRange`, `Money`, and `UsaState` edge-case API behavior.
 - Additional mutation-targeted assertions for `Percentage` and `TimeZoneId` comparison/converter/parse edge behavior.
 - `docs/migration-v2.md` migration guide for breaking hardening changes.
@@ -40,7 +40,7 @@ All notable changes to this project are documented in this file.
 - Type converters for several public types now fail fast on invalid input instead of returning default values.
 - Test infrastructure normalized to stable xUnit v2/VSTest package alignment to restore reliable Stryker mutant-to-test mapping.
 - CI quality gates ratcheted to line `65%` / branch `50%`, and mutation gate expanded to wave-B scope (`Money`, `JsonContext`, `MonthOnly`) with non-zero threshold.
-- Wave-1 specifications promoted to `Approved` status for `JsonContext`, `MonthOnly`, `BvFile`, `EmailAddress`, `EncryptedString`, `TimeZoneId`, and `Url`.
+- Wave-1 specifications promoted to `Approved` status for `JsonContext`, `MonthOnly`, `BinaryFile`, `EmailAddress`, `EncryptedString`, `TimeZoneId`, and `Url`.
 - Repository text normalization policy now enforces LF-only line endings via `.gitattributes` + `.editorconfig`.
 - Mutation hardening for wave-B types increased to `58.25%` score (`Money`, `JsonContext`, `MonthOnly`) and CI mutation thresholds were ratcheted to `break-at 35`, `threshold-low 35`, `threshold-high 55`.
 - CI mutation scope expanded to include `Percentage` and `TimeZoneId` after pilot validation (expanded five-file score `54.91%`).

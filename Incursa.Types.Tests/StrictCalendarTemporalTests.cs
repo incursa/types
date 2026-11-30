@@ -9,6 +9,11 @@ namespace Incursa.Types.Tests;
 
 public sealed class StrictCalendarTemporalTests
 {
+#if NETFRAMEWORK
+    private const string EasternZoneId = "Eastern Standard Time";
+#else
+    private const string EasternZoneId = "America/New_York";
+#endif
     [Theory]
     [InlineData("P1Y2M3W4D", 14, 25, 0, "P14M25D")]
     [InlineData("PT1.5H", 0, 0, 54000000000, "PT5400S")]
@@ -70,7 +75,7 @@ public sealed class StrictCalendarTemporalTests
     [Fact]
     public void LocalTimeResolutionHandlesAmbiguitiesAndGapsExplicitly()
     {
-        TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById("America/New_York");
+        TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById(EasternZoneId);
         LocalDateTime ambiguous = LocalDateTime.Parse("2024-11-03T01:30:00.0000000");
         LocalDateTime invalid = LocalDateTime.Parse("2024-03-10T02:30:00.0000000");
 
@@ -97,7 +102,7 @@ public sealed class StrictCalendarTemporalTests
     [Fact]
     public void CalendarApplicationResolvesCalendarFieldsBeforeExactElapsedTime()
     {
-        TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById("America/New_York");
+        TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById(EasternZoneId);
         LocalDateTime start = LocalDateTime.Parse("2024-03-09T03:30:00.0000000");
         var duration = new CalendarDuration(0, 1, new ElapsedDuration(TimeSpan.TicksPerHour));
 
@@ -178,7 +183,7 @@ public sealed class StrictCalendarTemporalTests
     [Fact]
     public void ExactPeriodCanBeBuiltFromCalendarDurationAndZonePolicy()
     {
-        TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById("America/New_York");
+        TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById(EasternZoneId);
         LocalDateTime local = LocalDateTime.Parse("2024-03-09T03:30:00.0000000");
         var duration = new CalendarDuration(0, 1, ElapsedDuration.Zero);
 
@@ -190,6 +195,6 @@ public sealed class StrictCalendarTemporalTests
 
         period.Elapsed.Units.ShouldBe(23 * TimeSpan.TicksPerHour);
         Should.Throw<ArgumentOutOfRangeException>(
-            () => ExactPeriod.FromElapsed(DateTimeOffset.UnixEpoch, new ElapsedDuration(-1)));
+            () => ExactPeriod.FromElapsed(new DateTimeOffset(1970, 1, 1, 0, 0, 0, TimeSpan.Zero), new ElapsedDuration(-1)));
     }
 }

@@ -127,3 +127,31 @@ Case-by-case decisions when desired behavior differs from current behavior.
   - run both package-only consumers and assert the resolved runtime graph
   - run the pre-split compiled-consumer fixture against current forwarders
   - keep source/binary/behavior/wire release notes separate
+
+### DEC-007: Consolidate Types and retain a reduced .NET Standard surface
+
+- Date: 2026-11-30
+- Area: `Incursa.Types` package boundaries and target frameworks
+- Prior behavior: foundational types were defined by `Incursa.Types.Primitives`
+  and forwarded by `Incursa.Types`, while the library targeted .NET 8 only.
+- New behavior: foundational types live in `Incursa.Types`; the separate
+  Primitives package and its forwarders are removed. `Incursa.Types` targets
+  .NET 8 and .NET Standard 2.0. Unsupported modern interfaces are available
+  only on .NET 8, while concrete string-based APIs remain on both targets.
+- Decision: **Approved for implementation in TY-13; package publication remains separate**
+- Rationale:
+  - keeps modern .NET contracts available where the runtime supports them
+  - gives .NET Standard consumers the same core value objects and ordinary
+    parsing methods
+  - removes a new package boundary without leaving a permanent compatibility
+    facade
+  - keeps MimeKit, Cronos, and libphonenumber integrations optional
+- Migration impact:
+  - consumers of the Primitives assembly identity must recompile
+  - .NET Standard consumers use DateTime/TimeSpan alternatives and string-based
+    methods for the APIs whose modern interfaces are absent
+  - parsing integrations require the matching optional package
+- Required actions:
+  - qualify both target assets from the package and a .NET Standard consumer
+  - document optional dependency packages and the deliberate API differences
+  - keep test execution, publication, and merge approval as separate gates

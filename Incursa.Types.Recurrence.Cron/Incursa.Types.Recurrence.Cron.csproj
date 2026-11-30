@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Incursa</RootNamespace>
+    <PackageId>Incursa.Types.Recurrence.Cron</PackageId>
+    <Description>Optional Cronos evaluator for Incursa.Types recurrence values.</Description>
+    <PackageProjectUrl>https://github.com/incursa/types</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/incursa/types</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <Authors>Incursa</Authors>
+    <Company>Incursa</Company>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Incursa.Types\Incursa.Types.csproj" />
+    <PackageReference Include="Cronos" Version="0.11.1" />
+    <PackageReference Update="Microsoft.CodeAnalysis.AnalyzerUtilities" Version="3.3.4" />
+  </ItemGroup>
+</Project>

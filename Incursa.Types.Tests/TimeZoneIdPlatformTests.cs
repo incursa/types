@@ -16,6 +16,7 @@ namespace Incursa.Types.Tests;
 
 public sealed class TimeZoneIdPlatformTests
 {
+#if NET8_0_OR_GREATER
     [Theory]
     [InlineData("Pacific Standard Time", "America/Los_Angeles")]
     [InlineData("Eastern Standard Time", "America/New_York")]
@@ -58,7 +59,9 @@ public sealed class TimeZoneIdPlatformTests
         TimeZoneInfo.TryConvertIanaIdToWindowsId("America/Los_Angeles", out string? windowsId).ShouldBeTrue();
         windowsId.ShouldBe("Pacific Standard Time");
     }
+#endif
 
+#if NET8_0_OR_GREATER
     [Fact]
     public void InvariantGlobalizationReportsUnavailablePlatformData()
     {
@@ -75,4 +78,5 @@ public sealed class TimeZoneIdPlatformTests
 
         exception.Message.ShouldContain("ICU/CLDR");
     }
+#endif
 }

@@ -287,11 +287,11 @@ public sealed class BigDecimalCoreTests
 
     private static decimal NextDecimal(Random random)
     {
-        Span<byte> bytes = stackalloc byte[12];
+        byte[] bytes = new byte[12];
         random.NextBytes(bytes);
-        int low = BitConverter.ToInt32(bytes[..4]);
-        int middle = BitConverter.ToInt32(bytes.Slice(4, 4));
-        int high = BitConverter.ToInt32(bytes.Slice(8, 4));
+        int low = BitConverter.ToInt32(bytes, 0);
+        int middle = BitConverter.ToInt32(bytes, 4);
+        int high = BitConverter.ToInt32(bytes, 8);
         byte scale = (byte)random.Next(0, 29);
         bool negative = random.Next(0, 2) == 1;
         return new decimal(low, middle, high, negative, scale);

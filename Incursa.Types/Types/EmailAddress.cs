@@ -15,7 +15,6 @@
 using System.ComponentModel;
 using System.Globalization;
 using System.Security.Cryptography;
-using CommunityToolkit.Diagnostics;
 
 
 
@@ -28,12 +27,15 @@ namespace Incursa;
 public readonly partial record struct EmailAddress
         : IComparable,
           IComparable<EmailAddress>,
-          IEquatable<EmailAddress>,
+          IEquatable<EmailAddress>
+#if NET8_0_OR_GREATER
+          ,
           IParsable<EmailAddress>
+#endif
 {
     private EmailAddress(string value)
     {
-        Guard.IsNotNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
         ProcessValue(value, out string normalizedValue, out System.Net.Mail.MailAddress address);
         Value = normalizedValue;
         Address = address;
@@ -56,7 +58,7 @@ public readonly partial record struct EmailAddress
 
     public override int GetHashCode()
     {
-        return this.ToString().GetHashCode(StringComparison.Ordinal);
+        return StringComparer.Ordinal.GetHashCode(this.ToString());
     }
 
     public int CompareTo(EmailAddress other)
@@ -89,7 +91,7 @@ public readonly partial record struct EmailAddress
 
         try
         {
-            result = new EmailAddress(value);
+            result = new EmailAddress(value!);
             return true;
         }
         catch
@@ -109,7 +111,7 @@ public readonly partial record struct EmailAddress
 
         try
         {
-            result = new EmailAddress(value);
+            result = new EmailAddress(value!);
             return true;
         }
         catch
@@ -136,21 +138,27 @@ public readonly partial record struct EmailAddress
 
     public static EmailAddress Parse(string value)
     {
-        Guard.IsNotNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
 
         return new EmailAddress(value);
     }
 
     public static EmailAddress Parse(string value, IFormatProvider? provider)
     {
-        Guard.IsNotNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
 
         return new EmailAddress(value);
     }
 
     public static EmailAddress GenerateRandom()
     {
-        string localPart = Convert.ToHexString(RandomNumberGenerator.GetBytes(12)).ToLowerInvariant();
+        byte[] randomBytes = new byte[12];
+        using (RandomNumberGenerator random = RandomNumberGenerator.Create())
+        {
+            random.GetBytes(randomBytes);
+        }
+
+        string localPart = BitConverter.ToString(randomBytes).Replace("-", string.Empty).ToLowerInvariant();
         return new EmailAddress($"{localPart}@example.test");
     }
 

@@ -4,7 +4,7 @@ workbench:
   workItems:
     - TASK-0008
   codeRefs:
-    - Incursa.Types.Primitives/ElapsedDuration.cs
+    - Incursa.Types/Primitives/ElapsedDuration.cs
   path: /docs/spec/types/ElapsedDuration.md
   pathHistory: []
 ---

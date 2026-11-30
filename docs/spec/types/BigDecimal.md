@@ -5,8 +5,8 @@ workbench:
     - TASK-0006
     - TASK-0007
   codeRefs:
-    - Incursa.Types.Primitives/BigDecimal.cs
-    - Incursa.Types.Primitives/BigDecimalProfile.cs
+    - Incursa.Types/Primitives/BigDecimal.cs
+    - Incursa.Types/Primitives/BigDecimalProfile.cs
   path: /docs/spec/types/BigDecimal.md
   pathHistory: []
 ---
@@ -130,9 +130,10 @@ ambient precision setting exists.
 
 ## Compatibility and dependency boundary
 
-- `BigDecimal` and `BigDecimalProfile` live in the dependency-free
-  `Incursa.Types.Primitives` package and retain the `Incursa` namespace.
-- The `Incursa.Types` assembly forwards both public types for compatibility.
+- `BigDecimal` and `BigDecimalProfile` are defined by the core `Incursa.Types`
+  assembly and retain the `Incursa` namespace.
+- The removed `Incursa.Types.Primitives` assembly is not kept as a compatibility
+  package; consumers of that assembly identity must recompile.
 - `SqlDecimal` is used only by tests as a mandatory-domain oracle.
 - Arithmetic and explicit rounding are deferred to TY-07.
 

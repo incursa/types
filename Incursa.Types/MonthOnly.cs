@@ -26,16 +26,19 @@ namespace Incursa;
 public readonly partial struct MonthOnly
     : IComparable,
       IComparable<MonthOnly>,
-      IEquatable<MonthOnly>,
+      IEquatable<MonthOnly>
+#if NET8_0_OR_GREATER
+      ,
       IParsable<MonthOnly>,
       IBvParsable<MonthOnly>
+#endif
 {
     public const int MonthsInYear = 12;
 
     // Maps to Jan 1st year 1
     private const int MinMonthNumber = 0;
 
-    // Maps to December 31 year 9999. The value calculated from "MonthNumberFromDateOnly(new DateOnly(9999, 12, 31))"
+    // Maps to December 9999.
     private const int MaxMonthNumber = 119_987;
 
     private static readonly Regex MonthNumberRegex = MonthParseRegex();
@@ -48,7 +51,7 @@ public readonly partial struct MonthOnly
     /// </summary>
     /// <param name="year">The year (1 through 9999).</param>
     /// <param name="month">The month (1 through 12).</param>
-    public MonthOnly(int year, int month) => monthNumber = MonthNumberFromDateOnly(new DateOnly(year, month, 1));
+    public MonthOnly(int year, int month) => monthNumber = MonthNumberFromDateTime(new DateTime(year, month, 1));
 
     private MonthOnly(int monthNumber)
     {
@@ -68,12 +71,12 @@ public readonly partial struct MonthOnly
     /// <summary>
     /// Gets the year component of the date represented by this instance.
     /// </summary>
-    public int Year => GetEquivalentDateOnly().Year;
+    public int Year => GetEquivalentDateTime().Year;
 
     /// <summary>
     /// Gets the month component of the date represented by this instance.
     /// </summary>
-    public int Month => GetEquivalentDateOnly().Month;
+    public int Month => GetEquivalentDateTime().Month;
 
     /// <summary>
     /// Gets the number of months since January 1, 0001 in the Proleptic Gregorian calendar represented by this instance.
@@ -147,12 +150,13 @@ public readonly partial struct MonthOnly
     /// <returns>The MonthOnly instance composed of the date part of the specified input time dateTime instance.</returns>
     public static MonthOnly FromDateTime(DateTime dateTime) => new(dateTime.Year, dateTime.Month);
 
+#if NET8_0_OR_GREATER
     /// <summary>
     /// Returns a MonthOnly instance that is set to the date.
     /// </summary>
-    /// <param name="date">The DateOnly instance.</param>
     /// <returns>The MonthOnly instance composed of the date.</returns>
-    public static MonthOnly FromDate(DateOnly date) => new(MonthNumberFromDateOnly(date));
+    public static MonthOnly FromDate(DateOnly date) => new(MonthNumberFromDateTime(date.ToDateTime(TimeOnly.MinValue)));
+#endif
 
     public static MonthOnly? TryParse(string value)
     {
@@ -172,7 +176,7 @@ public readonly partial struct MonthOnly
 
                 return null;
             }
-            else if (DateTime.TryParse(value, DateTimeFormatInfo.InvariantInfo, out DateTime parsedDate))
+            else if (DateTime.TryParse(value, DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None, out DateTime parsedDate))
             {
                 return FromDateTime(parsedDate);
             }
@@ -218,14 +222,33 @@ public readonly partial struct MonthOnly
     /// </summary>
     /// <param name="value">A number of years. The value parameter can be negative or positive.</param>
     /// <returns>An object whose value is the sum of the date represented by this instance and the number of years represented by value.</returns>
-    public MonthOnly AddYears(int value) => new(MonthNumberFromDateOnly(GetEquivalentDateOnly().AddYears(value)));
+    public MonthOnly AddYears(int value) => new(MonthNumberFromDateTime(GetEquivalentDateTime().AddYears(value)));
 
+    /// <summary>Creates a date-time on the first day of this month at the supplied time of day.</summary>
+    public DateTime ToDateTime(TimeSpan timeOfDay)
+    {
+        if (timeOfDay < TimeSpan.Zero || timeOfDay >= TimeSpan.FromDays(1))
+        {
+            throw new ArgumentOutOfRangeException(nameof(timeOfDay));
+        }
+
+        DateTime date = GetEquivalentDateTime();
+        return DateTime.SpecifyKind(date.Add(timeOfDay), DateTimeKind.Unspecified);
+    }
+
+    /// <summary>Creates a date-time on the first day of this month at the supplied time of day and kind.</summary>
+    public DateTime ToDateTime(TimeSpan timeOfDay, DateTimeKind kind)
+    {
+        DateTime value = ToDateTime(timeOfDay);
+        return DateTime.SpecifyKind(value, kind);
+    }
+
+#if NET8_0_OR_GREATER
     /// <summary>
     /// Returns a DateTime that is set to the date of this MonthOnly instance and the time of specified input time.
     /// </summary>
-    /// <param name="time">The time of the day.</param>
     /// <returns>The DateTime instance composed of the date of the current MonthOnly instance and the time specified by the input time.</returns>
-    public DateTime ToDateTime(TimeOnly time) => GetEquivalentDateOnly().ToDateTime(time);
+    public DateTime ToDateTime(TimeOnly time) => ToDateTime(time.ToTimeSpan());
 
     /// <summary>
     /// Returns a DateTime instance with the specified input kind that is set to the date of this MonthOnly instance and the time of specified input time.
@@ -233,7 +256,8 @@ public readonly partial struct MonthOnly
     /// <param name="time">The time of the day.</param>
     /// <param name="kind">One of the enumeration values that indicates whether ticks specifies a local time, Coordinated Universal Time (UTC), or neither.</param>
     /// <returns>The DateTime instance composed of the date of the current MonthOnly instance and the time specified by the input time.</returns>
-    public DateTime ToDateTime(TimeOnly time, DateTimeKind kind) => GetEquivalentDateOnly().ToDateTime(time, kind);
+    public DateTime ToDateTime(TimeOnly time, DateTimeKind kind) => ToDateTime(time.ToTimeSpan(), kind);
+#endif
 
     /// <summary>
     /// Compares the value of this instance to a specified MonthOnly value and returns an integer that indicates whether this instance is earlier than, the same as, or later than the specified DateTime value.
@@ -277,19 +301,23 @@ public readonly partial struct MonthOnly
     /// <returns>A 32-bit signed integer hash code.</returns>
     public override int GetHashCode() => monthNumber;
 
-    public override string ToString() => GetEquivalentDateOnly().ToString("yyyy-MM");
+    public override string ToString() => GetEquivalentDateTime().ToString("yyyy-MM", CultureInfo.InvariantCulture);
 
-    private static int MonthNumberFromDateOnly(DateOnly dt) => ((dt.Year - 1) * MonthsInYear) + dt.Month - 1;
+    private static int MonthNumberFromDateTime(DateTime dt) => ((dt.Year - 1) * MonthsInYear) + dt.Month - 1;
 
     private static int? TryParseGroup(Match match, string groupName)
     {
         return match?.Groups[groupName]?.Success is true && int.TryParse(match.Groups[groupName].Value, out var val) ? val : (int?)default;
     }
 
+#if NET8_0_OR_GREATER
     [GeneratedRegex("^(?<year>\\d{2}|\\d{4})-(?<month>\\d{1,2})$", RegexOptions.Compiled, 2000)]
     private static partial Regex MonthParseRegex();
+#else
+    private static Regex MonthParseRegex() => new("^(?<year>\\d{2}|\\d{4})-(?<month>\\d{1,2})$", RegexOptions.Compiled, TimeSpan.FromSeconds(2));
+#endif
 
-    private DateOnly GetEquivalentDateOnly() => new DateOnly((monthNumber / MonthsInYear) + 1, (monthNumber % MonthsInYear) + 1, 1);
+    private DateTime GetEquivalentDateTime() => new DateTime((monthNumber / MonthsInYear) + 1, (monthNumber % MonthsInYear) + 1, 1);
 
     public class MonthOnlyJsonConverter : JsonConverter<MonthOnly>
     {

@@ -23,11 +23,14 @@ namespace Incursa;
 
 [JsonConverter(typeof(IpAddressJsonConverter))]
 [TypeConverter(typeof(IpAddressTypeConverter))]
-public readonly record struct IpAddress : IParsable<IpAddress>
+public readonly record struct IpAddress
+#if NET8_0_OR_GREATER
+    : IParsable<IpAddress>
+#endif
 {
     public IpAddress(string value)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
 
         if (!IPAddress.TryParse(value.Trim(), out IPAddress? parsed))
         {
@@ -65,7 +68,7 @@ public readonly record struct IpAddress : IParsable<IpAddress>
 
         try
         {
-            result = new IpAddress(s);
+            result = new IpAddress(s!);
             return true;
         }
         catch

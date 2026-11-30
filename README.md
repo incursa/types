@@ -16,18 +16,24 @@ The current hardening release introduces **breaking behavioral changes** to impr
 # using dotnet CLI
 dotnet add package Incursa.Types
 
-# dependency-free foundational values and contracts only
-dotnet add package Incursa.Types.Primitives
+# optional phone-number parsing
+dotnet add package Incursa.Types.PhoneNumbers
+
+# optional MimeKit email parsing
+dotnet add package Incursa.Types.Email.MimeKit
+
+# optional cron recurrence evaluation
+dotnet add package Incursa.Types.Recurrence.Cron
 ```
 
-`Incursa.Types` references `Incursa.Types.Primitives`, so existing full-package
-consumers continue to receive `FastId`, `ShortCode`, `Maybe<T>`, `Money`,
-`Percentage`, `BigDecimal`, `ElapsedDuration`, `LocalDateTime`, `Duration`,
-`Period`, and the backed-type interfaces. Their `Incursa` namespaces
-are unchanged. Libraries that need only this dependency-free foundation can
-reference `Incursa.Types.Primitives` directly.
+The core package contains the value objects and their ordinary parsing methods.
+The optional packages provide libphonenumber-backed phone parsing, MimeKit-backed
+email parsing, and Cronos-backed cron evaluation. The former
+`Incursa.Types.Primitives` project has been consolidated into `Incursa.Types`.
 
-The library currently targets **.NET 8.0**. If your solution uses an earlier target, enable multi-targeting in your project file or add a `TargetFramework` compatible with .NET 8 when consuming the package locally.
+The package targets **.NET 8.0** and **.NET Standard 2.0**. On .NET Standard 2.0,
+modern framework interfaces such as `IParsable<T>` and span-based formatting
+contracts are omitted; concrete string-based parsing methods remain available.
 
 ## Quick start
 
@@ -119,7 +125,7 @@ Pop-Location
 * **ShortCode** – validated uppercase Crockford-style code value object with strict parse behavior.
 * **AclKey** – case-sensitive, versioned ACL resource key with validated organization, actor, and hierarchical resource-path grammar.
 * **VirtualPath** – Directory separator-aware virtual path with JSON converter and System.IO helpers.
-* **BvFile** – In-memory file payload with MIME inference and base64/path factories.
+* **BinaryFile** – In-memory file payload with MIME inference and base64/path factories.
 * **Maybe<T>** – Lightweight option monad with LINQ-like combinators.
 * **Backed type interfaces** – `IStringBackedType`, `INumberBackedType`, and multi-backed variants for strongly typed IDs and values.
 * **Contact & locale** – `EmailAddress`, `PhoneNumber`, `CountryCode`, `CurrencyCode`, `Locale`, and `TimeZoneId` wrap platform data with parsing/normalization.

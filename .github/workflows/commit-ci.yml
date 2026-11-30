@@ -64,7 +64,7 @@ jobs:
         run: dotnet build Incursa.Core.slnx --no-restore --configuration Release -p:Version=${{ steps.git_version.outputs.semVer }}
 
       - name: Run Tests
-        run: dotnet test Incursa.Core.slnx --no-build --configuration Release --results-directory ./TestResults --logger "trx;LogFileName=commit-tests.trx"
+        run: dotnet test Incursa.Core.slnx --no-build --configuration Release --framework net8.0 --results-directory ./TestResults --logger "trx;LogFileName=commit-tests.trx"
 
       - name: Collect test metrics
         id: test_metrics
@@ -102,7 +102,7 @@ jobs:
   publish_github_packages:
     needs: build
     runs-on: ubuntu-latest
-    if: ${{ contains(github.ref_name, '-') }}
+    if: ${{ github.ref_type == 'tag' && contains(github.ref_name, '-') }}
     outputs:
       publish_status: ${{ steps.publish_status.outputs.publish_status }}
       publish_target: ${{ steps.publish_status.outputs.publish_target }}
