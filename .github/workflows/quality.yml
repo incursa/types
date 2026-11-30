@@ -112,7 +112,7 @@ jobs:
         run: |
           dotnet tool install --tool-path .tools dotnet-reportgenerator-globaltool --version 5.*
           ./.tools/reportgenerator \
-            "-reports:**/coverage.cobertura.xml" \
+            "-reports:**/coverage*.cobertura.xml" \
             "-targetdir:artifacts/coverage-report" \
             "-reporttypes:HtmlInline;MarkdownSummaryGithub"
 
@@ -121,7 +121,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          coverage_file="$(find . -name coverage.cobertura.xml | head -n1 || true)"
+          coverage_file="$(find . -name 'coverage*.cobertura.xml' | head -n1 || true)"
           if [[ -z "$coverage_file" ]]; then
             coverage_file="missing.xml"
           fi
