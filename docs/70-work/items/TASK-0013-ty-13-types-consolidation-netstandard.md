@@ -15,11 +15,9 @@ related:
   specs: []
   adrs: []
   files:
-    - Incursa.Types/Incursa.Types.csproj
-    - Incursa.Types/Primitives/Duration.cs
-    - Incursa.Types.PhoneNumbers/Incursa.Types.PhoneNumbers.csproj
-    - Incursa.Types.Email.MimeKit/Incursa.Types.Email.MimeKit.csproj
-    - Incursa.Types.Recurrence.Cron/Incursa.Types.Recurrence.Cron.csproj
+    - /docs/migration-v2.md
+    - /docs/spec/compat-decisions.md
+    - /docs/60-tracking/ty-11-currency-boundary-2026-11-28.md
   prs: []
   issues: []
   branches:
