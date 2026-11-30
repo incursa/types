@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,11 +22,14 @@ namespace Incursa;
 
 [JsonConverter(typeof(CountryCodeJsonConverter))]
 [TypeConverter(typeof(CountryCodeTypeConverter))]
-public readonly record struct CountryCode : IParsable<CountryCode>, ISpanFormattable
+public readonly record struct CountryCode
+#if NET8_0_OR_GREATER
+    : IParsable<CountryCode>, ISpanFormattable
+#endif
 {
     public CountryCode(string code)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(code);
+        CompatGuard.ThrowIfNullOrWhiteSpace(code);
 
         RegionInfo region = CreateRegionInfo(code);
         TwoLetterCode = region.TwoLetterISORegionName.ToUpperInvariant();

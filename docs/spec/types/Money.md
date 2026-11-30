@@ -14,7 +14,7 @@ workbench:
 - Namespace: `Incursa`
 - Status: `Approved`
 - Last Updated: `2026-11-27`
-- Defining package: `Incursa.Types.Primitives`
+- Defining package: `Incursa.Types`
 
 ## Domain Purpose
 Represents monetary amounts as normalized decimal values with stable formatting and deterministic arithmetic.

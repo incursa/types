@@ -4,7 +4,7 @@ workbench:
   workItems:
     - TASK-0009
   codeRefs:
-    - Incursa.Types.Primitives/ExactPeriod.cs
+    - Incursa.Types/Primitives/ExactPeriod.cs
   path: /docs/spec/types/ExactPeriod.md
   pathHistory: []
 ---
@@ -51,8 +51,7 @@ part of value identity and wire representation.
   `/`: `yyyy-MM-ddTHH:mm:ss.fffffffzzz/yyyy-MM-ddTHH:mm:ss.fffffffzzz`.
 - Parsing accepts only that profile, retains both offsets, and rejects reversed
   instants. JSON uses the same canonical string.
-- The type lives in dependency-free `Incursa.Types.Primitives` and is forwarded
-  by `Incursa.Types`.
+- The type lives in the core `Incursa.Types` assembly.
 
 ### Compatibility
 

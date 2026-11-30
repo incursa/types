@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
 using System.ComponentModel;
 using System.Globalization;
 using System.Security.Cryptography;
-using CommunityToolkit.Diagnostics;
 
 #nullable enable
 
@@ -26,12 +25,15 @@ namespace Incursa;
 public readonly partial record struct EncryptedString
         : IComparable,
           IComparable<EncryptedString>,
-          IEquatable<EncryptedString>,
+          IEquatable<EncryptedString>
+#if NET8_0_OR_GREATER
+          ,
           IParsable<EncryptedString>
+#endif
 {
     private EncryptedString(string value)
     {
-        Guard.IsNotNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
         Value = value;
         ProcessValue(value);
     }
@@ -53,7 +55,7 @@ public readonly partial record struct EncryptedString
 
     public override int GetHashCode()
     {
-        return this.ToString().GetHashCode(StringComparison.Ordinal);
+        return StringComparer.Ordinal.GetHashCode(this.ToString());
     }
 
     public int CompareTo(EncryptedString other)
@@ -133,21 +135,25 @@ public readonly partial record struct EncryptedString
 
     public static EncryptedString Parse(string value)
     {
-        Guard.IsNotNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
 
         return new EncryptedString(value);
     }
 
     public static EncryptedString Parse(string value, IFormatProvider? provider)
     {
-        Guard.IsNotNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
 
         return new EncryptedString(value);
     }
 
     public static EncryptedString GenerateRandom()
     {
-        var random = RandomNumberGenerator.GetBytes(32);
+        byte[] random = new byte[32];
+        using (RandomNumberGenerator generator = RandomNumberGenerator.Create())
+        {
+            generator.GetBytes(random);
+        }
         return new EncryptedString(Convert.ToBase64String(random));
     }
 

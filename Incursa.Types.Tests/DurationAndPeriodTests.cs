@@ -1,6 +1,5 @@
 ﻿using System.Text;
 using Incursa;
-using Cronos;
 using Xunit;
 
 namespace Incursa.Types.Tests;
@@ -57,12 +56,11 @@ public class DurationAndPeriodTests
     [Fact]
     public void RecurringPeriod_GeneratesWindow()
     {
-        var cron = CronExpression.Parse("0 0 * * *"); // daily UTC midnight
-        var recurring = new RecurringPeriod(cron);
+        var recurring = new RecurringPeriod("0 0 * * *"); // daily UTC midnight
 
         var reference = new DateTime(2025, 3, 15, 10, 30, 0, DateTimeKind.Utc);
 
-        var window = recurring.GetPeriod(reference);
+        var window = CronRecurrence.GetPeriod(recurring, reference);
 
         Assert.Equal(new DateTimeOffset(2025, 3, 15, 0, 0, 0, TimeSpan.Zero), window.StartInclusive);
         Assert.Equal(new DateTimeOffset(2025, 3, 16, 0, 0, 0, TimeSpan.Zero), window.EndExclusive);

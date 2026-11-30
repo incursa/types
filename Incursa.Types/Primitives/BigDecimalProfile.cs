@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -67,13 +67,13 @@ public sealed record BigDecimalProfile
         int maxWorkingDigits,
         int maxTemporaryAllocationBytes)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxCoefficientDigits);
-        ArgumentOutOfRangeException.ThrowIfGreaterThan(minExponent, maxExponent);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxInputLength);
-        ArgumentOutOfRangeException.ThrowIfLessThan(maxInputLength, maxCoefficientDigits);
-        ArgumentOutOfRangeException.ThrowIfLessThan(maxWorkingDigits, maxCoefficientDigits);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxTemporaryAllocationBytes);
+        CompatGuard.ThrowIfNullOrWhiteSpace(name);
+        CompatGuard.ThrowIfNegativeOrZero(maxCoefficientDigits);
+        CompatGuard.ThrowIfGreaterThan(minExponent, maxExponent);
+        CompatGuard.ThrowIfNegativeOrZero(maxInputLength);
+        CompatGuard.ThrowIfLessThan(maxInputLength, maxCoefficientDigits);
+        CompatGuard.ThrowIfLessThan(maxWorkingDigits, maxCoefficientDigits);
+        CompatGuard.ThrowIfNegativeOrZero(maxTemporaryAllocationBytes);
 
         Name = name;
         MaxCoefficientDigits = maxCoefficientDigits;

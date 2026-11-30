@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Text.Json;
 
 namespace Incursa.Types.Tests;
@@ -283,15 +283,15 @@ public class SpecDrivenSupportingTypesTests
     }
 
     [Fact]
-    public void BvFile_FromBase64_DefaultOverload_UsesDefaults()
+    public void BinaryFile_FromBase64_DefaultOverload_UsesDefaults()
     {
         var bytes = new byte[] { 1, 2, 3 };
         var base64 = Convert.ToBase64String(bytes);
 
-        var file = BvFile.FromBase64(base64);
+        var file = BinaryFile.FromBase64(base64);
 
         Assert.Equal("file", file.FileName);
         Assert.Equal("application/octet-stream", file.ContentType);
-        Assert.Equal(bytes, file.Data.ToArray());
+        Assert.Equal(bytes, file.ToArray());
     }
 }

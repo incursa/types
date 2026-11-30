@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,11 +22,14 @@ namespace Incursa;
 
 [JsonConverter(typeof(UrlJsonConverter))]
 [TypeConverter(typeof(UrlTypeConverter))]
-public readonly record struct Url : IParsable<Url>
+public readonly record struct Url
+#if NET8_0_OR_GREATER
+    : IParsable<Url>
+#endif
 {
     public Url(string value)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
 
         if (!Uri.TryCreate(value.Trim(), UriKind.RelativeOrAbsolute, out Uri? parsed))
         {

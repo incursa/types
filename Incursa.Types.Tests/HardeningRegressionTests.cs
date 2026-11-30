@@ -59,10 +59,10 @@ public class HardeningRegressionTests
     [Fact]
     public void RecurringPeriod_UsesProvidedStartTime()
     {
-        var recurring = RecurringPeriod.Parse("0 * * * *");
+        var recurring = CronRecurrence.Parse("0 * * * *");
         var reference = new DateTime(2025, 1, 1, 10, 30, 0, DateTimeKind.Utc);
 
-        Period period = recurring.GetPeriod(reference);
+        Period period = CronRecurrence.GetPeriod(recurring, reference);
 
         period.StartInclusive.ShouldBe(new DateTimeOffset(2025, 1, 1, 10, 0, 0, TimeSpan.Zero));
         period.EndExclusive.ShouldBe(new DateTimeOffset(2025, 1, 1, 11, 0, 0, TimeSpan.Zero));

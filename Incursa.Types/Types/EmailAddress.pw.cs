@@ -25,7 +25,7 @@ public readonly partial record struct EmailAddress
             throw new ArgumentNullException(nameof(value));
         }
 
-        var parsed = MimeKit.MailboxAddress.Parse(value);
+        var parsed = new System.Net.Mail.MailAddress(value);
         if (string.IsNullOrWhiteSpace(parsed.Address))
         {
             throw new ArgumentException("Email address must contain an '@' symbol", nameof(value));
@@ -42,6 +42,6 @@ public readonly partial record struct EmailAddress
         string localPart = segments[0].Trim();
 
         normalizedValue = $"{localPart.ToLowerInvariant()}@{normalizedDomain}";
-        address = new(normalizedValue, parsed.Name);
+        address = new(normalizedValue, parsed.DisplayName);
     }
 }

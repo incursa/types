@@ -101,68 +101,11 @@
 ~const Incursa.UsaState.WisconsinValue = "WI" -> string
 ~const Incursa.UsaState.WyomingDisplayName = "Wyoming" -> string
 ~const Incursa.UsaState.WyomingValue = "WY" -> string
-~Incursa.BigDecimal.Add(Incursa.BigDecimal other, Incursa.BigDecimalContext context) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimal.BigDecimal(System.Numerics.BigInteger coefficient, int exponent, Incursa.BigDecimalProfile profile) -> void (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimal.DivideExact(Incursa.BigDecimal divisor, Incursa.BigDecimalContext context) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimal.DivideRounded(Incursa.BigDecimal divisor, int targetScale, Incursa.BigDecimalRoundingMode roundingMode, Incursa.BigDecimalContext context) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimal.Multiply(Incursa.BigDecimal other, Incursa.BigDecimalContext context) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimal.Quantize(int targetScale, Incursa.BigDecimalRoundingMode roundingMode, Incursa.BigDecimalContext context) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimal.Remainder(Incursa.BigDecimal divisor, Incursa.BigDecimalContext context) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimal.Subtract(Incursa.BigDecimal other, Incursa.BigDecimalContext context) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimal.ToString(string? format, System.IFormatProvider? formatProvider) -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimalContext.BigDecimalContext(Incursa.BigDecimalProfile profile) -> void (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimalContext.Profile.get -> Incursa.BigDecimalProfile (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimalLimitException.BigDecimalLimitException(string message, System.Exception innerException) -> void (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimalLimitException.BigDecimalLimitException(string message) -> void (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimalNonTerminatingDivisionException.BigDecimalNonTerminatingDivisionException(string message, System.Exception innerException) -> void (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimalNonTerminatingDivisionException.BigDecimalNonTerminatingDivisionException(string message) -> void (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimalProfile.BigDecimalProfile(string name, int maxCoefficientDigits, int minExponent, int maxExponent, int maxInputLength, int maxWorkingDigits, int maxTemporaryAllocationBytes) -> void (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BigDecimalProfile.Name.get -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.BvFile.BvFile(byte[] bytes, string fileName, string contentType) -> void
-~Incursa.BvFile.BvFile(System.BinaryData data, string fileName, string contentType) -> void
-~Incursa.BvFile.BvFile(System.IO.Stream stream, string fileName, string contentType) -> void
-~Incursa.BvFile.BvFile(System.ReadOnlySpan<byte> bytes, string fileName, string contentType) -> void
-~Incursa.BvFile.ContentType.get -> string
-~Incursa.BvFile.Data.get -> System.BinaryData
-~Incursa.BvFile.FileName.get -> string
-~Incursa.CalendarDuration.ApplyInTimeZone(Incursa.LocalDateTime start, System.TimeZoneInfo timeZone, Incursa.LocalTimeResolution resolution) -> System.DateTimeOffset (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Duration.Value.get -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.ElapsedDuration.ToString(string? format, System.IFormatProvider? formatProvider) -> string (forwarded, contained in Incursa.Types.Primitives)
 ~Incursa.IBvEnum.DisplayName.get -> string
 ~Incursa.IBvEnum.Value.get -> string
 ~Incursa.IBvJsonParsable<TSelf>.Parse(string value) -> TSelf
 ~Incursa.IBvJsonParsable<TSelf>.Parse(System.Text.Json.Nodes.JsonNode value) -> TSelf
 ~Incursa.IBvJsonParsable<TSelf>.TypeInfo.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<TSelf>
-~Incursa.IBvParsable<TSelf>.Parse(string value) -> TSelf (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IByteBackedType<TSelf> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IDecimalBackedType<TSelf> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IDoubleBackedType<TSelf> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IFastIdBackedType<TSelf> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IFile.Data.get -> System.BinaryData
-~Incursa.IGenericBackedType<TSelf> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IGuidBackedType<TSelf> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IInt32BackedType<TSelf> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.ILongBackedType<TSelf> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2, T3> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IMultiBackedType<TSelf, T1, T2> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.INumberBackedType<TSelf, TNumber> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IShortBackedType<TSelf> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IStringBackedType<TSelf> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IStringBackedType<TSelf>.From(string value) -> TSelf (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.IStringBackedType<TSelf>.Value.get -> string (forwarded, contained in Incursa.Types.Primitives)
 ~Incursa.JsonContext.GetData<T>(string name, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> jsonTypeInfo) -> T
 ~Incursa.JsonContext.GetData<T>(string name) -> T
 ~Incursa.JsonContext.GetData<T>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> jsonTypeInfo) -> T
@@ -175,26 +118,6 @@
 ~Incursa.JsonContext.SetData<T>(string name, T data, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> jsonTypeInfo) -> void
 ~Incursa.JsonContext.SetData<T>(string name, T data) -> void
 ~Incursa.JsonContext.Value.get -> string
-~Incursa.LocalDateTime.InTimeZone(System.TimeZoneInfo timeZone, Incursa.LocalTimeResolution resolution) -> System.DateTimeOffset (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.LocalDateTime.InTimeZone(System.TimeZoneInfo timeZone) -> System.DateTimeOffset (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.LocalDateTime.ToString(string? format, System.IFormatProvider? formatProvider) -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Maybe<T>.Match<TResult>(System.Func<TResult> none, System.Func<T, TResult> some) -> TResult (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Maybe<T>.Select<TResult>(System.Func<T, TResult> f) -> Incursa.Maybe<TResult> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Maybe<T>.SelectMany<TCollection, TResult>(System.Func<T, Incursa.Maybe<TCollection>> collectionSelector, System.Func<T, TCollection, TResult> resultSelector) -> Incursa.Maybe<TResult> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Maybe<T>.SelectMany<TResult>(System.Func<T, Incursa.Maybe<TResult>> f) -> Incursa.Maybe<TResult> (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Money.ToAccounting(bool flipSign = false, bool includeCurrencySymbol = true) -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Money.ToCurrency() -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Money.ToNumberString() -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Money.ToPlainNumberString() -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Money.ToWords() -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Percentage.CompareTo(object obj) -> int (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Percentage.ToString(int decimals) -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Percentage.ToStringRaw() -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.RecurringPeriod.Expression.get -> Cronos.CronExpression
-~Incursa.RecurringPeriod.RecurringPeriod(Cronos.CronExpression expression) -> void
-~Incursa.ShortCode.FormattedCode.get -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.ShortCode.RawCode.get -> string (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.ShortCode.ShortCode(string code) -> void (forwarded, contained in Incursa.Types.Primitives)
 ~Incursa.UsaState.DisplayName.get -> string
 ~Incursa.UsaState.DisplayName.init -> void
 ~Incursa.UsaState.Match(System.Action caseAlabama, System.Action caseAlaska, System.Action caseArizona, System.Action caseArkansas, System.Action caseCalifornia, System.Action caseColorado, System.Action caseConnecticut, System.Action caseDelaware, System.Action caseDistrictOfColumbia, System.Action caseFlorida, System.Action caseGeorgia, System.Action caseHawaii, System.Action caseIdaho, System.Action caseIllinois, System.Action caseIndiana, System.Action caseIowa, System.Action caseKansas, System.Action caseKentucky, System.Action caseLouisiana, System.Action caseMaine, System.Action caseMontana, System.Action caseNebraska, System.Action caseNevada, System.Action caseNewHampshire, System.Action caseNewJersey, System.Action caseNewMexico, System.Action caseNewYork, System.Action caseNorthCarolina, System.Action caseNorthDakota, System.Action caseOhio, System.Action caseOklahoma, System.Action caseOregon, System.Action caseMaryland, System.Action caseMassachusetts, System.Action caseMichigan, System.Action caseMinnesota, System.Action caseMississippi, System.Action caseMissouri, System.Action casePennsylvania, System.Action caseRhodeIsland, System.Action caseSouthCarolina, System.Action caseSouthDakota, System.Action caseTennessee, System.Action caseTexas, System.Action caseUtah, System.Action caseVermont, System.Action caseVirginia, System.Action caseWashington, System.Action caseWestVirginia, System.Action caseWisconsin, System.Action caseWyoming) -> void
@@ -210,28 +133,10 @@
 ~Incursa.VirtualPath.VirtualPath(System.Collections.Generic.IEnumerable<string> segments, char directorySeperator) -> void
 ~Incursa.VirtualPath.VirtualPath(System.Collections.Generic.IReadOnlyList<string> segments) -> void
 ~override Incursa.AclKey.Equals(object obj) -> bool
-~override Incursa.BigDecimal.ToString() -> string (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.CalendarDuration.Equals(object obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.CalendarDuration.ToString() -> string (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.CalendarDurationJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.CalendarDuration (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.CalendarDurationJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.CalendarDuration value, System.Text.Json.JsonSerializerOptions options) -> void (forwarded, contained in Incursa.Types.Primitives)
 ~override Incursa.CidrRange.Equals(object obj) -> bool
 ~override Incursa.CountryCode.Equals(object obj) -> bool
-~override Incursa.CurrencyCode.Equals(object obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Duration.DurationJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Duration (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Duration.DurationJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.Duration value, System.Text.Json.JsonSerializerOptions options) -> void (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Duration.Equals(object obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Duration.ToString() -> string (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ElapsedDuration.Equals(object obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ElapsedDuration.ToString() -> string (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ElapsedDurationJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ElapsedDurationJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.ElapsedDuration value, System.Text.Json.JsonSerializerOptions options) -> void (forwarded, contained in Incursa.Types.Primitives)
 ~override Incursa.EmailAddress.Equals(object obj) -> bool
 ~override Incursa.EncryptedString.Equals(object obj) -> bool
-~override Incursa.ExactPeriod.ToString() -> string (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ExactPeriodJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.ExactPeriod (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ExactPeriodJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.ExactPeriod value, System.Text.Json.JsonSerializerOptions options) -> void (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.FastId.Equals(object obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
 ~override Incursa.IpAddress.Equals(object obj) -> bool
 ~override Incursa.JsonContext.Equals(object obj) -> bool
 ~override Incursa.JsonContext.JsonContextJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.JsonContext
@@ -240,54 +145,18 @@
 ~override Incursa.JsonContext.JsonContextTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object value) -> object?
 ~override Incursa.JsonContext.JsonContextTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type destinationType) -> object?
 ~override Incursa.JsonContext.ToString() -> string
-~override Incursa.LocalDateTime.Equals(object obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.LocalDateTime.ToString() -> string (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.LocalDateTimeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.LocalDateTimeJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.LocalDateTime value, System.Text.Json.JsonSerializerOptions options) -> void (forwarded, contained in Incursa.Types.Primitives)
 ~override Incursa.Locale.Equals(object obj) -> bool
-~override Incursa.Maybe<T>.Equals(object obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Maybe<T>.ToString() -> string (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Money.Equals(object obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Money.MoneyJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Money.MoneyJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.Money value, System.Text.Json.JsonSerializerOptions options) -> void (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Money.MoneyTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type sourceType) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Money.MoneyTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object value) -> object (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Money.MoneyTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type destinationType) -> object (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Money.ToString() -> string (forwarded, contained in Incursa.Types.Primitives)
 ~override Incursa.MonthOnly.MonthOnlyJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.MonthOnly
 ~override Incursa.MonthOnly.MonthOnlyJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.MonthOnly value, System.Text.Json.JsonSerializerOptions options) -> void
 ~override Incursa.MonthOnly.MonthOnlyTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type sourceType) -> bool
 ~override Incursa.MonthOnly.MonthOnlyTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object value) -> object?
 ~override Incursa.MonthOnly.MonthOnlyTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type destinationType) -> object?
 ~override Incursa.MonthOnly.ToString() -> string
-~override Incursa.Percentage.Equals(object obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Percentage.PercentageJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Percentage (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Percentage.PercentageJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.Percentage value, System.Text.Json.JsonSerializerOptions options) -> void (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Percentage.PercentageTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext context, System.Type sourceType) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Percentage.PercentageTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext context, System.Type destinationType) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Percentage.PercentageTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext context, System.Globalization.CultureInfo culture, object value) -> object (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Percentage.PercentageTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext context, System.Globalization.CultureInfo culture, object value, System.Type destinationType) -> object (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Percentage.ToString() -> string (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Period.Equals(object obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Period.PeriodJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Period (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Period.PeriodJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Period (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Period.PeriodJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.Period value, System.Text.Json.JsonSerializerOptions options) -> void (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Period.PeriodJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter writer, Incursa.Period value, System.Text.Json.JsonSerializerOptions options) -> void (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.Period.ToString() -> string (forwarded, contained in Incursa.Types.Primitives)
 ~override Incursa.PhoneNumber.Equals(object obj) -> bool
 ~override Incursa.RecurringPeriod.Equals(object obj) -> bool
 ~override Incursa.RecurringPeriod.RecurringPeriodJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.RecurringPeriod
 ~override Incursa.RecurringPeriod.RecurringPeriodJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.RecurringPeriod value, System.Text.Json.JsonSerializerOptions options) -> void
 ~override Incursa.RecurringPeriod.ToString() -> string
-~override Incursa.ShortCode.Equals(object obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ShortCode.ShortCodeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.ShortCode (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ShortCode.ShortCodeJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.ShortCode (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ShortCode.ShortCodeJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.ShortCode value, System.Text.Json.JsonSerializerOptions options) -> void (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ShortCode.ShortCodeJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter writer, Incursa.ShortCode value, System.Text.Json.JsonSerializerOptions options) -> void (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ShortCode.ShortCodeTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type sourceType) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ShortCode.ShortCodeTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object value) -> object? (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ShortCode.ShortCodeTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type destinationType) -> object? (forwarded, contained in Incursa.Types.Primitives)
-~override Incursa.ShortCode.ToString() -> string (forwarded, contained in Incursa.Types.Primitives)
 ~override Incursa.TimeZoneId.Equals(object obj) -> bool
 ~override Incursa.Url.Equals(object obj) -> bool
 ~override Incursa.UsaState.Equals(object obj) -> bool
@@ -303,69 +172,16 @@
 ~override Incursa.VirtualPath.ToString() -> string
 ~override Incursa.VirtualPath.VirtualPathJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.VirtualPath
 ~override Incursa.VirtualPath.VirtualPathJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.VirtualPath value, System.Text.Json.JsonSerializerOptions options) -> void
-~static Incursa.BigDecimal.Parse(string s, Incursa.BigDecimalProfile profile) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.BigDecimal.Parse(string s, System.IFormatProvider? provider) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.BigDecimal.Parse(string s) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.BigDecimal.Parse(System.ReadOnlySpan<char> s, Incursa.BigDecimalProfile profile) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.BigDecimal.TryParse(string? s, Incursa.BigDecimalProfile profile, out Incursa.BigDecimal result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.BigDecimal.TryParse(System.ReadOnlySpan<char> s, Incursa.BigDecimalProfile profile, out Incursa.BigDecimal result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.BigDecimalContext.Decimal38.get -> Incursa.BigDecimalContext (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.BigDecimalContext.Decimal76.get -> Incursa.BigDecimalContext (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.BigDecimalContext.Default.get -> Incursa.BigDecimalContext (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.BigDecimalProfile.Decimal38.get -> Incursa.BigDecimalProfile (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.BigDecimalProfile.Decimal76.get -> Incursa.BigDecimalProfile (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.BigDecimalProfile.VariableSafe.get -> Incursa.BigDecimalProfile (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.BvFile.FromBase64(string base64, string fileName, string contentType) -> Incursa.BvFile
-~static Incursa.BvFile.FromBase64(string base64, string fileName) -> Incursa.BvFile
-~static Incursa.BvFile.FromBase64(string base64) -> Incursa.BvFile
-~static Incursa.BvFile.FromFileInfo(System.IO.FileInfo fileInfo) -> Incursa.BvFile
-~static Incursa.BvFile.FromPath(string path) -> Incursa.BvFile
-~static Incursa.CalendarDuration.Parse(string value) -> Incursa.CalendarDuration (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Duration.From(string value) -> Incursa.Duration (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Duration.Parse(string value) -> Incursa.Duration (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Duration.TryParse(string value, out Incursa.Duration id) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Duration.TryParse(string value) -> Incursa.Duration? (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.ElapsedDuration.Parse(string s, System.IFormatProvider? provider) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.ElapsedDuration.Parse(string s) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.ExactPeriod.FromCalendarDuration(Incursa.LocalDateTime start, Incursa.CalendarDuration duration, System.TimeZoneInfo timeZone, Incursa.LocalTimeResolution resolution) -> Incursa.ExactPeriod (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.ExactPeriod.Parse(string value) -> Incursa.ExactPeriod (forwarded, contained in Incursa.Types.Primitives)
 ~static Incursa.JsonContext.FromObject<T>(T data, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> jsonTypeInfo) -> Incursa.JsonContext
 ~static Incursa.JsonContext.Parse(string value) -> Incursa.JsonContext
 ~static Incursa.JsonContext.TryParse(string value, out Incursa.JsonContext id) -> bool
 ~static Incursa.JsonContext.TryParse(string value) -> Incursa.JsonContext?
-~static Incursa.LocalDateTime.Parse(string s, System.IFormatProvider? provider) -> Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.LocalDateTime.Parse(string s) -> Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Maybe<T>.implicit operator Incursa.Maybe<object>(Incursa.Maybe<T> value) -> Incursa.Maybe<object> (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Maybe<T>.implicit operator Incursa.Maybe<object>(Incursa.Maybe<T>? value) -> Incursa.Maybe<object> (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Money.Parse(string s, System.IFormatProvider? provider) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Money.Parse(string value) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Money.TryParse(string value, out Incursa.Money id) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Money.TryParse(string value) -> Incursa.Money? (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.MoneyExtensions.Sum(this System.Collections.Generic.IEnumerable<Incursa.Money?> source) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.MoneyExtensions.Sum(this System.Collections.Generic.IEnumerable<Incursa.Money> source) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.MoneyExtensions.Sum<TSource>(this System.Collections.Generic.IEnumerable<TSource> source, System.Func<TSource, Incursa.Money?> selector) -> Incursa.Money? (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.MoneyExtensions.Sum<TSource>(this System.Collections.Generic.IEnumerable<TSource> source, System.Func<TSource, Incursa.Money> selector) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
 ~static Incursa.MonthOnly.Parse(string s, System.IFormatProvider? provider) -> Incursa.MonthOnly
 ~static Incursa.MonthOnly.Parse(string value) -> Incursa.MonthOnly
 ~static Incursa.MonthOnly.TryParse(string value) -> Incursa.MonthOnly?
-~static Incursa.Percentage.Parse(string s, System.IFormatProvider provider) -> Incursa.Percentage (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Percentage.Parse(string value) -> Incursa.Percentage (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Percentage.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider provider) -> Incursa.Percentage (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Percentage.ParseScaled(string value) -> Incursa.Percentage (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Percentage.TryParse(string s, System.IFormatProvider provider, out Incursa.Percentage result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Percentage.TryParse(string value, out Incursa.Percentage id) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Percentage.TryParse(string value) -> Incursa.Percentage? (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Percentage.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider provider, out Incursa.Percentage result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Percentage.TryParseScaled(string value, out Incursa.Percentage id) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Percentage.TryParseScaled(string value) -> Incursa.Percentage? (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Period.Parse(string value) -> Incursa.Period (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Period.TryParse(string value, out Incursa.Period result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Period.TryParse(string value) -> Incursa.Period? (forwarded, contained in Incursa.Types.Primitives)
 ~static Incursa.RecurringPeriod.Parse(string value) -> Incursa.RecurringPeriod
 ~static Incursa.RecurringPeriod.TryParse(string value, out Incursa.RecurringPeriod result) -> bool
 ~static Incursa.RecurringPeriod.TryParse(string value) -> Incursa.RecurringPeriod?
-~static Incursa.ShortCode.Parse(string s, System.IFormatProvider? provider) -> Incursa.ShortCode (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.ShortCode.Parse(string value) -> Incursa.ShortCode (forwarded, contained in Incursa.Types.Primitives)
 ~static Incursa.UsaState.AllValues.get -> System.Collections.Generic.IReadOnlySet<Incursa.UsaState>
 ~static Incursa.UsaState.From(string value) -> Incursa.UsaState
 ~static Incursa.UsaState.Parse(string s, System.IFormatProvider? provider) -> Incursa.UsaState
@@ -379,13 +195,8 @@
 ~static Incursa.VirtualPathExtensions.GetFileName(this Incursa.VirtualPath source) -> string
 ~static Incursa.VirtualPathExtensions.GetFileNameWithoutExtension(this Incursa.VirtualPath source) -> string
 ~static Incursa.VirtualPathExtensions.ToSystemPath(this Incursa.VirtualPath source) -> string
-~static readonly Incursa.Money.MoneyAccountingFormatInfo -> System.Globalization.NumberFormatInfo (forwarded, contained in Incursa.Types.Primitives)
-~static readonly Incursa.Money.MoneyFormatInfo -> System.Globalization.NumberFormatInfo (forwarded, contained in Incursa.Types.Primitives)
-~static readonly Incursa.Money.MoneyNumericFormatInfo -> System.Globalization.NumberFormatInfo (forwarded, contained in Incursa.Types.Primitives)
 const Incursa.AclKey.ExactRegexString = "^(?-i:\\Aacl:(?<version>v[1-9]\\d*):org:(?<orgId>[A-Za-z0-9._-]{1,128}):actor:(?<actorId>[A-Za-z0-9._-]{1,128}):res:(?<resourcePath>(?<segment>[A-Za-z0-9._-]{1,128}(?::[A-Za-z0-9._-]{1,128})*)(?:/(?<segment>[A-Za-z0-9._-]{1,128}(?::[A-Za-z0-9._-]{1,128})*))*)\\z)$" -> string!
 const Incursa.AclKey.RegexString = "(?-i:\\Aacl:(?<version>v[1-9]\\d*):org:(?<orgId>[A-Za-z0-9._-]{1,128}):actor:(?<actorId>[A-Za-z0-9._-]{1,128}):res:(?<resourcePath>(?<segment>[A-Za-z0-9._-]{1,128}(?::[A-Za-z0-9._-]{1,128})*)(?:/(?<segment>[A-Za-z0-9._-]{1,128}(?::[A-Za-z0-9._-]{1,128})*))*)\\z)" -> string!
-const Incursa.CurrencyCode.MetadataRevision = "incursa-types-currency-metadata-1" -> string! (forwarded, contained in Incursa.Types.Primitives)
-const Incursa.ElapsedDuration.UnitsPerSecond = 10000000 -> long (forwarded, contained in Incursa.Types.Primitives)
 const Incursa.MonthOnly.MonthsInYear = 12 -> int
 Incursa.AclKey
 Incursa.AclKey.AclKey() -> void
@@ -399,66 +210,6 @@ Incursa.AclKey.CompareTo(object? obj) -> int
 Incursa.AclKey.Equals(Incursa.AclKey other) -> bool
 Incursa.AclKey.Value.get -> string!
 Incursa.AclKey.Value.init -> void
-Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.Add(Incursa.BigDecimal other) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.BigDecimal() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.BigDecimal(System.Numerics.BigInteger coefficient, int exponent) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.Coefficient.get -> System.Numerics.BigInteger (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.CompareTo(Incursa.BigDecimal other) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.CompareTo(object? obj) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.DivideExact(Incursa.BigDecimal divisor) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.DivideRounded(Incursa.BigDecimal divisor, int targetScale, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.Equals(Incursa.BigDecimal other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.Exponent.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.Multiply(Incursa.BigDecimal other) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.Quantize(int targetScale, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.Remainder(Incursa.BigDecimal divisor) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.Subtract(Incursa.BigDecimal other) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.ToBigIntegerExact() -> System.Numerics.BigInteger (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.ToDecimalExact() -> decimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.ToInt32Exact() -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.ToInt64Exact() -> long (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.TryToBigIntegerExact(out System.Numerics.BigInteger result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.TryToDecimalExact(out decimal result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.TryToInt32Exact(out int result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimal.TryToInt64Exact(out long result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalContext (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalContext.<Clone>$() -> Incursa.BigDecimalContext! (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalContext.Equals(Incursa.BigDecimalContext? other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalLimitException (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalLimitException.BigDecimalLimitException() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalNonTerminatingDivisionException (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalNonTerminatingDivisionException.BigDecimalNonTerminatingDivisionException() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalProfile (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalProfile.<Clone>$() -> Incursa.BigDecimalProfile! (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalProfile.Equals(Incursa.BigDecimalProfile? other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalProfile.MaxCoefficientDigits.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalProfile.MaxExponent.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalProfile.MaxInputLength.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalProfile.MaxTemporaryAllocationBytes.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalProfile.MaxWorkingDigits.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalProfile.MinExponent.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalRoundingMode (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalRoundingMode.AwayFromZero = 1 -> Incursa.BigDecimalRoundingMode (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalRoundingMode.ToNearestTiesAwayFromZero = 5 -> Incursa.BigDecimalRoundingMode (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalRoundingMode.ToNearestTiesToEven = 4 -> Incursa.BigDecimalRoundingMode (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalRoundingMode.TowardNegativeInfinity = 3 -> Incursa.BigDecimalRoundingMode (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalRoundingMode.TowardPositiveInfinity = 2 -> Incursa.BigDecimalRoundingMode (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BigDecimalRoundingMode.TowardZero = 0 -> Incursa.BigDecimalRoundingMode (forwarded, contained in Incursa.Types.Primitives)
-Incursa.BvFile
-Incursa.BvFile.<Clone>$() -> Incursa.BvFile!
-Incursa.BvFile.Equals(Incursa.BvFile? other) -> bool
-Incursa.CalendarDuration (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CalendarDuration.Apply(Incursa.LocalDateTime start) -> Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CalendarDuration.CalendarDuration() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CalendarDuration.CalendarDuration(int months, int days, Incursa.ElapsedDuration elapsed) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CalendarDuration.Days.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CalendarDuration.Elapsed.get -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CalendarDuration.Equals(Incursa.CalendarDuration other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CalendarDuration.Months.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CalendarDurationJsonConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CalendarDurationJsonConverter.CalendarDurationJsonConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
 Incursa.CidrRange
 Incursa.CidrRange.CidrRange() -> void
 Incursa.CidrRange.CidrRange(string! cidr) -> void
@@ -484,48 +235,6 @@ Incursa.CountryCode.ThreeLetterCode.get -> string!
 Incursa.CountryCode.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
 Incursa.CountryCode.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool
 Incursa.CountryCode.TwoLetterCode.get -> string!
-Incursa.CurrencyCode (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CurrencyCode.Code.get -> string! (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CurrencyCode.CurrencyCode() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CurrencyCode.CurrencyCode(string! code) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CurrencyCode.CurrencyCodeJsonConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CurrencyCode.CurrencyCodeJsonConverter.CurrencyCodeJsonConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CurrencyCode.CurrencyCodeTypeConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CurrencyCode.CurrencyCodeTypeConverter.CurrencyCodeTypeConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CurrencyCode.Equals(Incursa.CurrencyCode other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CurrencyCode.MinorUnit.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CurrencyCode.NumericCode.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CurrencyCode.ToString(string? format, System.IFormatProvider? formatProvider) -> string! (forwarded, contained in Incursa.Types.Primitives)
-Incursa.CurrencyCode.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.Calculate(System.DateTimeOffset start) -> System.DateTimeOffset (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.CompareTo(Incursa.Duration other) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.CompareTo(object? obj) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.Days.get -> double? (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.Duration() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.Duration(double? years, double? months, double? weeks, double? days, double? hours, double? minutes, double? seconds) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.DurationJsonConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.DurationJsonConverter.DurationJsonConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.Equals(Incursa.Duration other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.Hours.get -> double? (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.Minutes.get -> double? (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.Months.get -> double? (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.Seconds.get -> double? (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.Weeks.get -> double? (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Duration.Years.get -> double? (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDuration.Add(Incursa.ElapsedDuration other) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDuration.CompareTo(Incursa.ElapsedDuration other) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDuration.CompareTo(object? obj) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDuration.ElapsedDuration() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDuration.ElapsedDuration(long units) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDuration.Equals(Incursa.ElapsedDuration other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDuration.Subtract(Incursa.ElapsedDuration other) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDuration.ToTimeSpanExact() -> System.TimeSpan (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDuration.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDuration.Units.get -> long (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDurationJsonConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ElapsedDurationJsonConverter.ElapsedDurationJsonConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
 Incursa.EmailAddress
 Incursa.EmailAddress.Address.get -> System.Net.Mail.MailAddress!
 Incursa.EmailAddress.Address.init -> void
@@ -551,53 +260,13 @@ Incursa.EncryptedString.Equals(Incursa.EncryptedString other) -> bool
 Incursa.EncryptedString.IsEmpty.get -> bool
 Incursa.EncryptedString.Value.get -> string!
 Incursa.EncryptedString.Value.init -> void
-Incursa.ExactPeriod (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ExactPeriod.Contains(System.DateTimeOffset instant) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ExactPeriod.Elapsed.get -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ExactPeriod.EndExclusive.get -> System.DateTimeOffset (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ExactPeriod.Equals(Incursa.ExactPeriod other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ExactPeriod.ExactPeriod() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ExactPeriod.ExactPeriod(System.DateTimeOffset startInclusive, System.DateTimeOffset endExclusive) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ExactPeriod.IsEmpty.get -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ExactPeriod.IsInstantEquivalentTo(Incursa.ExactPeriod other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ExactPeriod.Overlaps(Incursa.ExactPeriod other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ExactPeriod.StartInclusive.get -> System.DateTimeOffset (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ExactPeriodJsonConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ExactPeriodJsonConverter.ExactPeriodJsonConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.CompareTo(Incursa.FastId other) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.CompareTo(object? obj) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.CrockfordBase32 (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.Encoded.get -> string! (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.Equals(Incursa.FastId other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.FastId() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.FastId(long value) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.FastIdJsonConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.FastIdJsonConverter.FastIdJsonConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.FastIdTypeConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.FastIdTypeConverter.FastIdTypeConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.IsEmpty.get -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.LongBitShuffler (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.Value.get -> long (forwarded, contained in Incursa.Types.Primitives)
-Incursa.FastId.Value.init -> void (forwarded, contained in Incursa.Types.Primitives)
 Incursa.IBvEnum
 Incursa.IBvEnum<TSelf>
 Incursa.IBvJsonParsable<TSelf>
 Incursa.IBvJsonParsable<TSelf>.TryParse(string? value, out TSelf result) -> bool
 Incursa.IBvJsonParsable<TSelf>.TryParse(System.Text.Json.Nodes.JsonNode? value, out TSelf result) -> bool
-Incursa.IBvParsable<TSelf> (forwarded, contained in Incursa.Types.Primitives)
-Incursa.IBvParsable<TSelf>.TryParse(string? value, out TSelf result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.IFastIdBackedType<TSelf>.FastId.get -> Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-Incursa.IFastIdBackedType<TSelf>.From(Incursa.FastId value) -> TSelf (forwarded, contained in Incursa.Types.Primitives)
-Incursa.IFastIdBackedType<TSelf>.From(long value) -> TSelf (forwarded, contained in Incursa.Types.Primitives)
-Incursa.IFastIdBackedType<TSelf>.Value.get -> long (forwarded, contained in Incursa.Types.Primitives)
 Incursa.IFile
-Incursa.IGuidBackedType<TSelf>.From(System.Guid value) -> TSelf (forwarded, contained in Incursa.Types.Primitives)
-Incursa.IGuidBackedType<TSelf>.Value.get -> System.Guid (forwarded, contained in Incursa.Types.Primitives)
 Incursa.IHasValueConverter
-Incursa.INumberBackedType (forwarded, contained in Incursa.Types.Primitives)
-Incursa.INumberBackedType<TSelf, TNumber>.From(TNumber value) -> TSelf (forwarded, contained in Incursa.Types.Primitives)
-Incursa.INumberBackedType<TSelf, TNumber>.Value.get -> TNumber (forwarded, contained in Incursa.Types.Primitives)
 Incursa.IpAddress
 Incursa.IpAddress.Address.get -> System.Net.IPAddress!
 Incursa.IpAddress.Equals(Incursa.IpAddress other) -> bool
@@ -618,29 +287,6 @@ Incursa.JsonContext.JsonContextJsonConverter
 Incursa.JsonContext.JsonContextJsonConverter.JsonContextJsonConverter() -> void
 Incursa.JsonContext.JsonContextTypeConverter
 Incursa.JsonContext.JsonContextTypeConverter.JsonContextTypeConverter() -> void
-Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.Add(Incursa.ElapsedDuration duration) -> Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.CompareTo(Incursa.LocalDateTime other) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.CompareTo(object? obj) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.Day.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.Equals(Incursa.LocalDateTime other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.Hour.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.LocalDateTime() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.LocalDateTime(int year, int month, int day, int hour, int minute, int second, int subsecondTicks = 0) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.LocalDateTime(System.DateTime value) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.Minute.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.Month.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.Second.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.SubsecondTicks.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.Subtract(Incursa.ElapsedDuration duration) -> Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.Subtract(Incursa.LocalDateTime other) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.Ticks.get -> long (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.Value.get -> System.DateTime (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.WithOffset(System.TimeSpan offset) -> System.DateTimeOffset (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTime.Year.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTimeJsonConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalDateTimeJsonConverter.LocalDateTimeJsonConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
 Incursa.Locale
 Incursa.Locale.Bcp47Tag.get -> string!
 Incursa.Locale.DisplayName.get -> string!
@@ -653,41 +299,6 @@ Incursa.Locale.LocaleTypeConverter
 Incursa.Locale.LocaleTypeConverter.LocaleTypeConverter() -> void
 Incursa.Locale.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
 Incursa.Locale.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool
-Incursa.LocalTimeResolution (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalTimeResolution.EarlierInstant = 1 -> Incursa.LocalTimeResolution (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalTimeResolution.LaterInstant = 2 -> Incursa.LocalTimeResolution (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalTimeResolution.Reject = 0 -> Incursa.LocalTimeResolution (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalTimeResolution.ShiftBackward = 4 -> Incursa.LocalTimeResolution (forwarded, contained in Incursa.Types.Primitives)
-Incursa.LocalTimeResolution.ShiftForward = 3 -> Incursa.LocalTimeResolution (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Maybe<T> (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Maybe<T>.Equals(Incursa.Maybe<T> other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Maybe<T>.GetValueOrDefault() -> T (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Maybe<T>.GetValueOrDefault(T defaultValue) -> T (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Maybe<T>.HasValue.get -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Maybe<T>.Maybe() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Maybe<T>.Maybe(T value, bool nullIsNone) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Maybe<T>.Maybe(T value) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Maybe<T>.Or(T value) -> T (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Maybe<T>.TryGetValue(out T value) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Maybe<T>.Value.get -> T (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.CalculateRelativePercentageFrom(Incursa.Money denominator) -> Incursa.Percentage (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.CalculateRelativePercentageTo(Incursa.Money numerator) -> Incursa.Percentage (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.CompareTo(Incursa.Money other) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.CompareTo(object? obj) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.Equals(Incursa.Money other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.FractionalValue.get -> long (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.IntegerValue.get -> long (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.Money() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.Money(decimal value) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.MoneyJsonConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.MoneyJsonConverter.MoneyJsonConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.MoneyTypeConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.MoneyTypeConverter.MoneyTypeConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.Normalize() -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.ToDecimal() -> decimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.Value.get -> decimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.MoneyExtensions (forwarded, contained in Incursa.Types.Primitives)
 Incursa.MonthOnly
 Incursa.MonthOnly.AddMonths(int value) -> Incursa.MonthOnly
 Incursa.MonthOnly.AddYears(int value) -> Incursa.MonthOnly
@@ -705,32 +316,6 @@ Incursa.MonthOnly.MonthOnlyTypeConverter.MonthOnlyTypeConverter() -> void
 Incursa.MonthOnly.ToDateTime(System.TimeOnly time, System.DateTimeKind kind) -> System.DateTime
 Incursa.MonthOnly.ToDateTime(System.TimeOnly time) -> System.DateTime
 Incursa.MonthOnly.Year.get -> int
-Incursa.Percentage (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Percentage.CompareTo(Incursa.Percentage other) -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Percentage.Equals(Incursa.Percentage other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Percentage.Percentage() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Percentage.Percentage(decimal value) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Percentage.Percentage(double value) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Percentage.PercentageJsonConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Percentage.PercentageJsonConverter.PercentageJsonConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Percentage.PercentageTypeConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Percentage.PercentageTypeConverter.PercentageTypeConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Percentage.ScaledValue.get -> decimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Percentage.Value.get -> decimal (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.ClampDate(bool inclusive = false) -> System.DateOnly (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.Contains(System.DateTimeOffset date) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.Duration.get -> Incursa.Duration (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.EndExclusive.get -> System.DateTimeOffset (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.EndInclusive.get -> System.DateTimeOffset (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.Equals(Incursa.Period other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.Overlaps(in Incursa.Period other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.Period() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.Period(System.DateTimeOffset start, Incursa.Duration duration) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.Period(System.DateTimeOffset start, System.DateTimeOffset end) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.PeriodJsonConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.PeriodJsonConverter.PeriodJsonConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Period.StartInclusive.get -> System.DateTimeOffset (forwarded, contained in Incursa.Types.Primitives)
 Incursa.PhoneNumber
 Incursa.PhoneNumber.CompareTo(Incursa.PhoneNumber other) -> int
 Incursa.PhoneNumber.CompareTo(object? obj) -> int
@@ -748,18 +333,9 @@ Incursa.PhoneNumber.Value.get -> string!
 Incursa.PhoneNumber.Value.init -> void
 Incursa.RecurringPeriod
 Incursa.RecurringPeriod.Equals(Incursa.RecurringPeriod other) -> bool
-Incursa.RecurringPeriod.GetPeriod(System.DateTime startUtc) -> Incursa.Period
 Incursa.RecurringPeriod.RecurringPeriod() -> void
 Incursa.RecurringPeriod.RecurringPeriodJsonConverter
 Incursa.RecurringPeriod.RecurringPeriodJsonConverter.RecurringPeriodJsonConverter() -> void
-Incursa.ShortCode (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ShortCode.Equals(Incursa.ShortCode other) -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ShortCode.IsEmpty.get -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ShortCode.ShortCode() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ShortCode.ShortCodeJsonConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ShortCode.ShortCodeJsonConverter.ShortCodeJsonConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ShortCode.ShortCodeTypeConverter (forwarded, contained in Incursa.Types.Primitives)
-Incursa.ShortCode.ShortCodeTypeConverter.ShortCodeTypeConverter() -> void (forwarded, contained in Incursa.Types.Primitives)
 Incursa.TimeZoneId
 Incursa.TimeZoneId.CanonicalId.get -> string!
 Incursa.TimeZoneId.Equals(Incursa.TimeZoneId other) -> bool
@@ -809,18 +385,6 @@ override Incursa.AclKey.AclKeyTypeConverter.ConvertFrom(System.ComponentModel.IT
 override Incursa.AclKey.AclKeyTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
 override Incursa.AclKey.GetHashCode() -> int
 override Incursa.AclKey.ToString() -> string!
-override Incursa.BigDecimal.Equals(object? obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.BigDecimal.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.BigDecimalContext.Equals(object? obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.BigDecimalContext.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.BigDecimalContext.ToString() -> string! (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.BigDecimalProfile.Equals(object? obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.BigDecimalProfile.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.BigDecimalProfile.ToString() -> string! (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.BvFile.Equals(object? obj) -> bool
-override Incursa.BvFile.GetHashCode() -> int
-override Incursa.BvFile.ToString() -> string!
-override Incursa.CalendarDuration.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
 override Incursa.CidrRange.CidrRangeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.CidrRange
 override Incursa.CidrRange.CidrRangeJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.CidrRange value, System.Text.Json.JsonSerializerOptions! options) -> void
 override Incursa.CidrRange.CidrRangeTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
@@ -837,16 +401,6 @@ override Incursa.CountryCode.CountryCodeTypeConverter.ConvertFrom(System.Compone
 override Incursa.CountryCode.CountryCodeTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
 override Incursa.CountryCode.GetHashCode() -> int
 override Incursa.CountryCode.ToString() -> string!
-override Incursa.CurrencyCode.CurrencyCodeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.CurrencyCode (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.CurrencyCode.CurrencyCodeJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.CurrencyCode value, System.Text.Json.JsonSerializerOptions! options) -> void (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.CurrencyCode.CurrencyCodeTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.CurrencyCode.CurrencyCodeTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.CurrencyCode.CurrencyCodeTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object? (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.CurrencyCode.CurrencyCodeTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object? (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.CurrencyCode.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.CurrencyCode.ToString() -> string! (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.Duration.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.ElapsedDuration.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
 override Incursa.EmailAddress.EmailAddressJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.EmailAddress
 override Incursa.EmailAddress.EmailAddressJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.EmailAddress
 override Incursa.EmailAddress.EmailAddressJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.EmailAddress value, System.Text.Json.JsonSerializerOptions! options) -> void
@@ -867,18 +421,6 @@ override Incursa.EncryptedString.EncryptedStringTypeConverter.ConvertFrom(System
 override Incursa.EncryptedString.EncryptedStringTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
 override Incursa.EncryptedString.GetHashCode() -> int
 override Incursa.EncryptedString.ToString() -> string!
-override Incursa.ExactPeriod.Equals(object? obj) -> bool (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.ExactPeriod.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.FastId.FastIdJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.FastId.FastIdJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.FastId.FastIdJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.FastId value, System.Text.Json.JsonSerializerOptions! options) -> void (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.FastId.FastIdJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Incursa.FastId value, System.Text.Json.JsonSerializerOptions! options) -> void (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.FastId.FastIdTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.FastId.FastIdTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.FastId.FastIdTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object? (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.FastId.FastIdTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object? (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.FastId.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.FastId.ToString() -> string! (forwarded, contained in Incursa.Types.Primitives)
 override Incursa.IpAddress.GetHashCode() -> int
 override Incursa.IpAddress.IpAddressJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.IpAddress
 override Incursa.IpAddress.IpAddressJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.IpAddress value, System.Text.Json.JsonSerializerOptions! options) -> void
@@ -889,7 +431,6 @@ override Incursa.IpAddress.IpAddressTypeConverter.ConvertTo(System.ComponentMode
 override Incursa.IpAddress.ToString() -> string!
 override Incursa.JsonContext.GetHashCode() -> int
 override Incursa.JsonContext.JsonContextTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
-override Incursa.LocalDateTime.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
 override Incursa.Locale.GetHashCode() -> int
 override Incursa.Locale.LocaleJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.Locale
 override Incursa.Locale.LocaleJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.Locale value, System.Text.Json.JsonSerializerOptions! options) -> void
@@ -898,14 +439,9 @@ override Incursa.Locale.LocaleTypeConverter.CanConvertTo(System.ComponentModel.I
 override Incursa.Locale.LocaleTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
 override Incursa.Locale.LocaleTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
 override Incursa.Locale.ToString() -> string!
-override Incursa.Maybe<T>.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.Money.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.Money.MoneyTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool (forwarded, contained in Incursa.Types.Primitives)
 override Incursa.MonthOnly.Equals(object? obj) -> bool
 override Incursa.MonthOnly.GetHashCode() -> int
 override Incursa.MonthOnly.MonthOnlyTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
-override Incursa.Percentage.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.Period.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
 override Incursa.PhoneNumber.GetHashCode() -> int
 override Incursa.PhoneNumber.PhoneNumberJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.PhoneNumber
 override Incursa.PhoneNumber.PhoneNumberJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.PhoneNumber
@@ -917,8 +453,6 @@ override Incursa.PhoneNumber.PhoneNumberTypeConverter.ConvertFrom(System.Compone
 override Incursa.PhoneNumber.PhoneNumberTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
 override Incursa.PhoneNumber.ToString() -> string!
 override Incursa.RecurringPeriod.GetHashCode() -> int
-override Incursa.ShortCode.GetHashCode() -> int (forwarded, contained in Incursa.Types.Primitives)
-override Incursa.ShortCode.ShortCodeTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool (forwarded, contained in Incursa.Types.Primitives)
 override Incursa.TimeZoneId.GetHashCode() -> int
 override Incursa.TimeZoneId.TimeZoneIdJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.TimeZoneId
 override Incursa.TimeZoneId.TimeZoneIdJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.TimeZoneId value, System.Text.Json.JsonSerializerOptions! options) -> void
@@ -949,33 +483,6 @@ static Incursa.AclKey.Parse(string! value) -> Incursa.AclKey
 static Incursa.AclKey.TryParse(string? value, out Incursa.AclKey result) -> bool
 static Incursa.AclKey.TryParse(string? value) -> Incursa.AclKey?
 static Incursa.AclKey.ValidationRegex -> System.Text.RegularExpressions.Regex!
-static Incursa.BigDecimal.FromDecimalExact(decimal value) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator -(Incursa.BigDecimal left, Incursa.BigDecimal right) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator -(Incursa.BigDecimal value) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator !=(Incursa.BigDecimal left, Incursa.BigDecimal right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator *(Incursa.BigDecimal left, Incursa.BigDecimal right) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator /(Incursa.BigDecimal left, Incursa.BigDecimal right) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator %(Incursa.BigDecimal left, Incursa.BigDecimal right) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator +(Incursa.BigDecimal left, Incursa.BigDecimal right) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator +(Incursa.BigDecimal value) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator <(Incursa.BigDecimal left, Incursa.BigDecimal right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator <=(Incursa.BigDecimal left, Incursa.BigDecimal right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator ==(Incursa.BigDecimal left, Incursa.BigDecimal right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator >(Incursa.BigDecimal left, Incursa.BigDecimal right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.operator >=(Incursa.BigDecimal left, Incursa.BigDecimal right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.TryParse(string? s, out Incursa.BigDecimal result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.TryParse(string? s, System.IFormatProvider? provider, out Incursa.BigDecimal result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimal.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Incursa.BigDecimal result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimalContext.operator !=(Incursa.BigDecimalContext? left, Incursa.BigDecimalContext? right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimalContext.operator ==(Incursa.BigDecimalContext? left, Incursa.BigDecimalContext? right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimalProfile.operator !=(Incursa.BigDecimalProfile? left, Incursa.BigDecimalProfile? right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BigDecimalProfile.operator ==(Incursa.BigDecimalProfile? left, Incursa.BigDecimalProfile? right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.BvFile.operator !=(Incursa.BvFile? left, Incursa.BvFile? right) -> bool
-static Incursa.BvFile.operator ==(Incursa.BvFile? left, Incursa.BvFile? right) -> bool
-static Incursa.CalendarDuration.operator !=(Incursa.CalendarDuration left, Incursa.CalendarDuration right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.CalendarDuration.operator ==(Incursa.CalendarDuration left, Incursa.CalendarDuration right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.CalendarDuration.TryParse(string? value, out Incursa.CalendarDuration result) -> bool (forwarded, contained in Incursa.Types.Primitives)
 static Incursa.CidrRange.operator !=(Incursa.CidrRange left, Incursa.CidrRange right) -> bool
 static Incursa.CidrRange.operator ==(Incursa.CidrRange left, Incursa.CidrRange right) -> bool
 static Incursa.CidrRange.Parse(string! s, System.IFormatProvider? provider) -> Incursa.CidrRange
@@ -988,30 +495,6 @@ static Incursa.CountryCode.Parse(string! s, System.IFormatProvider? provider) ->
 static Incursa.CountryCode.Parse(string! s) -> Incursa.CountryCode
 static Incursa.CountryCode.TryParse(string? s, out Incursa.CountryCode result) -> bool
 static Incursa.CountryCode.TryParse(string? s, System.IFormatProvider? provider, out Incursa.CountryCode result) -> bool
-static Incursa.CurrencyCode.operator !=(Incursa.CurrencyCode left, Incursa.CurrencyCode right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.CurrencyCode.operator ==(Incursa.CurrencyCode left, Incursa.CurrencyCode right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.CurrencyCode.Parse(string! s, System.IFormatProvider? provider) -> Incursa.CurrencyCode (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.CurrencyCode.Parse(string! s) -> Incursa.CurrencyCode (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.CurrencyCode.TryParse(string? s, out Incursa.CurrencyCode result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.CurrencyCode.TryParse(string? s, System.IFormatProvider? provider, out Incursa.CurrencyCode result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Duration.operator !=(Incursa.Duration left, Incursa.Duration right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Duration.operator ==(Incursa.Duration left, Incursa.Duration right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.FromTimeSpanExact(System.TimeSpan value) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.FromUnits(long units) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.operator -(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.operator -(Incursa.ElapsedDuration value) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.operator !=(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.operator +(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.operator +(Incursa.ElapsedDuration value) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.operator <(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.operator <=(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.operator ==(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.operator >(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.operator >=(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.TryParse(string? s, out Incursa.ElapsedDuration result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.TryParse(string? s, System.IFormatProvider? provider, out Incursa.ElapsedDuration result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ElapsedDuration.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Incursa.ElapsedDuration result) -> bool (forwarded, contained in Incursa.Types.Primitives)
 static Incursa.EmailAddress.From(string! value) -> Incursa.EmailAddress
 static Incursa.EmailAddress.GenerateRandom() -> Incursa.EmailAddress
 static Incursa.EmailAddress.operator !=(Incursa.EmailAddress left, Incursa.EmailAddress right) -> bool
@@ -1038,34 +521,6 @@ static Incursa.EncryptedString.Parse(string! value) -> Incursa.EncryptedString
 static Incursa.EncryptedString.TryParse(string? value, out Incursa.EncryptedString result) -> bool
 static Incursa.EncryptedString.TryParse(string? value, System.IFormatProvider? provider, out Incursa.EncryptedString result) -> bool
 static Incursa.EncryptedString.TryParse(string? value) -> Incursa.EncryptedString?
-static Incursa.ExactPeriod.FromElapsed(System.DateTimeOffset startInclusive, Incursa.ElapsedDuration elapsed) -> Incursa.ExactPeriod (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ExactPeriod.operator !=(Incursa.ExactPeriod left, Incursa.ExactPeriod right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ExactPeriod.operator ==(Incursa.ExactPeriod left, Incursa.ExactPeriod right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ExactPeriod.TryParse(string? value, out Incursa.ExactPeriod result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.CrockfordBase32.Decode(string! crockfordString) -> ulong (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.CrockfordBase32.Decode(System.ReadOnlySpan<char> crockfordString) -> ulong (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.CrockfordBase32.DecodeToInt64(System.ReadOnlySpan<char> crockfordString) -> long (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.CrockfordBase32.Encode(long number) -> string! (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.CrockfordBase32.Encode(ulong number) -> string! (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.From(long value) -> Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.From(long? value) -> Incursa.FastId? (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.FromGuidWithinTimestampRange(System.Guid guid, System.DateTimeOffset maxTimestamp) -> Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.FromStringWithinTimestampRange(string! sourceString, System.DateTimeOffset maxTimestamp) -> Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.LongBitShuffler.ShuffleBits(long value) -> long (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.LongBitShuffler.UnshuffleBits(long shuffledValue) -> long (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.New() -> Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.operator !=(Incursa.FastId left, Incursa.FastId right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.operator ==(Incursa.FastId left, Incursa.FastId right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.Parse(string! value, System.IFormatProvider? provider) -> Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.Parse(string! value) -> Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.Parse(System.ReadOnlySpan<char> s) -> Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.TryParse(string? value, out Incursa.FastId result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.TryParse(string? value, System.IFormatProvider? provider, out Incursa.FastId result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.TryParse(string? value) -> Incursa.FastId? (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.TryParse(System.ReadOnlySpan<char> value, out Incursa.FastId result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.TryParse(System.ReadOnlySpan<char> value, System.IFormatProvider? provider, out Incursa.FastId result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.FastId.TryParse(System.ReadOnlySpan<char> value) -> Incursa.FastId? (forwarded, contained in Incursa.Types.Primitives)
 static Incursa.IpAddress.operator !=(Incursa.IpAddress left, Incursa.IpAddress right) -> bool
 static Incursa.IpAddress.operator ==(Incursa.IpAddress left, Incursa.IpAddress right) -> bool
 static Incursa.IpAddress.Parse(string! s, System.IFormatProvider? provider) -> Incursa.IpAddress
@@ -1077,82 +532,12 @@ static Incursa.JsonContext.FromJson(System.Text.Json.Nodes.JsonObject? data) -> 
 static Incursa.JsonContext.FromObject<T>(T data) -> Incursa.JsonContext
 static Incursa.JsonContext.operator !=(Incursa.JsonContext left, Incursa.JsonContext right) -> bool
 static Incursa.JsonContext.operator ==(Incursa.JsonContext left, Incursa.JsonContext right) -> bool
-static Incursa.LocalDateTime.FromTicks(long ticks) -> Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.MaxValue.get -> Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.MinValue.get -> Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.operator -(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.operator -(Incursa.LocalDateTime value, Incursa.ElapsedDuration duration) -> Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.operator !=(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.operator +(Incursa.LocalDateTime value, Incursa.ElapsedDuration duration) -> Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.operator <(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.operator <=(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.operator ==(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.operator >(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.operator >=(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Incursa.LocalDateTime (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.TryParse(string? s, out Incursa.LocalDateTime result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.TryParse(string? s, System.IFormatProvider? provider, out Incursa.LocalDateTime result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.LocalDateTime.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Incursa.LocalDateTime result) -> bool (forwarded, contained in Incursa.Types.Primitives)
 static Incursa.Locale.operator !=(Incursa.Locale left, Incursa.Locale right) -> bool
 static Incursa.Locale.operator ==(Incursa.Locale left, Incursa.Locale right) -> bool
 static Incursa.Locale.Parse(string! s, System.IFormatProvider? provider) -> Incursa.Locale
 static Incursa.Locale.Parse(string! s) -> Incursa.Locale
 static Incursa.Locale.TryParse(string? s, out Incursa.Locale result) -> bool
 static Incursa.Locale.TryParse(string? s, System.IFormatProvider? provider, out Incursa.Locale result) -> bool
-static Incursa.Maybe<T>.implicit operator Incursa.Maybe<T>(T value) -> Incursa.Maybe<T> (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Maybe<T>.operator !=(Incursa.Maybe<T> left, Incursa.Maybe<T> right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Maybe<T>.operator ==(Incursa.Maybe<T> left, Incursa.Maybe<T> right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.CalculateRelativePercentage(Incursa.Money? numerator, Incursa.Money? denominator) -> Incursa.Percentage (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.From(decimal value) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.From(decimal? value) -> Incursa.Money? (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator -(decimal a, Incursa.Money b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator -(Incursa.Money a, decimal b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator -(Incursa.Money a, Incursa.Money b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator -(Incursa.Money a, int b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator -(Incursa.Money a) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator -(int a, Incursa.Money b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator !=(decimal a, Incursa.Money b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator !=(Incursa.Money a, decimal b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator !=(Incursa.Money a, int b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator !=(Incursa.Money left, Incursa.Money right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator !=(int a, Incursa.Money b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator *(decimal a, Incursa.Money b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator *(Incursa.Money a, decimal b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator *(Incursa.Money a, Incursa.Percentage b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator *(Incursa.Money a, int b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator *(Incursa.Percentage a, Incursa.Money b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator *(int a, Incursa.Money b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator /(Incursa.Money a, decimal b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator /(Incursa.Money a, Incursa.Money b) -> decimal (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator /(Incursa.Money a, int b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator %(Incursa.Money a, decimal b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator %(Incursa.Money a, Incursa.Money b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator +(decimal a, Incursa.Money b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator +(Incursa.Money a, decimal b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator +(Incursa.Money a, Incursa.Money b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator +(Incursa.Money a, int b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator +(Incursa.Money a) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator +(int a, Incursa.Money b) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator <(Incursa.Money a, decimal b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator <(Incursa.Money a, Incursa.Money b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator <(Incursa.Money a, int b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator <=(Incursa.Money a, decimal b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator <=(Incursa.Money a, Incursa.Money b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator <=(Incursa.Money a, int b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator ==(decimal a, Incursa.Money b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator ==(Incursa.Money a, decimal b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator ==(Incursa.Money a, int b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator ==(Incursa.Money left, Incursa.Money right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator ==(int a, Incursa.Money b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator >(Incursa.Money a, decimal b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator >(Incursa.Money a, Incursa.Money b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator >(Incursa.Money a, int b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator >=(Incursa.Money a, decimal b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator >=(Incursa.Money a, Incursa.Money b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.operator >=(Incursa.Money a, int b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.TryParse(string? s, System.IFormatProvider? provider, out Incursa.Money result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Incursa.Money result) -> bool (forwarded, contained in Incursa.Types.Primitives)
 static Incursa.MonthOnly.FromDate(System.DateOnly date) -> Incursa.MonthOnly
 static Incursa.MonthOnly.FromDateTime(System.DateTime dateTime) -> Incursa.MonthOnly
 static Incursa.MonthOnly.FromMonthNumber(int monthNumber) -> Incursa.MonthOnly
@@ -1166,24 +551,6 @@ static Incursa.MonthOnly.operator >(Incursa.MonthOnly left, Incursa.MonthOnly ri
 static Incursa.MonthOnly.operator >=(Incursa.MonthOnly left, Incursa.MonthOnly right) -> bool
 static Incursa.MonthOnly.TryParse(string? s, System.IFormatProvider? provider, out Incursa.MonthOnly id) -> bool
 static Incursa.MonthOnly.TryParse(string? value, out Incursa.MonthOnly id) -> bool
-static Incursa.Percentage.From(decimal value) -> Incursa.Percentage (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.From(decimal? value) -> Incursa.Percentage? (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator !=(Incursa.Percentage left, Incursa.Percentage right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator <(Incursa.Percentage a, decimal b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator <(Incursa.Percentage a, Incursa.Percentage b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator <(Incursa.Percentage a, int b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator <=(Incursa.Percentage a, decimal b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator <=(Incursa.Percentage a, Incursa.Percentage b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator <=(Incursa.Percentage a, int b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator ==(Incursa.Percentage left, Incursa.Percentage right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator >(Incursa.Percentage a, decimal b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator >(Incursa.Percentage a, Incursa.Percentage b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator >(Incursa.Percentage a, int b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator >=(Incursa.Percentage a, decimal b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator >=(Incursa.Percentage a, Incursa.Percentage b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Percentage.operator >=(Incursa.Percentage a, int b) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Period.operator !=(Incursa.Period left, Incursa.Period right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Period.operator ==(Incursa.Period left, Incursa.Period right) -> bool (forwarded, contained in Incursa.Types.Primitives)
 static Incursa.PhoneNumber.From(string! value) -> Incursa.PhoneNumber
 static Incursa.PhoneNumber.GenerateRandom() -> Incursa.PhoneNumber
 static Incursa.PhoneNumber.operator !=(Incursa.PhoneNumber left, Incursa.PhoneNumber right) -> bool
@@ -1199,11 +566,6 @@ static Incursa.PhoneNumber.TryParse(string? value, System.IFormatProvider? provi
 static Incursa.PhoneNumber.TryParse(string? value) -> Incursa.PhoneNumber?
 static Incursa.RecurringPeriod.operator !=(Incursa.RecurringPeriod left, Incursa.RecurringPeriod right) -> bool
 static Incursa.RecurringPeriod.operator ==(Incursa.RecurringPeriod left, Incursa.RecurringPeriod right) -> bool
-static Incursa.ShortCode.Generate(int length) -> Incursa.ShortCode (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ShortCode.operator !=(Incursa.ShortCode left, Incursa.ShortCode right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ShortCode.operator ==(Incursa.ShortCode left, Incursa.ShortCode right) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ShortCode.TryParse(string? s, System.IFormatProvider? provider, out Incursa.ShortCode result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.ShortCode.TryParse(string? value, out Incursa.ShortCode result) -> bool (forwarded, contained in Incursa.Types.Primitives)
 static Incursa.TimeZoneId.operator !=(Incursa.TimeZoneId left, Incursa.TimeZoneId right) -> bool
 static Incursa.TimeZoneId.operator ==(Incursa.TimeZoneId left, Incursa.TimeZoneId right) -> bool
 static Incursa.TimeZoneId.Parse(string! s, System.IFormatProvider? provider) -> Incursa.TimeZoneId
@@ -1230,17 +592,6 @@ static Incursa.VirtualPath.operator ==(Incursa.VirtualPath left, Incursa.Virtual
 static Incursa.VirtualPathExtensions.ChangeExtension(this Incursa.VirtualPath source, string? extension) -> Incursa.VirtualPath
 static Incursa.VirtualPathExtensions.Combine(this Incursa.VirtualPath source, Incursa.VirtualPath other) -> Incursa.VirtualPath?
 static Incursa.VirtualPathExtensions.HasExtension(this Incursa.VirtualPath source) -> bool
-static readonly Incursa.BigDecimal.One -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-static readonly Incursa.BigDecimal.Zero -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-static readonly Incursa.CalendarDuration.Zero -> Incursa.CalendarDuration (forwarded, contained in Incursa.Types.Primitives)
-static readonly Incursa.ElapsedDuration.Zero -> Incursa.ElapsedDuration (forwarded, contained in Incursa.Types.Primitives)
-static readonly Incursa.FastId.CustomEpoch -> System.DateTimeOffset (forwarded, contained in Incursa.Types.Primitives)
-static readonly Incursa.FastId.Empty -> Incursa.FastId (forwarded, contained in Incursa.Types.Primitives)
-static readonly Incursa.Maybe<T>.None -> Incursa.Maybe<T> (forwarded, contained in Incursa.Types.Primitives)
-static readonly Incursa.Money.Zero -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static readonly Incursa.Percentage.Hundred -> Incursa.Percentage (forwarded, contained in Incursa.Types.Primitives)
-static readonly Incursa.Percentage.Zero -> Incursa.Percentage (forwarded, contained in Incursa.Types.Primitives)
-static readonly Incursa.ShortCode.Empty -> Incursa.ShortCode (forwarded, contained in Incursa.Types.Primitives)
 static readonly Incursa.UsaState.Alabama -> Incursa.UsaState
 static readonly Incursa.UsaState.Alaska -> Incursa.UsaState
 static readonly Incursa.UsaState.Arizona -> Incursa.UsaState
@@ -1294,15 +645,3 @@ static readonly Incursa.UsaState.Wisconsin -> Incursa.UsaState
 static readonly Incursa.UsaState.Wyoming -> Incursa.UsaState
 static readonly Incursa.VirtualPath.DefaultDirectorySeperator -> char
 static readonly Incursa.VirtualPath.Root -> Incursa.VirtualPath
-Incursa.Money.Currency.get -> Incursa.CurrencyCode? (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.FractionalDigits.get -> int (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.HasCurrency.get -> bool (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> void (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.RequireCurrency() -> Incursa.CurrencyCode (forwarded, contained in Incursa.Types.Primitives)
-Incursa.Money.ToBigDecimalExact() -> Incursa.BigDecimal (forwarded, contained in Incursa.Types.Primitives)
-~Incursa.Money.ToCurrencyCodeString() -> string (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.FromExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-~static Incursa.Money.Parse(string value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.TryParse(string? value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode, out Incursa.Money result) -> bool (forwarded, contained in Incursa.Types.Primitives)
-static Incursa.Money.TryParse(string? value, Incursa.CurrencyCode currency, out Incursa.Money result) -> bool (forwarded, contained in Incursa.Types.Primitives)

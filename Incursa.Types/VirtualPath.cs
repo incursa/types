@@ -32,7 +32,7 @@ public readonly record struct VirtualPath
 
     public VirtualPath(string value, char directorySeparator)
     {
-        this.segments = value.Split(directorySeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToList();
+        this.segments = value.Split(new[] { directorySeparator }, StringSplitOptions.RemoveEmptyEntries).Select(static segment => segment.Trim()).Where(static segment => segment.Length > 0).ToList();
         this.DirectorySeperator = directorySeparator;
     }
 
@@ -51,9 +51,9 @@ public readonly record struct VirtualPath
 
     public char DirectorySeperator { get; }
 
-    public override string ToString() => string.Join(this.DirectorySeperator, this.segments);
+    public override string ToString() => string.Join(this.DirectorySeperator.ToString(), this.segments);
 
-    public string ToString(char overrideSeperator) => string.Join(overrideSeperator, this.segments);
+    public string ToString(char overrideSeperator) => string.Join(overrideSeperator.ToString(), this.segments);
 
     public int CompareTo(VirtualPath other)
     {
@@ -105,7 +105,7 @@ public readonly record struct VirtualPath
 
     public override int GetHashCode()
     {
-        return this.ToString().GetHashCode(StringComparison.Ordinal);
+        return StringComparer.Ordinal.GetHashCode(this.ToString());
     }
 
     public static VirtualPath Parse(string s)

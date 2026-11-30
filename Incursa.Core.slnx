@@ -10,7 +10,9 @@
     <File Path="README.md" />
     <File Path="stylecop.json" />
   </Folder>
-  <Project Path="Incursa.Types.Primitives/Incursa.Types.Primitives.csproj" />
   <Project Path="Incursa.Types.Tests/Incursa.Types.Tests.csproj" />
+  <Project Path="Incursa.Types.PhoneNumbers/Incursa.Types.PhoneNumbers.csproj" />
+  <Project Path="Incursa.Types.Email.MimeKit/Incursa.Types.Email.MimeKit.csproj" />
+  <Project Path="Incursa.Types.Recurrence.Cron/Incursa.Types.Recurrence.Cron.csproj" />
   <Project Path="Incursa.Types/Incursa.Types.csproj" />
 </Solution>

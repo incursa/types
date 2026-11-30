@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,9 +20,12 @@ namespace Incursa;
 [JsonConverter(typeof(ElapsedDurationJsonConverter))]
 public readonly record struct ElapsedDuration
     : IComparable,
-      IComparable<ElapsedDuration>,
+      IComparable<ElapsedDuration>
+#if NET8_0_OR_GREATER
+      ,
       ISpanFormattable,
       ISpanParsable<ElapsedDuration>
+#endif
 {
     /// <summary>Number of exact units in one second.</summary>
     public const long UnitsPerSecond = TimeSpan.TicksPerSecond;
@@ -57,14 +60,14 @@ public readonly record struct ElapsedDuration
     /// <summary>Parses the exact elapsed-duration lexical profile.</summary>
     public static ElapsedDuration Parse(string s)
     {
-        ArgumentNullException.ThrowIfNull(s);
+        CompatGuard.ThrowIfNull(s);
         return Parse(s.AsSpan(), CultureInfo.InvariantCulture);
     }
 
     /// <inheritdoc/>
     public static ElapsedDuration Parse(string s, IFormatProvider? provider)
     {
-        ArgumentNullException.ThrowIfNull(s);
+        CompatGuard.ThrowIfNull(s);
         return Parse(s.AsSpan(), provider);
     }
 
@@ -137,13 +140,11 @@ public readonly record struct ElapsedDuration
         string prefix = negative ? "-PT" : "PT";
         if (fraction == 0)
         {
-            return string.Create(CultureInfo.InvariantCulture, $"{prefix}{seconds}S");
+            return string.Format(CultureInfo.InvariantCulture, "{0}{1}S", prefix, seconds);
         }
 
         string fractionalText = fraction.ToString("D7", CultureInfo.InvariantCulture).TrimEnd('0');
-        return string.Create(
-            CultureInfo.InvariantCulture,
-            $"{prefix}{seconds}.{fractionalText}S");
+        return string.Format(CultureInfo.InvariantCulture, "{0}{1}.{2}S", prefix, seconds, fractionalText);
     }
 
     /// <inheritdoc/>

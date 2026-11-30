@@ -77,7 +77,7 @@ behavior can opt into `CalendarDuration` and `ExactPeriod`.
 | Compatibility dimension | Legacy types | Strict types / migration action |
 | --- | --- | --- |
 | Source | Existing `Duration` and `Period` names and members remain. | Change the declared type and construction/parsing calls explicitly. |
-| Binary | Existing types remain defined in `Incursa.Types.Primitives` and forwarded through `Incursa.Types`. | New strict types are also forwarded; recompile to consume their APIs. |
+| Binary | The separate `Incursa.Types.Primitives` assembly is removed and its types are defined by `Incursa.Types`; recompile consumers that referenced the primitive assembly identity. | New strict types are defined directly by `Incursa.Types`. |
 | Behavior | Legacy floating calendar arithmetic and `Period` behavior are unchanged by TY-09. | Use integral months/days, exact elapsed units, and explicit `LocalTimeResolution`. |
 | Wire | Existing duration and start/duration period strings remain unchanged. | `CalendarDuration` has one-sign normalized text; `ExactPeriod` uses two fixed offset endpoints. Version schemas/messages before changing stored or exchanged fields. |
 
@@ -86,28 +86,24 @@ apply an application-owned conversion policy, then write the new canonical
 field under a versioned schema. Fractional years/months/days require an explicit
 business decision because the strict profile does not approximate them.
 
-## Package split adoption
+## Core package consolidation and target frameworks
 
-`Incursa.Types` now depends on `Incursa.Types.Primitives`. Existing consumers
-may keep referencing the rich package; package restore brings Primitives
-transitively. Libraries that need only the dependency-free foundation can
-reference Primitives directly:
+`Incursa.Types.Primitives` is no longer a separate package. Install
+`Incursa.Types` for the foundational values and ordinary parsing methods. The
+core package targets .NET 8 and .NET Standard 2.0. Modern static-abstract and
+span interfaces are available on .NET 8; .NET Standard consumers use the
+equivalent concrete string-based methods. `DateTime` and `TimeSpan` overloads
+are available for temporal operations that cannot use `DateOnly` or `TimeOnly`.
 
-```bash
-dotnet add package Incursa.Types.Primitives
-```
+Parsing integrations remain optional. Add `Incursa.Types.PhoneNumbers` for
+libphonenumber-backed validation, `Incursa.Types.Email.MimeKit` for richer
+mailbox parsing, and `Incursa.Types.Recurrence.Cron` for cron evaluation.
+The core `PhoneNumber`, `EmailAddress`, and `RecurringPeriod` values remain
+available without those packages; their optional parsers return core types.
 
-| Compatibility dimension | Split-package contract |
-| --- | --- |
-| Source | Moved types retain the `Incursa` namespace. Existing usings remain valid. |
-| Binary | `Incursa.Types` forwards moved public types. An old pre-split consumer binary is exercised against current assemblies in CI. Deploy the complete restored dependency graph; copying only a replacement Types DLL is unsupported. |
-| Behavior | Moving a type does not itself change behavior. Approved behavioral changes are listed separately in this guide. |
-| Wire | Existing moved-type JSON/type-converter payloads remain under regression. New BigDecimal and strict temporal profiles are additions and require explicit schema adoption. |
-
-Both packages currently target net8.0 and are built at one synchronized package
-version. Types declares that produced Primitives version as a runtime dependency.
-Package publication, version selection, and registry rollout require separate
-release approval.
+File content is represented by an owned byte buffer and exposed through
+`ReadOnlyMemory<byte>` plus `OpenRead()`. Recompile consumers of the former
+`BvFile`/`BinaryData` APIs and use `BinaryFile`, `Content`, or `OpenRead()`.
 
 ## Upgrade checklist
 

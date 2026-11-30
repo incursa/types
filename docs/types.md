@@ -71,7 +71,7 @@ This document provides quick guidance for the most commonly used value objects. 
 * `TryParse` returns `false` for malformed values, while `Parse` throws `ArgumentOutOfRangeException` through the generated value-object contract.
 * Use it to validate and preserve ACL key identity; the type does not authorize access or interpret the resource hierarchy.
 
-## BvFile
+## BinaryFile
 * In-memory file payload storing `BinaryData`, file name, and MIME type.
 * Factory helpers for base64 strings and filesystem paths (MIME inferred by `MimeKit`).
 

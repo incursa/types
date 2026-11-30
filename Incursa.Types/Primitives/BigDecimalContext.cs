@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -31,7 +31,7 @@ public sealed record BigDecimalContext
     /// <summary>Initializes a new context using <paramref name="profile"/>.</summary>
     public BigDecimalContext(BigDecimalProfile profile)
     {
-        ArgumentNullException.ThrowIfNull(profile);
+        CompatGuard.ThrowIfNull(profile);
         Profile = profile;
     }
 

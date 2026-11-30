@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,9 +20,12 @@ namespace Incursa;
 [JsonConverter(typeof(LocalDateTimeJsonConverter))]
 public readonly record struct LocalDateTime
     : IComparable,
-      IComparable<LocalDateTime>,
+      IComparable<LocalDateTime>
+#if NET8_0_OR_GREATER
+      ,
       ISpanFormattable,
       ISpanParsable<LocalDateTime>
+#endif
 {
     private const string CanonicalFormat = "yyyy-MM-dd'T'HH:mm:ss.fffffff";
 
@@ -121,7 +124,7 @@ public readonly record struct LocalDateTime
     /// </summary>
     public DateTimeOffset InTimeZone(TimeZoneInfo timeZone)
     {
-        ArgumentNullException.ThrowIfNull(timeZone);
+        CompatGuard.ThrowIfNull(timeZone);
         if (timeZone.IsInvalidTime(Value))
         {
             throw new ArgumentException(
@@ -146,8 +149,8 @@ public readonly record struct LocalDateTime
         TimeZoneInfo timeZone,
         LocalTimeResolution resolution)
     {
-        ArgumentNullException.ThrowIfNull(timeZone);
-        if (!Enum.IsDefined(resolution))
+        CompatGuard.ThrowIfNull(timeZone);
+        if (!Enum.IsDefined(typeof(LocalTimeResolution), resolution))
         {
             throw new ArgumentOutOfRangeException(nameof(resolution));
         }
@@ -194,14 +197,14 @@ public readonly record struct LocalDateTime
     /// <summary>Parses canonical local date-time text.</summary>
     public static LocalDateTime Parse(string s)
     {
-        ArgumentNullException.ThrowIfNull(s);
+        CompatGuard.ThrowIfNull(s);
         return Parse(s.AsSpan(), CultureInfo.InvariantCulture);
     }
 
     /// <inheritdoc/>
     public static LocalDateTime Parse(string s, IFormatProvider? provider)
     {
-        ArgumentNullException.ThrowIfNull(s);
+        CompatGuard.ThrowIfNull(s);
         return Parse(s.AsSpan(), provider);
     }
 
@@ -243,7 +246,7 @@ public readonly record struct LocalDateTime
     {
         if (s.Length == 27 &&
             DateTime.TryParseExact(
-                s,
+                s.ToString(),
                 CanonicalFormat,
                 CultureInfo.InvariantCulture,
                 DateTimeStyles.None,
@@ -301,7 +304,16 @@ public readonly record struct LocalDateTime
             return false;
         }
 
-        return Value.TryFormat(destination, out charsWritten, CanonicalFormat, CultureInfo.InvariantCulture);
+        string formatted = Value.ToString(CanonicalFormat, CultureInfo.InvariantCulture);
+        if (formatted.Length > destination.Length)
+        {
+            charsWritten = 0;
+            return false;
+        }
+
+        formatted.AsSpan().CopyTo(destination);
+        charsWritten = formatted.Length;
+        return true;
     }
 
     public static LocalDateTime operator +(LocalDateTime value, ElapsedDuration duration) => value.Add(duration);
@@ -320,8 +332,8 @@ public readonly record struct LocalDateTime
 
     private static int ValidateSubsecondTicks(int subsecondTicks)
     {
-        ArgumentOutOfRangeException.ThrowIfNegative(subsecondTicks);
-        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(subsecondTicks, TimeSpan.TicksPerSecond);
+        CompatGuard.ThrowIfNegative(subsecondTicks);
+        CompatGuard.ThrowIfGreaterThanOrEqual((long)subsecondTicks, TimeSpan.TicksPerSecond);
         return subsecondTicks;
     }
 

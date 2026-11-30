@@ -81,15 +81,15 @@ public class SpecDrivenCoreTypesTests
     [Fact]
     public void RecurringPeriod_Parse_Invalid_ReturnsNullAndFalse()
     {
-        Assert.Null(RecurringPeriod.TryParse("not-a-cron"));
-        Assert.False(RecurringPeriod.TryParse("not-a-cron", out var parsed));
+        Assert.Throws<Cronos.CronFormatException>(() => CronRecurrence.Parse("not-a-cron"));
+        Assert.False(RecurringPeriod.TryParse("" , out var parsed));
         Assert.Equal(default, parsed);
     }
 
     [Fact]
     public void RecurringPeriod_Parse_Invalid_Throws()
     {
-        Assert.Throws<Cronos.CronFormatException>(() => RecurringPeriod.Parse("not-a-cron"));
+        Assert.Throws<Cronos.CronFormatException>(() => CronRecurrence.Parse("not-a-cron"));
     }
 
     [Fact]

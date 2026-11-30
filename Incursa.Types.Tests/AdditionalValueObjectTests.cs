@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using Incursa;
 using Xunit;
 
@@ -19,16 +19,16 @@ public class AdditionalValueObjectTests
     }
 
     [Fact]
-    public void BvFile_FromBase64_CapturesMetadata()
+    public void BinaryFile_FromBase64_CapturesMetadata()
     {
         var bytes = Encoding.UTF8.GetBytes("hello world");
         var base64 = Convert.ToBase64String(bytes);
 
-        var file = BvFile.FromBase64(base64, "greeting.txt", "text/plain");
+        var file = BinaryFile.FromBase64(base64, "greeting.txt", "text/plain");
 
         Assert.Equal("greeting.txt", file.FileName);
         Assert.Equal("text/plain", file.ContentType);
-        Assert.Equal(bytes, file.Data.ToArray());
+        Assert.Equal(bytes, file.ToArray());
     }
 
     [Fact]

@@ -12,6 +12,8 @@ workbench:
 
 # TY-11 currency boundary qualification
 
+> Superseded for package ownership by [TY-13](../70-work/items/TASK-0013-ty-13-types-consolidation-netstandard.md). The CurrencyCode value remains in the core `Incursa.Types` package; the separate Primitives package and type forwarders are removed.
+
 ## Decision candidate
 
 Define the single `Incursa.CurrencyCode` type in `Incursa.Types.Primitives`.

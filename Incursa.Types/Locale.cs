@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,11 +22,14 @@ namespace Incursa;
 
 [JsonConverter(typeof(LocaleJsonConverter))]
 [TypeConverter(typeof(LocaleTypeConverter))]
-public readonly record struct Locale : IParsable<Locale>, ISpanFormattable
+public readonly record struct Locale
+#if NET8_0_OR_GREATER
+    : IParsable<Locale>, ISpanFormattable
+#endif
 {
     public Locale(string tag)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(tag);
+        CompatGuard.ThrowIfNullOrWhiteSpace(tag);
 
         CultureInfo culture = CreateCulture(tag);
         Bcp47Tag = culture.Name;

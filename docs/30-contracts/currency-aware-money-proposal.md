@@ -4,8 +4,8 @@ workbench:
   workItems:
     - TASK-0012
   codeRefs:
-    - Incursa.Types.Primitives/Money.cs
-    - Incursa.Types.Primitives/CurrencyCode.cs
+    - Incursa.Types/Primitives/Money.cs
+    - Incursa.Types/Primitives/CurrencyCode.cs
   pathHistory: []
   path: /docs/30-contracts/currency-aware-money-proposal.md
 ---

@@ -27,9 +27,12 @@ namespace Incursa;
 public readonly partial record struct FastId
         : IComparable,
           IComparable<FastId>,
-          IEquatable<FastId>,
+          IEquatable<FastId>
+#if NET8_0_OR_GREATER
+          ,
           IParsable<FastId>,
           ILongBackedType<FastId>
+#endif
 {
     public static readonly DateTimeOffset CustomEpoch = new DateTimeOffset(2025, 1, 1, 0, 0, 0, TimeSpan.Zero);
     private const int TimestampBits = 34;
@@ -167,7 +170,11 @@ public readonly partial record struct FastId
 
         // 3. Hash the string into a stable 64-bit value using SHA-256.
         byte[] stringBytes = Encoding.UTF8.GetBytes(sourceString);
-        byte[] hashBytes = SHA256.HashData(stringBytes); // .NET 5+ shortcut
+        byte[] hashBytes;
+        using (SHA256 sha256 = SHA256.Create())
+        {
+            hashBytes = sha256.ComputeHash(stringBytes);
+        }
 
         // Take the first 8 bytes (64 bits) of the 256-bit hash result.
         ulong hashedValue = BitConverter.ToUInt64(hashBytes, 0);
@@ -219,7 +226,7 @@ public readonly partial record struct FastId
         // but we'll assume for this basic validator no hyphens are allowed in our canonical form.
 
         // Attempt to parse as a raw long value first.
-        if (long.TryParse(value, out long rawLongValue))
+        if (long.TryParse(value.ToString(), out long rawLongValue))
         {
             result = FastId.From(rawLongValue);
             return true;
@@ -333,7 +340,10 @@ public readonly partial record struct FastId
         ulong timestampInSeconds = (ulong)(DateTimeOffset.UtcNow - CustomEpoch).TotalSeconds;
 
         byte[] randomBytes = new byte[8];
-        RandomNumberGenerator.Fill(randomBytes);
+        using (RandomNumberGenerator random = RandomNumberGenerator.Create())
+        {
+            random.GetBytes(randomBytes);
+        }
         ulong randomNumber = BitConverter.ToUInt64(randomBytes, 0) & MaxRandom;
 
         // Check if timestampInSeconds exceeds the capacity of TimestampBits

@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -57,7 +57,7 @@ public interface IBvJsonParsable<TSelf>
 
     static virtual TSelf Parse(string value)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
 
         JsonNode? json = JsonSerializer.Deserialize(value, SourceGenerationContext.Default.JsonNode);
 

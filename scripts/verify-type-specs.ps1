@@ -15,7 +15,7 @@ $requiredSpecs = @(
     'VirtualPath',
     'ShortCode',
     'AclKey',
-    'BvFile',
+    'BinaryFile',
     'Maybe',
     'EmailAddress',
     'PhoneNumber',

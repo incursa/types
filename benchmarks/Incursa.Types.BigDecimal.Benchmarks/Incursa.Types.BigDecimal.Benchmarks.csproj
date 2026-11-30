@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Incursa.Types.Primitives\Incursa.Types.Primitives.csproj" />
+    <ProjectReference Include="..\..\Incursa.Types\Incursa.Types.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Update="Microsoft.CodeAnalysis.AnalyzerUtilities" Version="3.3.4" />

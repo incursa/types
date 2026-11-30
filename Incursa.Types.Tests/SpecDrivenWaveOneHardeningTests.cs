@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.Text.Json;
 
@@ -82,38 +82,38 @@ public class SpecDrivenWaveOneHardeningTests
     }
 
     [Fact]
-    public void BvFile_Constructors_And_Factories_PreserveMetadataAndData()
+    public void BinaryFile_Constructors_And_Factories_PreserveMetadataAndData()
     {
         byte[] bytes = [1, 2, 3, 4];
         string base64 = Convert.ToBase64String(bytes);
 
-        BvFile fromBase64 = BvFile.FromBase64(base64, "data.bin", "application/octet-stream");
+        BinaryFile fromBase64 = BinaryFile.FromBase64(base64, "data.bin", "application/octet-stream");
         fromBase64.FileName.ShouldBe("data.bin");
         fromBase64.ContentType.ShouldBe("application/octet-stream");
-        fromBase64.Data.ToArray().ShouldBe(bytes);
+        fromBase64.ToArray().ShouldBe(bytes);
 
-        BvFile defaults = BvFile.FromBase64(base64);
+        BinaryFile defaults = BinaryFile.FromBase64(base64);
         defaults.FileName.ShouldBe("file");
         defaults.ContentType.ShouldBe("application/octet-stream");
-        defaults.Data.ToArray().ShouldBe(bytes);
+        defaults.ToArray().ShouldBe(bytes);
     }
 
     [Fact]
-    public void BvFile_PathFactories_ValidateInputs_AndResolveMimeTypes()
+    public void BinaryFile_PathFactories_ValidateInputs_AndResolveMimeTypes()
     {
         string tempPath = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid():N}.txt");
         try
         {
             File.WriteAllText(tempPath, "hello world");
-            BvFile fromPath = BvFile.FromPath(tempPath);
+            BinaryFile fromPath = BinaryFile.FromPath(tempPath);
             fromPath.FileName.ShouldBe(Path.GetFileName(tempPath));
             fromPath.ContentType.ShouldBe("text/plain");
-            fromPath.Data.ToArray().Length.ShouldBeGreaterThan(0);
+            fromPath.ToArray().Length.ShouldBeGreaterThan(0);
 
-            BvFile fromInfo = BvFile.FromFileInfo(new FileInfo(tempPath));
+            BinaryFile fromInfo = BinaryFile.FromFileInfo(new FileInfo(tempPath));
             fromInfo.FileName.ShouldBe(fromPath.FileName);
             fromInfo.ContentType.ShouldBe(fromPath.ContentType);
-            fromInfo.Data.ToArray().ShouldBe(fromPath.Data.ToArray());
+            fromInfo.ToArray().ShouldBe(fromPath.ToArray());
         }
         finally
         {
@@ -123,22 +123,22 @@ public class SpecDrivenWaveOneHardeningTests
             }
         }
 
-        Should.Throw<FormatException>(() => BvFile.FromBase64("not-base64", "x.bin", "application/octet-stream"));
-        Should.Throw<ArgumentException>(() => BvFile.FromPath(" "));
-        Should.Throw<ArgumentNullException>(() => BvFile.FromFileInfo(null!));
+        Should.Throw<FormatException>(() => BinaryFile.FromBase64("not-base64", "x.bin", "application/octet-stream"));
+        Should.Throw<ArgumentException>(() => BinaryFile.FromPath(" "));
+        Should.Throw<ArgumentNullException>(() => BinaryFile.FromFileInfo(null!));
     }
 
     [Fact]
-    public void BvFile_JsonConstructor_RoundTrips()
+    public void BinaryFile_JsonConstructor_RoundTrips()
     {
-        BvFile source = BvFile.FromBase64(Convert.ToBase64String([9, 8, 7]), "payload.bin", "application/octet-stream");
+        BinaryFile source = BinaryFile.FromBase64(Convert.ToBase64String([9, 8, 7]), "payload.bin", "application/octet-stream");
 
         string json = JsonSerializer.Serialize(source);
-        BvFile roundTrip = JsonSerializer.Deserialize<BvFile>(json)!;
+        BinaryFile roundTrip = JsonSerializer.Deserialize<BinaryFile>(json)!;
 
         roundTrip.FileName.ShouldBe(source.FileName);
         roundTrip.ContentType.ShouldBe(source.ContentType);
-        roundTrip.Data.ToArray().ShouldBe(source.Data.ToArray());
+        roundTrip.ToArray().ShouldBe(source.ToArray());
     }
 
     [Fact]

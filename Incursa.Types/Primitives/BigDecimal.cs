@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -24,9 +24,12 @@ namespace Incursa;
 public readonly partial struct BigDecimal
     : IComparable,
       IComparable<BigDecimal>,
-      IEquatable<BigDecimal>,
+      IEquatable<BigDecimal>
+#if NET8_0_OR_GREATER
+      ,
       ISpanFormattable,
       ISpanParsable<BigDecimal>
+#endif
 {
     private static readonly BigInteger DecimalMaxCoefficient = BigInteger.Parse(
         "79228162514264337593543950335",
@@ -50,7 +53,7 @@ public readonly partial struct BigDecimal
     /// <summary>Initializes a new normalized value under <paramref name="profile"/>.</summary>
     public BigDecimal(BigInteger coefficient, int exponent, BigDecimalProfile profile)
     {
-        ArgumentNullException.ThrowIfNull(profile);
+        CompatGuard.ThrowIfNull(profile);
         Normalize(ref coefficient, ref exponent);
         ValidateValue(coefficient, exponent, profile);
         Coefficient = coefficient;
@@ -86,14 +89,14 @@ public readonly partial struct BigDecimal
     /// <summary>Parses invariant exact-decimal text with explicit limits.</summary>
     public static BigDecimal Parse(string s, BigDecimalProfile profile)
     {
-        ArgumentNullException.ThrowIfNull(s);
+        CompatGuard.ThrowIfNull(s);
         return Parse(s.AsSpan(), profile);
     }
 
     /// <summary>Parses invariant exact-decimal text with explicit limits.</summary>
     public static BigDecimal Parse(ReadOnlySpan<char> s, BigDecimalProfile profile)
     {
-        ArgumentNullException.ThrowIfNull(profile);
+        CompatGuard.ThrowIfNull(profile);
         if (!TryParseCore(s, profile, out BigDecimal result))
         {
             throw new FormatException("The value is not valid bounded invariant BigDecimal text.");
@@ -119,7 +122,7 @@ public readonly partial struct BigDecimal
         BigDecimalProfile profile,
         out BigDecimal result)
     {
-        ArgumentNullException.ThrowIfNull(profile);
+        CompatGuard.ThrowIfNull(profile);
         if (s is null)
         {
             result = default;
@@ -135,7 +138,7 @@ public readonly partial struct BigDecimal
         BigDecimalProfile profile,
         out BigDecimal result)
     {
-        ArgumentNullException.ThrowIfNull(profile);
+        CompatGuard.ThrowIfNull(profile);
         return TryParseCore(s, profile, out result);
     }
 
@@ -337,9 +340,7 @@ public readonly partial struct BigDecimal
     /// <inheritdoc/>
     public override string ToString() => Coefficient.IsZero
         ? "0"
-        : string.Create(
-            CultureInfo.InvariantCulture,
-            $"{Coefficient}e{Exponent}");
+        : string.Format(CultureInfo.InvariantCulture, "{0}e{1}", Coefficient, Exponent);
 
     /// <inheritdoc/>
     public string ToString(string? format, IFormatProvider? formatProvider)
@@ -519,7 +520,7 @@ public readonly partial struct BigDecimal
         }
 
         if (!BigInteger.TryParse(
-                coefficientText[..destination],
+                coefficientText[..destination].ToString(),
                 NumberStyles.AllowLeadingSign,
                 CultureInfo.InvariantCulture,
                 out BigInteger coefficient))

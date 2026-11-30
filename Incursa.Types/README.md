@@ -18,10 +18,12 @@ Review migration guidance before upgrading:
 dotnet add package Incursa.Types
 ```
 
-This package restores `Incursa.Types.Primitives` transitively. Libraries that
-need only dependency-free foundational values may reference that package
-directly. Moved types retain the `Incursa` namespace and are forwarded through
-this assembly for compiled-consumer compatibility.
+The core package contains the foundational values and common parsing methods.
+Optional packages add richer parsing and evaluation features when needed:
+
+- `Incursa.Types.PhoneNumbers` adds libphonenumber-backed parsing.
+- `Incursa.Types.Email.MimeKit` adds MimeKit-backed email parsing.
+- `Incursa.Types.Recurrence.Cron` adds Cronos-backed recurrence evaluation.
 
 ## Highlights
 
@@ -37,6 +39,7 @@ this assembly for compiled-consumer compatibility.
 ## Target Framework
 
 - `net8.0`
+- `netstandard2.0` (with the modern .NET interfaces omitted from that target)
 
 ## Documentation
 

@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,7 +21,9 @@ namespace Incursa;
 /// </summary>
 [JsonConverter(typeof(DurationJsonConverter))]
 public readonly partial record struct Duration
+#if NET8_0_OR_GREATER
     : IStringBackedType<Duration>
+#endif
 {
     private const string PeriodTag = "P";
     private const string TimeTag = "T";
@@ -261,8 +263,12 @@ public readonly partial record struct Duration
 
     private static int Integral(double x) => (int)Math.Floor(x);
 
+#if NET8_0_OR_GREATER
     [GeneratedRegex(@"^P(?!$)(?>(?<year>-?\d+(?:\.\d+)?)Y)?(?>(?<month>-?\d+(?:\.\d+)?)M)?(?>(?<week>-?\d+(?:\.\d+)?)W)?(?>(?<day>-?\d+(?:\.\d+)?)D)?(?>T(?>(?<hour>-?\d+(?:\.\d+)?)H)?(?>(?<minute>-?\d+(?:\.\d+)?)M)?(?>(?<second>-?\d+(?:\.\d+)?)S)?)?$", RegexOptions.IgnoreCase | RegexOptions.Compiled, 1000, "en-US")]
     private static partial Regex DurationRegexGen();
+#else
+    private static Regex DurationRegexGen() => new(@"^P(?!$)(?>(?<year>-?\d+(?:\.\d+)?)Y)?(?>(?<month>-?\d+(?:\.\d+)?)M)?(?>(?<week>-?\d+(?:\.\d+)?)W)?(?>(?<day>-?\d+(?:\.\d+)?)D)?(?>T(?>(?<hour>-?\d+(?:\.\d+)?)H)?(?>(?<minute>-?\d+(?:\.\d+)?)M)?(?>(?<second>-?\d+(?:\.\d+)?)S)?)?$", RegexOptions.IgnoreCase | RegexOptions.Compiled, TimeSpan.FromSeconds(1));
+#endif
 
     private static bool AboutNotEqual(double x, double y)
     {
@@ -316,7 +322,7 @@ public readonly partial record struct Duration
 
         public override void Write(Utf8JsonWriter writer, Duration value, JsonSerializerOptions options)
         {
-            ArgumentNullException.ThrowIfNull(writer);
+            CompatGuard.ThrowIfNull(writer);
 
             writer.WriteStringValue(value.ToString());
         }

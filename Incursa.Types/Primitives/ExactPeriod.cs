@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -78,7 +78,7 @@ public readonly struct ExactPeriod : IEquatable<ExactPeriod>
     /// <summary>Parses two canonical offset endpoints separated by a slash.</summary>
     public static ExactPeriod Parse(string value)
     {
-        ArgumentNullException.ThrowIfNull(value);
+        CompatGuard.ThrowIfNull(value);
         return TryParse(value, out ExactPeriod result)
             ? result
             : throw new FormatException("The value is not a valid ExactPeriod.");
@@ -96,13 +96,13 @@ public readonly struct ExactPeriod : IEquatable<ExactPeriod>
         int separator = value.IndexOf('/');
         if (separator <= 0 || separator != value.LastIndexOf('/') || separator == value.Length - 1 ||
             !DateTimeOffset.TryParseExact(
-                value.AsSpan(0, separator),
+                value.Substring(0, separator),
                 EndpointFormat,
                 CultureInfo.InvariantCulture,
                 DateTimeStyles.None,
                 out DateTimeOffset start) ||
             !DateTimeOffset.TryParseExact(
-                value.AsSpan(separator + 1),
+                value.Substring(separator + 1),
                 EndpointFormat,
                 CultureInfo.InvariantCulture,
                 DateTimeStyles.None,
@@ -134,9 +134,11 @@ public readonly struct ExactPeriod : IEquatable<ExactPeriod>
         EndExclusive.Offset);
 
     /// <inheritdoc/>
-    public override string ToString() => string.Create(
+    public override string ToString() => string.Format(
         CultureInfo.InvariantCulture,
-        $"{StartInclusive.ToString(EndpointFormat, CultureInfo.InvariantCulture)}/{EndExclusive.ToString(EndpointFormat, CultureInfo.InvariantCulture)}");
+        "{0}/{1}",
+        StartInclusive.ToString(EndpointFormat, CultureInfo.InvariantCulture),
+        EndExclusive.ToString(EndpointFormat, CultureInfo.InvariantCulture));
 
     public static bool operator ==(ExactPeriod left, ExactPeriod right) => left.Equals(right);
 

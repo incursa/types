@@ -145,13 +145,9 @@ jobs:
             -o artifacts/repro2 \
             --no-restore
 
-      - name: Verify Primitives package-only consumer
+      - name: Verify multi-target package assets and dependency boundaries
         shell: pwsh
-        run: ./scripts/verify-primitives-package.ps1 -PackageDirectory artifacts/repro1
-
-      - name: Verify package compatibility and old compiled consumer
-        shell: pwsh
-        run: ./scripts/verify-package-compatibility.ps1 -PackageDirectory artifacts/repro1
+        run: ./scripts/verify-types-packages.ps1 -PackageDirectory artifacts/repro1
 
       - name: Compare nupkg contents (normalized, multi-package)
         id: compare
@@ -327,12 +323,12 @@ jobs:
       - name: Install Stryker
         run: dotnet tool install --tool-path .tools dotnet-stryker --version 5.1.0
 
-      - name: Run Primitives mutation tests
+      - name: Run core numeric mutation tests
         id: stryker
         working-directory: Incursa.Types.Tests
         run: |
           ../.tools/dotnet-stryker \
-            -p Incursa.Types.Primitives.csproj \
+            -p ../Incursa.Types/Incursa.Types.csproj \
             -l Basic \
             -L \
             -m "**/Money.cs" \
@@ -352,7 +348,7 @@ jobs:
         working-directory: Incursa.Types.Tests
         run: |
           ../.tools/dotnet-stryker \
-            -p Incursa.Types.csproj \
+            -p ../Incursa.Types/Incursa.Types.csproj \
             -l Basic \
             -L \
             -m "**/JsonContext.cs" \

@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,7 +23,10 @@ namespace Incursa;
 
 [JsonConverter(typeof(CurrencyCodeJsonConverter))]
 [TypeConverter(typeof(CurrencyCodeTypeConverter))]
-public readonly record struct CurrencyCode : IParsable<CurrencyCode>, ISpanFormattable
+public readonly record struct CurrencyCode
+#if NET8_0_OR_GREATER
+    : IParsable<CurrencyCode>, ISpanFormattable
+#endif
 {
     private const uint StandardCategory = 1u << 30;
     private const uint CharacterMask = 0x1Fu;
@@ -38,7 +41,7 @@ public readonly record struct CurrencyCode : IParsable<CurrencyCode>, ISpanForma
 
     public CurrencyCode(string code)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(code);
+        CompatGuard.ThrowIfNullOrWhiteSpace(code);
 
         string normalized = code.Trim().ToUpperInvariant();
         if (!Iso4217CurrencyData.Metadata.TryGetValue(normalized, out CurrencyMetadata metadata))
@@ -57,15 +60,12 @@ public readonly record struct CurrencyCode : IParsable<CurrencyCode>, ISpanForma
 
     public string Code => packedIdentity == 0
         ? null!
-        : string.Create(
-            3,
-            packedIdentity,
-            static (characters, packed) =>
-            {
-                characters[0] = UnpackCharacter(packed);
-                characters[1] = UnpackCharacter(packed >> 5);
-                characters[2] = UnpackCharacter(packed >> 10);
-            });
+        : new string(new[]
+        {
+            UnpackCharacter(packedIdentity),
+            UnpackCharacter(packedIdentity >> 5),
+            UnpackCharacter(packedIdentity >> 10),
+        });
 
     public int NumericCode => TryGetMetadata(out CurrencyMetadata metadata)
         ? metadata.NumericCode

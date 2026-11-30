@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -22,11 +22,14 @@ namespace Incursa;
 
 [JsonConverter(typeof(TimeZoneIdJsonConverter))]
 [TypeConverter(typeof(TimeZoneIdTypeConverter))]
-public readonly record struct TimeZoneId : IParsable<TimeZoneId>
+public readonly record struct TimeZoneId
+#if NET8_0_OR_GREATER
+    : IParsable<TimeZoneId>
+#endif
 {
     public TimeZoneId(string id)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        CompatGuard.ThrowIfNullOrWhiteSpace(id);
         string trimmed = id.Trim();
 
         TimeZoneInfo info = ResolveTimeZone(trimmed);
@@ -108,16 +111,22 @@ public readonly record struct TimeZoneId : IParsable<TimeZoneId>
 
     private static bool TryGetCanonicalIanaAlias([NotNullWhen(true)] string? id, [NotNullWhen(true)] out string? canonicalIanaId)
     {
+#if NET8_0_OR_GREATER
         canonicalIanaId = null;
         return id is not null &&
-               id.Contains('/', StringComparison.Ordinal) &&
+               id.IndexOf('/') >= 0 &&
                TimeZoneInfo.TryConvertIanaIdToWindowsId(id, out string? windowsId) &&
                TimeZoneInfo.TryConvertWindowsIdToIanaId(windowsId, out canonicalIanaId) &&
                !string.Equals(id, canonicalIanaId, StringComparison.OrdinalIgnoreCase);
+#else
+        canonicalIanaId = null;
+        return false;
+#endif
     }
 
     private static string NormalizeIdentifier(string originalId, TimeZoneInfo info)
     {
+#if NET8_0_OR_GREATER
         if (TimeZoneInfo.TryConvertWindowsIdToIanaId(originalId, out string? ianaId))
         {
             return ianaId;
@@ -134,16 +143,27 @@ public readonly record struct TimeZoneId : IParsable<TimeZoneId>
         }
 
         throw CreatePlatformDataException(originalId);
+#else
+        return originalId;
+#endif
     }
 
     private static bool RequiresUnavailableIanaData(string id) =>
+#if NET8_0_OR_GREATER
         !HasIanaConversionData() &&
-        (id.Contains('/', StringComparison.Ordinal) ||
-         id.Contains(' ', StringComparison.Ordinal) ||
+        (id.IndexOf('/') >= 0 ||
+         id.IndexOf(' ') >= 0 ||
          string.Equals(id, "UTC", StringComparison.OrdinalIgnoreCase));
+#else
+        false;
+#endif
 
     private static bool HasIanaConversionData() =>
+#if NET8_0_OR_GREATER
         TimeZoneInfo.TryConvertWindowsIdToIanaId("UTC", out _);
+#else
+        false;
+#endif
 
     private static PlatformNotSupportedException CreatePlatformDataException(string id, Exception? innerException = null) =>
         new(

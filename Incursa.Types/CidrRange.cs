@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -23,13 +23,16 @@ namespace Incursa;
 
 [JsonConverter(typeof(CidrRangeJsonConverter))]
 [TypeConverter(typeof(CidrRangeTypeConverter))]
-public readonly record struct CidrRange : IParsable<CidrRange>
+public readonly record struct CidrRange
+#if NET8_0_OR_GREATER
+    : IParsable<CidrRange>
+#endif
 {
     public CidrRange(string cidr)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(cidr);
+        CompatGuard.ThrowIfNullOrWhiteSpace(cidr);
 
-        string[] parts = cidr.Split('/', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        string[] parts = cidr.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries).Select(static part => part.Trim()).ToArray();
         if (parts.Length != 2)
         {
             throw new ArgumentException($"Invalid CIDR expression '{cidr}'.", nameof(cidr));

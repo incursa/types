@@ -1,0 +1,4 @@
+#nullable enable
+Incursa.CronRecurrence
+static Incursa.CronRecurrence.GetPeriod(Incursa.RecurringPeriod recurrence, System.DateTime startUtc) -> Incursa.Period
+static Incursa.CronRecurrence.Parse(string! expression) -> Incursa.RecurringPeriod

@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -26,9 +26,12 @@ namespace Incursa;
 [TypeConverter(typeof(MoneyTypeConverter))]
 public readonly record struct Money
         : IComparable,
-          IComparable<Money>,
+          IComparable<Money>
+#if NET8_0_OR_GREATER
+          ,
           ISpanParsable<Money>,
           IDecimalBackedType<Money>
+#endif
 {
     private static readonly string[] SmallNumberWords =
     [
@@ -272,7 +275,7 @@ public readonly record struct Money
 
     private static void ValidateRoundingMode(BigDecimalRoundingMode roundingMode)
     {
-        if (!Enum.IsDefined(roundingMode))
+        if (!Enum.IsDefined(typeof(BigDecimalRoundingMode), roundingMode))
         {
             throw new ArgumentOutOfRangeException(nameof(roundingMode));
         }
@@ -418,7 +421,7 @@ public readonly record struct Money
 
     public static Money Parse(ReadOnlySpan<char> s, IFormatProvider? provider)
     {
-        return new Money(decimal.Parse(s, NumberStyles.Number, provider ?? CultureInfo.InvariantCulture));
+        return new Money(decimal.Parse(s.ToString(), NumberStyles.Number, provider ?? CultureInfo.InvariantCulture));
     }
 
     public static Money Parse(string s, IFormatProvider? provider)
@@ -438,7 +441,7 @@ public readonly record struct Money
         CurrencyCode currency,
         BigDecimalRoundingMode roundingMode = BigDecimalRoundingMode.ToNearestTiesToEven)
     {
-        ArgumentNullException.ThrowIfNull(value);
+        CompatGuard.ThrowIfNull(value);
         ValidateCurrency(currency);
         ValidateRoundingMode(roundingMode);
         if (!TryParseCurrencyAmount(value, out BigDecimal exact))
@@ -451,7 +454,7 @@ public readonly record struct Money
 
     public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider? provider, out Money result)
     {
-        if (decimal.TryParse(s, NumberStyles.Number, provider ?? CultureInfo.InvariantCulture, out var id))
+        if (decimal.TryParse(s.ToString(), NumberStyles.Number, provider ?? CultureInfo.InvariantCulture, out var id))
         {
             result = new Money(id);
             return true;
@@ -517,7 +520,7 @@ public readonly record struct Money
     {
         result = default;
         if (string.IsNullOrWhiteSpace(currency.Code) ||
-            !Enum.IsDefined(roundingMode) ||
+            !Enum.IsDefined(typeof(BigDecimalRoundingMode), roundingMode) ||
             !TryParseCurrencyAmount(value, out BigDecimal exact))
         {
             return false;
@@ -743,7 +746,7 @@ public readonly record struct Money
 
         decimal amount = ToDecimal();
         bool isNegative = amount < decimal.Zero;
-        decimal absoluteAmount = decimal.Abs(amount);
+        decimal absoluteAmount = Math.Abs(amount);
         decimal dollars = decimal.Truncate(absoluteAmount);
         int cents = decimal.ToInt32((absoluteAmount - dollars) * 100m);
 
@@ -786,7 +789,7 @@ public readonly record struct Money
         }
 
         groups.Reverse();
-        return string.Join(' ', groups);
+        return string.Join(" ", groups);
     }
 
     private static string UnderOneThousandToWords(int value)
@@ -943,8 +946,8 @@ public static class MoneyExtensions
 {
     public static Money Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, Money> selector)
     {
-        ArgumentNullException.ThrowIfNull(source);
-        ArgumentNullException.ThrowIfNull(selector);
+        CompatGuard.ThrowIfNull(source);
+        CompatGuard.ThrowIfNull(selector);
         using IEnumerator<TSource> enumerator = source.GetEnumerator();
         if (!enumerator.MoveNext())
         {
@@ -962,8 +965,8 @@ public static class MoneyExtensions
 
     public static Money? Sum<TSource>(this IEnumerable<TSource> source, Func<TSource, Money?> selector)
     {
-        ArgumentNullException.ThrowIfNull(source);
-        ArgumentNullException.ThrowIfNull(selector);
+        CompatGuard.ThrowIfNull(source);
+        CompatGuard.ThrowIfNull(selector);
         Money? total = null;
         foreach (TSource item in source)
         {
@@ -984,7 +987,7 @@ public static class MoneyExtensions
 
     public static Money Sum(this IEnumerable<Money?> source)
     {
-        ArgumentNullException.ThrowIfNull(source);
+        CompatGuard.ThrowIfNull(source);
         Money? total = null;
         foreach (Money? value in source)
         {

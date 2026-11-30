@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,64 +20,37 @@ namespace Incursa;
 [JsonConverter(typeof(RecurringPeriodJsonConverter))]
 public readonly record struct RecurringPeriod
 {
-    public RecurringPeriod(Cronos.CronExpression expression)
+    public RecurringPeriod(string expression)
     {
+        CompatGuard.ThrowIfNullOrWhiteSpace(expression);
         this.Expression = expression;
     }
 
-    public Cronos.CronExpression Expression { get; }
+    /// <summary>Gets the cron expression text without assigning a dialect or evaluator.</summary>
+    public string Expression { get; }
 
-    public Period GetPeriod(DateTime startUtc)
-    {
-        var utcStart = startUtc.Kind == DateTimeKind.Utc ? startUtc : startUtc.ToUniversalTime();
-
-        var previous = this.Expression.GetOccurrences(utcStart.AddDays(-60), utcStart, TimeZoneInfo.Utc).LastOrDefault();
-        if (previous == default)
-        {
-            return default;
-        }
-
-        DateTimeOffset startDate = new DateTimeOffset(DateTime.SpecifyKind(previous, DateTimeKind.Utc));
-        DateTimeOffset? endDate = this.Expression.GetNextOccurrence(utcStart, TimeZoneInfo.Utc);
-        if (!endDate.HasValue)
-        {
-            return default;
-        }
-
-        return new(startDate, endDate.Value);
-    }
-
-    public override string ToString() => this.Expression.ToString();
+    public override string ToString() => this.Expression ?? string.Empty;
 
     public static RecurringPeriod? TryParse(string value)
     {
-        try
-        {
-            return new RecurringPeriod(Cronos.CronExpression.Parse(value));
-        }
-        catch (Cronos.CronFormatException)
-        {
-            return null;
-        }
+        return string.IsNullOrWhiteSpace(value) ? null : new RecurringPeriod(value);
     }
 
     public static bool TryParse(string value, out RecurringPeriod result)
     {
-        try
-        {
-            result = new RecurringPeriod(Cronos.CronExpression.Parse(value));
-            return true;
-        }
-        catch (Cronos.CronFormatException)
+        if (string.IsNullOrWhiteSpace(value))
         {
             result = default;
             return false;
         }
+
+        result = new RecurringPeriod(value);
+        return true;
     }
 
     public static RecurringPeriod Parse(string value)
     {
-        return new RecurringPeriod(Cronos.CronExpression.Parse(value));
+        return new RecurringPeriod(value);
     }
 
     public class RecurringPeriodJsonConverter : JsonConverter<RecurringPeriod>

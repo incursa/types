@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -367,7 +367,7 @@ public readonly partial struct BigDecimal
 
     private static void ValidateRoundingMode(BigDecimalRoundingMode roundingMode)
     {
-        if (!Enum.IsDefined(roundingMode))
+        if (!Enum.IsDefined(typeof(BigDecimalRoundingMode), roundingMode))
         {
             throw new ArgumentOutOfRangeException(nameof(roundingMode));
         }
@@ -388,7 +388,7 @@ public readonly partial struct BigDecimal
         BigDecimalContext context,
         string operation)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        CompatGuard.ThrowIfNull(context);
         try
         {
             ValidateValue(value.Coefficient, value.Exponent, context.Profile);
@@ -405,7 +405,7 @@ public readonly partial struct BigDecimal
         BigDecimalContext context,
         string operation)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        CompatGuard.ThrowIfNull(context);
         try
         {
             return new BigDecimal(coefficient, exponent, context.Profile);
@@ -425,7 +425,7 @@ public readonly partial struct BigDecimal
         BigDecimalContext context,
         string operation)
     {
-        ArgumentNullException.ThrowIfNull(context);
+        CompatGuard.ThrowIfNull(context);
         if (digits < 1 || digits > context.Profile.MaxWorkingDigits)
         {
             throw Limit(

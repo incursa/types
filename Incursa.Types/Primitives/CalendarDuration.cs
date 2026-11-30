@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -64,7 +64,7 @@ public readonly record struct CalendarDuration
     /// <summary>Parses the strict calendar-duration lexical profile.</summary>
     public static CalendarDuration Parse(string value)
     {
-        ArgumentNullException.ThrowIfNull(value);
+        CompatGuard.ThrowIfNull(value);
         return TryParse(value, out CalendarDuration result)
             ? result
             : throw new FormatException("The value is not a valid strict CalendarDuration.");

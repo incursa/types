@@ -1,4 +1,4 @@
-﻿// Copyright (c) Samuel McAravey
+// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,7 +15,6 @@
 using System.ComponentModel;
 using System.Globalization;
 using System.Security.Cryptography;
-using CommunityToolkit.Diagnostics;
 
 
 
@@ -28,12 +27,15 @@ namespace Incursa;
 public readonly partial record struct PhoneNumber
         : IComparable,
           IComparable<PhoneNumber>,
-          IEquatable<PhoneNumber>,
+          IEquatable<PhoneNumber>
+#if NET8_0_OR_GREATER
+          ,
           IParsable<PhoneNumber>
+#endif
 {
     private PhoneNumber(string value)
     {
-        Guard.IsNotNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
         ProcessValue(value, out string number, out string? region);
         Value = number;
         Number = number;
@@ -50,6 +52,9 @@ public readonly partial record struct PhoneNumber
 
     public static PhoneNumber From(string value) => new(value);
 
+    /// <summary>Creates a phone number from canonical E.164 text.</summary>
+    public static PhoneNumber FromE164(string value) => new(value);
+
     public override string ToString() => Value ?? string.Empty;
 
     public bool Equals(PhoneNumber other)
@@ -59,7 +64,7 @@ public readonly partial record struct PhoneNumber
 
     public override int GetHashCode()
     {
-        return this.ToString().GetHashCode(StringComparison.Ordinal);
+        return StringComparer.Ordinal.GetHashCode(this.ToString());
     }
 
     public int CompareTo(PhoneNumber other)
@@ -139,21 +144,27 @@ public readonly partial record struct PhoneNumber
 
     public static PhoneNumber Parse(string value)
     {
-        Guard.IsNotNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
 
         return new PhoneNumber(value);
     }
 
     public static PhoneNumber Parse(string value, IFormatProvider? provider)
     {
-        Guard.IsNotNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
 
         return new PhoneNumber(value);
     }
 
     public static PhoneNumber GenerateRandom()
     {
-        int index = RandomNumberGenerator.GetInt32(ValidSeedNumbers.Length);
+        byte[] randomByte = new byte[1];
+        using (RandomNumberGenerator random = RandomNumberGenerator.Create())
+        {
+            random.GetBytes(randomByte);
+        }
+
+        int index = randomByte[0] % ValidSeedNumbers.Length;
         return new PhoneNumber(ValidSeedNumbers[index]);
     }
 
