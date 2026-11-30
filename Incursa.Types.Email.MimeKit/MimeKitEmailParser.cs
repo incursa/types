@@ -1,4 +1,4 @@
-namespace Incursa;
+﻿namespace Incursa;
 
 /// <summary>Parses richer RFC mailbox forms using MimeKit.</summary>
 public static class MimeKitEmailParser

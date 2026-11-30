@@ -67,6 +67,7 @@ public class SpecDrivenCoreTypesTests
         Assert.Equal(default, parsed);
     }
 
+#if NET8_0_OR_GREATER
     [Fact]
     public void Period_ClampDate_DefaultUsesEndExclusive()
     {
@@ -77,12 +78,13 @@ public class SpecDrivenCoreTypesTests
 
         Assert.Equal(new DateOnly(2025, 1, 2), clamped);
     }
+#endif
 
     [Fact]
     public void RecurringPeriod_Parse_Invalid_ReturnsNullAndFalse()
     {
         Assert.Throws<Cronos.CronFormatException>(() => CronRecurrence.Parse("not-a-cron"));
-        Assert.False(RecurringPeriod.TryParse("" , out var parsed));
+        Assert.False(RecurringPeriod.TryParse("", out var parsed));
         Assert.Equal(default, parsed);
     }
 

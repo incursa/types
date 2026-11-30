@@ -1,6 +1,8 @@
 ﻿using System.Text.Json;
 using Incursa;
+#if NET8_0_OR_GREATER
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+#endif
 using Xunit;
 
 namespace Incursa.Types.Tests;
@@ -34,6 +36,7 @@ public class SerializationAndEfSamplesTests
         Assert.Equal(sample.State, roundTrip.State);
     }
 
+#if NET8_0_OR_GREATER
     [Fact]
     public void EfCoreValueConverters_RoundTrip()
     {
@@ -65,4 +68,5 @@ public class SerializationAndEfSamplesTests
         Assert.Equal(UsaState.Texas, usaStateConverter.ConvertFromProvider(usaStateProvider!));
         Assert.Equal(new Percentage(12.34m), percentageConverter.ConvertFromProvider(percentageProvider!));
     }
+#endif
 }

@@ -1,4 +1,4 @@
-// Copyright (c) Samuel McAravey
+﻿// Copyright (c) Samuel McAravey
 // Licensed under the Apache License, Version 2.0.
 
 namespace Incursa;
@@ -66,9 +66,17 @@ public sealed record BinaryFile : IFile
 
     private static string MediaTypeFor(string fileName) => Path.GetExtension(fileName).ToLowerInvariant() switch
     {
-        ".txt" => "text/plain", ".html" or ".htm" => "text/html", ".json" => "application/json",
-        ".xml" => "application/xml", ".pdf" => "application/pdf", ".png" => "image/png",
-        ".jpg" or ".jpeg" => "image/jpeg", ".gif" => "image/gif", ".svg" => "image/svg+xml",
-        ".zip" => "application/zip", ".csv" => "text/csv", _ => "application/octet-stream",
+        ".txt" => "text/plain",
+        ".html" or ".htm" => "text/html",
+        ".json" => "application/json",
+        ".xml" => "application/xml",
+        ".pdf" => "application/pdf",
+        ".png" => "image/png",
+        ".jpg" or ".jpeg" => "image/jpeg",
+        ".gif" => "image/gif",
+        ".svg" => "image/svg+xml",
+        ".zip" => "application/zip",
+        ".csv" => "text/csv",
+        _ => "application/octet-stream",
     };
 }

@@ -1,4 +1,4 @@
-namespace Incursa;
+﻿namespace Incursa;
 
 /// <summary>Parses and evaluates cron expressions using Cronos.</summary>
 public static class CronRecurrence

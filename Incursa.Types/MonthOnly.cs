@@ -150,12 +150,11 @@ public readonly partial struct MonthOnly
     /// <returns>The MonthOnly instance composed of the date part of the specified input time dateTime instance.</returns>
     public static MonthOnly FromDateTime(DateTime dateTime) => new(dateTime.Year, dateTime.Month);
 
+#if NET8_0_OR_GREATER
     /// <summary>
     /// Returns a MonthOnly instance that is set to the date.
     /// </summary>
-    /// <param name="date">The date value.</param>
     /// <returns>The MonthOnly instance composed of the date.</returns>
-#if NET8_0_OR_GREATER
     public static MonthOnly FromDate(DateOnly date) => new(MonthNumberFromDateTime(date.ToDateTime(TimeOnly.MinValue)));
 #endif
 
@@ -244,12 +243,11 @@ public readonly partial struct MonthOnly
         return DateTime.SpecifyKind(value, kind);
     }
 
+#if NET8_0_OR_GREATER
     /// <summary>
     /// Returns a DateTime that is set to the date of this MonthOnly instance and the time of specified input time.
     /// </summary>
-    /// <param name="time">The time of the day.</param>
     /// <returns>The DateTime instance composed of the date of the current MonthOnly instance and the time specified by the input time.</returns>
-#if NET8_0_OR_GREATER
     public DateTime ToDateTime(TimeOnly time) => ToDateTime(time.ToTimeSpan());
 
     /// <summary>

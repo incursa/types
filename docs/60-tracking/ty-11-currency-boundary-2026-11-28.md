@@ -3,9 +3,8 @@ workbench:
   type: doc
   workItems: []
   codeRefs:
-    - Incursa.Types.Primitives/CurrencyCode.cs
-    - Incursa.Types/PrimitiveTypeForwarders.cs
-    - scripts/verify-package-compatibility.ps1
+    - Incursa.Types/Primitives/CurrencyCode.cs
+    - scripts/verify-types-packages.ps1
   pathHistory: []
   path: /docs/60-tracking/ty-11-currency-boundary-2026-11-28.md
 ---

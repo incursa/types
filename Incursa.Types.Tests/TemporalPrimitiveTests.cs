@@ -287,6 +287,12 @@ public sealed class TemporalPrimitiveTests
         string zoneId,
         string outcome)
     {
+#if NETFRAMEWORK
+        if (string.Equals(zoneId, "America/New_York", StringComparison.Ordinal))
+        {
+            zoneId = "Eastern Standard Time";
+        }
+#endif
         TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById(zoneId);
         LocalDateTime local = LocalDateTime.Parse(localText);
 

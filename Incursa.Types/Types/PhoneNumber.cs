@@ -1,4 +1,4 @@
-// Copyright (c) Samuel McAravey
+﻿// Copyright (c) Samuel McAravey
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -33,13 +33,13 @@ public readonly partial record struct PhoneNumber
           IParsable<PhoneNumber>
 #endif
 {
-    private PhoneNumber(string value)
+    private PhoneNumber(string value, string? regionCode = null)
     {
         CompatGuard.ThrowIfNullOrWhiteSpace(value);
         ProcessValue(value, out string number, out string? region);
         Value = number;
         Number = number;
-        RegionCode = region;
+        RegionCode = regionCode ?? region;
     }
 
     public string Value { get; init; }
@@ -54,6 +54,9 @@ public readonly partial record struct PhoneNumber
 
     /// <summary>Creates a phone number from canonical E.164 text.</summary>
     public static PhoneNumber FromE164(string value) => new(value);
+
+    /// <summary>Creates a phone number from canonical E.164 text with optional parser supplied region metadata.</summary>
+    public static PhoneNumber FromE164(string value, string? regionCode) => new(value, regionCode);
 
     public override string ToString() => Value ?? string.Empty;
 
@@ -97,7 +100,7 @@ public readonly partial record struct PhoneNumber
 
         try
         {
-            result = new PhoneNumber(value);
+            result = new PhoneNumber(value!);
             return true;
         }
         catch
@@ -117,7 +120,7 @@ public readonly partial record struct PhoneNumber
 
         try
         {
-            result = new PhoneNumber(value);
+            result = new PhoneNumber(value!);
             return true;
         }
         catch

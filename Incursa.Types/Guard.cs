@@ -1,4 +1,4 @@
-namespace CommunityToolkit.Diagnostics;
+﻿namespace CommunityToolkit.Diagnostics;
 
 using System.Diagnostics.CodeAnalysis;
 

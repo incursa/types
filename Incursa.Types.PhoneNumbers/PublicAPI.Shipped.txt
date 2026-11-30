@@ -1,1 +1,3 @@
 #nullable enable
+Incursa.PhoneNumberParser
+static Incursa.PhoneNumberParser.Parse(string! value, string! defaultRegion) -> Incursa.PhoneNumber

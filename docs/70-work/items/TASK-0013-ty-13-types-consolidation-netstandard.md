@@ -15,11 +15,11 @@ related:
   specs: []
   adrs: []
   files:
-    - /Incursa.Types/Incursa.Types.csproj
-    - /Incursa.Types/Primitives
-    - /Incursa.Types.PhoneNumbers
-    - /Incursa.Types.Email.MimeKit
-    - /Incursa.Types.Recurrence.Cron
+    - Incursa.Types/Incursa.Types.csproj
+    - Incursa.Types/Primitives/Duration.cs
+    - Incursa.Types.PhoneNumbers/Incursa.Types.PhoneNumbers.csproj
+    - Incursa.Types.Email.MimeKit/Incursa.Types.Email.MimeKit.csproj
+    - Incursa.Types.Recurrence.Cron/Incursa.Types.Recurrence.Cron.csproj
   prs: []
   issues: []
   branches:
@@ -65,8 +65,11 @@ stream access.
 ## Implementation notes
 
 - Current worktree is isolated on the listed `users/` branch.
-- The core `netstandard2.0` target and the full solution compile as of the
-  current implementation checkpoint. Test execution and package-consumer
-  qualification remain outstanding.
+- The full solution builds with warnings treated as errors. A packed-package
+  consumer targeting `netstandard2.0` compiled successfully.
+- The test project now targets both `net8.0` and `net48`; the Windows/.NET
+  Framework 4.8 target exercises the `netstandard2.0` core and optional packages.
+  All 506 tests passed on .NET Framework 4.8. The local machine does not have a
+  .NET 8 runtime installed, so the `net8.0` suite must be confirmed by GitHub CI.
 - The PublicAPI analyzer baseline intentionally tracks the .NET 8 surface;
   conditional .NET Standard omissions are excluded from that baseline check.

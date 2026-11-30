@@ -13,6 +13,23 @@ on:
       - hotfix/**
 
 jobs:
+  net48-tests:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore .NET Framework test target
+        run: dotnet restore Incursa.Types.Tests/Incursa.Types.Tests.csproj -p:TargetFramework=net48
+
+      - name: Run tests against the .NET Standard 2.0 assets on .NET Framework 4.8
+        run: dotnet test Incursa.Types.Tests/Incursa.Types.Tests.csproj --configuration Release --framework net48 --no-restore
+
   verify:
     runs-on: ubuntu-latest
     env:
@@ -67,6 +84,7 @@ jobs:
         run: |
           # Ratcheting baseline: increase these values toward long-term 85/85 as coverage expands.
           dotnet test Incursa.Core.slnx \
+            --framework net8.0 \
             --no-build \
             --configuration Release \
             --results-directory ./TestResults \

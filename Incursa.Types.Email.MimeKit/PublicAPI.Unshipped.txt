@@ -1,3 +1,1 @@
 #nullable enable
-Incursa.MimeKitEmailParser
-static Incursa.MimeKitEmailParser.Parse(string! value) -> Incursa.EmailAddress

@@ -101,7 +101,13 @@ public class HardeningRegressionTests
     {
         EncryptedString.TryParse("plain-text", out _).ShouldBeFalse();
 
-        var validCiphertext = Convert.ToBase64String(RandomNumberGenerator.GetBytes(24));
+        byte[] randomBytes = new byte[24];
+        using (RandomNumberGenerator generator = RandomNumberGenerator.Create())
+        {
+            generator.GetBytes(randomBytes);
+        }
+
+        var validCiphertext = Convert.ToBase64String(randomBytes);
         var parsed = EncryptedString.Parse(validCiphertext);
         parsed.ToString().ShouldBe(validCiphertext);
 

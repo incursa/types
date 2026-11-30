@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Globalization;
 using System.Text.Json;
 
@@ -6,6 +6,13 @@ namespace Incursa.Types.Tests;
 
 public class SpecDrivenWaveOneHardeningTests
 {
+#if NETFRAMEWORK
+    private const string EasternZoneId = "Eastern Standard Time";
+    private const string PacificZoneId = "Pacific Standard Time";
+#else
+    private const string EasternZoneId = "America/New_York";
+    private const string PacificZoneId = "America/Los_Angeles";
+#endif
     [Fact]
     public void JsonContext_Default_ReadsAsEmptyObject_ButCannotMutate()
     {
@@ -198,20 +205,20 @@ public class SpecDrivenWaveOneHardeningTests
     public void TimeZoneId_Parse_And_Converters_ResolveCanonicalIdentifier()
     {
         TimeZoneId windows = TimeZoneId.Parse(" Pacific Standard Time ");
-        windows.CanonicalId.ShouldBe("America/Los_Angeles");
-        windows.ToString().ShouldBe("America/Los_Angeles");
+        windows.CanonicalId.ShouldBe(PacificZoneId);
+        windows.ToString().ShouldBe(PacificZoneId);
 
-        TimeZoneId iana = TimeZoneId.Parse("America/New_York");
-        iana.CanonicalId.ShouldBe("America/New_York");
+        TimeZoneId iana = TimeZoneId.Parse(EasternZoneId);
+        iana.CanonicalId.ShouldBe(EasternZoneId);
 
         TimeZoneId.TryParse("Not/A_Zone", out _).ShouldBeFalse();
         Should.Throw<ArgumentException>(() => TimeZoneId.Parse("Not/A_Zone"));
 
         TypeConverter converter = TypeDescriptor.GetConverter(typeof(TimeZoneId));
         TimeZoneId converted = (TimeZoneId)converter.ConvertFrom("Pacific Standard Time")!;
-        converter.ConvertTo(converted, typeof(string)).ShouldBe("America/Los_Angeles");
+        converter.ConvertTo(converted, typeof(string)).ShouldBe(PacificZoneId);
 
-        JsonSerializer.Deserialize<TimeZoneId>("\"Pacific Standard Time\"").CanonicalId.ShouldBe("America/Los_Angeles");
+        JsonSerializer.Deserialize<TimeZoneId>("\"Pacific Standard Time\"").CanonicalId.ShouldBe(PacificZoneId);
         Should.Throw<JsonException>(() => JsonSerializer.Deserialize<TimeZoneId>("\"Not/A_Zone\""));
     }
 

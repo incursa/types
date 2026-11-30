@@ -1,4 +1,4 @@
-namespace Incursa;
+﻿namespace Incursa;
 
 public readonly partial record struct PhoneNumber
 {

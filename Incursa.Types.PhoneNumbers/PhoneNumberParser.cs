@@ -1,4 +1,4 @@
-namespace Incursa;
+﻿namespace Incursa;
 
 /// <summary>Provides regional phone parsing using Google's numbering-plan metadata.</summary>
 public static class PhoneNumberParser
@@ -25,6 +25,8 @@ public static class PhoneNumberParser
             throw new FormatException("Invalid phone number.");
         }
 
-        return PhoneNumber.FromE164(utility.Format(parsed, PhoneNumbers.PhoneNumberFormat.E164));
+        return PhoneNumber.FromE164(
+            utility.Format(parsed, PhoneNumbers.PhoneNumberFormat.E164),
+            utility.GetRegionCodeForNumber(parsed));
     }
 }
