@@ -177,10 +177,26 @@ jobs:
           set -euo pipefail
           temp_dir="$(mktemp -d)"
           trap 'rm -rf "$temp_dir"' EXIT
+          compare_nupkg_payloads() {
+            local expected="$1"
+            local actual="$2"
+            local expected_dir actual_dir expected_manifest actual_manifest
+            expected_dir="$(mktemp -d "$temp_dir/expected.XXXXXX")"
+            actual_dir="$(mktemp -d "$temp_dir/actual.XXXXXX")"
+            expected_manifest="$(mktemp "$temp_dir/expected-manifest.XXXXXX")"
+            actual_manifest="$(mktemp "$temp_dir/actual-manifest.XXXXXX")"
+
+            unzip -qq "$expected" -d "$expected_dir"
+            unzip -qq "$actual" -d "$actual_dir"
+            rm -f "$expected_dir/.signature.p7s" "$actual_dir/.signature.p7s"
+            (cd "$expected_dir" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$expected_manifest"
+            (cd "$actual_dir" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$actual_manifest"
+            diff -u "$expected_manifest" "$actual_manifest"
+          }
           while IFS= read -r artifact; do
             id="$(jq -r '.metadata.packageId' <<< "$artifact")"
             id_lower="${id,,}"
-            expected_sha="$(jq -r '.sha256' <<< "$artifact")"
+            expected_file="release/$(jq -r '.file' <<< "$artifact")"
             index_file="$temp_dir/$id_lower-index.json"
             status="$(curl --silent --show-error --output "$index_file" --write-out '%{http_code}' \
               "https://api.nuget.org/v3-flatcontainer/$id_lower/index.json")"
@@ -193,9 +209,9 @@ jobs:
               package_file="$temp_dir/$id_lower.$PACKAGE_VERSION.nupkg"
               curl --silent --show-error --fail --output "$package_file" \
                 "https://api.nuget.org/v3-flatcontainer/$id_lower/$PACKAGE_VERSION/$id_lower.$PACKAGE_VERSION.nupkg"
-              actual_sha="$(sha256sum "$package_file" | cut -d' ' -f1)"
-              [[ "$actual_sha" == "$expected_sha" ]] || { echo "$id $PACKAGE_VERSION already exists with different package bytes." >&2; exit 1; }
-              echo "$id $PACKAGE_VERSION is already published with matching bytes; it will be skipped."
+              dotnet nuget verify "$package_file" --all
+              compare_nupkg_payloads "$expected_file" "$package_file" || { echo "$id $PACKAGE_VERSION already exists with different package payloads." >&2; exit 1; }
+              echo "$id $PACKAGE_VERSION is already published with a valid repository signature and matching payloads; it will be skipped."
             else
               echo "$id $PACKAGE_VERSION is not published yet."
             fi
@@ -225,10 +241,26 @@ jobs:
           set -euo pipefail
           temp_dir="$(mktemp -d)"
           trap 'rm -rf "$temp_dir"' EXIT
+          compare_nupkg_payloads() {
+            local expected="$1"
+            local actual="$2"
+            local expected_dir actual_dir expected_manifest actual_manifest
+            expected_dir="$(mktemp -d "$temp_dir/expected.XXXXXX")"
+            actual_dir="$(mktemp -d "$temp_dir/actual.XXXXXX")"
+            expected_manifest="$(mktemp "$temp_dir/expected-manifest.XXXXXX")"
+            actual_manifest="$(mktemp "$temp_dir/actual-manifest.XXXXXX")"
+
+            unzip -qq "$expected" -d "$expected_dir"
+            unzip -qq "$actual" -d "$actual_dir"
+            rm -f "$expected_dir/.signature.p7s" "$actual_dir/.signature.p7s"
+            (cd "$expected_dir" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$expected_manifest"
+            (cd "$actual_dir" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$actual_manifest"
+            diff -u "$expected_manifest" "$actual_manifest"
+          }
           while IFS= read -r artifact; do
             id="$(jq -r '.metadata.packageId' <<< "$artifact")"
             id_lower="${id,,}"
-            expected_sha="$(jq -r '.sha256' <<< "$artifact")"
+            expected_file="release/$(jq -r '.file' <<< "$artifact")"
             found=false
             for attempt in {1..60}; do
               index_file="$temp_dir/$id_lower-index.json"
@@ -239,15 +271,15 @@ jobs:
                   package_file="$temp_dir/$id_lower.$PACKAGE_VERSION.nupkg"
                   curl --silent --show-error --fail --output "$package_file" \
                     "https://api.nuget.org/v3-flatcontainer/$id_lower/$PACKAGE_VERSION/$id_lower.$PACKAGE_VERSION.nupkg"
-                  actual_sha="$(sha256sum "$package_file" | cut -d' ' -f1)"
-                  [[ "$actual_sha" == "$expected_sha" ]] || { echo "$id $PACKAGE_VERSION is visible with unexpected package bytes." >&2; exit 1; }
+                  dotnet nuget verify "$package_file" --all
+                  compare_nupkg_payloads "$expected_file" "$package_file" || { echo "$id $PACKAGE_VERSION is visible with unexpected package payloads." >&2; exit 1; }
                   found=true
                   break
               fi
               sleep 10
             done
-            [ "$found" = true ] || { echo "$id $PACKAGE_VERSION with expected bytes is not visible on nuget.org." >&2; exit 1; }
-            echo "Verified $id $PACKAGE_VERSION by SHA-256."
+            [ "$found" = true ] || { echo "$id $PACKAGE_VERSION with the expected package payload is not visible on nuget.org." >&2; exit 1; }
+            echo "Verified $id $PACKAGE_VERSION by repository signature and normalized package payload."
           done < <(jq -c '.artifacts[]' release/release-manifest.json)
 
   tag_release:
