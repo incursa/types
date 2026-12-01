@@ -29,7 +29,7 @@ If you are upgrading from earlier versions, review the changes below and update 
 | `Money` normalization | Fractional normalization truncated excess precision | Values normalize with banker's rounding (`MidpointRounding.ToEven`) to 2 decimals | Rebaseline midpoint-sensitive financial assertions (for example `1.005`, `1.015`) |
 | `Money.ToWords()` | Humanizer with hard-coded plural labels; negative sub-dollar values lost their sign/cents; values beyond `long` failed | Dependency-free deterministic English grammar with singular/plural labels, exact negative cents, and full `decimal` range through octillion | Rebaseline word snapshots for singular, negative sub-dollar, or very large amounts |
 | `MonthOnly` namespace | `Incursa.Types` | `Incursa` | Update imports/usings |
-| `TimeZoneId` mapping source | TimeZoneConverter bundled Windows/IANA mapping data | .NET 8 `TimeZoneInfo` with host ICU/CLDR or Windows data | Ensure supported hosts provide ICU conversion data; handle `PlatformNotSupportedException` explicitly |
+| `TimeZoneId` mapping source | TimeZoneConverter bundled Windows/IANA mapping data | .NET 10 `TimeZoneInfo` with host ICU/CLDR or Windows data | Ensure supported hosts provide ICU conversion data; handle `PlatformNotSupportedException` explicitly |
 
 ## Behavioral hardening
 
@@ -90,8 +90,8 @@ business decision because the strict profile does not approximate them.
 
 `Incursa.Types.Primitives` is no longer a separate package. Install
 `Incursa.Types` for the foundational values and ordinary parsing methods. The
-core package targets .NET 8 and .NET Standard 2.0. Modern static-abstract and
-span interfaces are available on .NET 8; .NET Standard consumers use the
+core package targets .NET 10 and .NET Standard 2.0. Modern static-abstract and
+span interfaces are available on .NET 10; .NET Standard consumers use the
 equivalent concrete string-based methods. `DateTime` and `TimeSpan` overloads
 are available for temporal operations that cannot use `DateOnly` or `TimeOnly`.
 

@@ -20,7 +20,7 @@ workbench:
 ## API design and organization
 - Review the documented FastId guarantees, collision analysis, time overflow, and migration guidance whenever its public encoding profile changes.
 - The root namespace contains many narrowly differentiated multi-backed interfaces. Any consolidation requires an explicit compatibility review because those interfaces are public API.
-- Decide whether the current `net8.0` baseline remains the supported target or whether a separately planned multi-targeting change is justified.
+- Keep .NET 10 as the modern baseline while retaining .NET Standard 2.0 where the API can be represented faithfully.
 
 ## Tooling and developer experience
 - Keep contributor build/test instructions and editorconfig/StyleCop guidance synchronized with CI.

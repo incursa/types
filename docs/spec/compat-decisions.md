@@ -92,7 +92,7 @@ Case-by-case decisions when desired behavior differs from current behavior.
   identifier is silently substituted.
 - Decision: **Approved for TY-04 implementation; SpecAttest requirements remain draft**
 - Rationale:
-  - removes the third-party runtime dependency using supported .NET 8 APIs
+  - removes the third-party runtime dependency using supported .NET 10 APIs
   - preserves common Windows, IANA, UTC, and alias behavior on supported hosts
   - makes invariant/NLS-only/globalization limitations visible to callers
   - lets platform servicing update ICU/CLDR mapping data
@@ -104,7 +104,7 @@ Case-by-case decisions when desired behavior differs from current behavior.
 - Required actions:
   - run Windows and Linux ID/alias/invalid-ID tests
   - run an invariant-globalization failure-contract test
-  - retain the rich-package boundary and .NET 8 target
+  - retain the rich-package boundary and .NET 10 target
 
 ### DEC-006: Preserve pre-split identities through package type forwarding
 
@@ -133,11 +133,11 @@ Case-by-case decisions when desired behavior differs from current behavior.
 - Date: 2026-11-30
 - Area: `Incursa.Types` package boundaries and target frameworks
 - Prior behavior: foundational types were defined by `Incursa.Types.Primitives`
-  and forwarded by `Incursa.Types`, while the library targeted .NET 8 only.
+  and forwarded by `Incursa.Types`, while the library targeted .NET 10 only.
 - New behavior: foundational types live in `Incursa.Types`; the separate
   Primitives package and its forwarders are removed. `Incursa.Types` targets
-  .NET 8 and .NET Standard 2.0. Unsupported modern interfaces are available
-  only on .NET 8, while concrete string-based APIs remain on both targets.
+  .NET 10 and .NET Standard 2.0. Unsupported modern interfaces are available
+  only on .NET 10, while concrete string-based APIs remain on both targets.
 - Decision: **Approved for implementation in TY-13; package publication remains separate**
 - Rationale:
   - keeps modern .NET contracts available where the runtime supports them

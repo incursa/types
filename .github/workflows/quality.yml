@@ -84,7 +84,7 @@ jobs:
         run: |
           # Ratcheting baseline: increase these values toward long-term 85/85 as coverage expands.
           dotnet test Incursa.Core.slnx \
-            --framework net8.0 \
+            --framework net10.0 \
             --no-build \
             --configuration Release \
             --results-directory ./TestResults \
@@ -304,12 +304,12 @@ jobs:
         run: dotnet restore Incursa.Core.slnx
 
       - name: Run platform timezone and temporal matrix
-        run: dotnet test Incursa.Core.slnx --configuration Release --framework net8.0 --filter "FullyQualifiedName~TimeZoneId|FullyQualifiedName~TemporalPrimitiveTests"
+        run: dotnet test Incursa.Core.slnx --configuration Release --framework net10.0 --filter "FullyQualifiedName~TimeZoneId|FullyQualifiedName~TemporalPrimitiveTests"
 
       - name: Verify invariant-globalization failure contract
         env:
           DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: 1
-        run: dotnet test Incursa.Core.slnx --configuration Release --framework net8.0 --filter "FullyQualifiedName~InvariantGlobalizationReportsUnavailablePlatformData"
+        run: dotnet test Incursa.Core.slnx --configuration Release --framework net10.0 --filter "FullyQualifiedName~InvariantGlobalizationReportsUnavailablePlatformData"
 
   mutation:
     name: Mutation Testing (Stryker)
@@ -347,7 +347,7 @@ jobs:
         run: |
           ../.tools/dotnet-stryker \
             -p Incursa.Types.csproj \
-            --target-framework net8.0 \
+            --target-framework net10.0 \
             -l Basic \
             -L \
             -m "**/Money.cs" \
@@ -368,7 +368,7 @@ jobs:
         run: |
           ../.tools/dotnet-stryker \
             -p Incursa.Types.csproj \
-            --target-framework net8.0 \
+            --target-framework net10.0 \
             -l Basic \
             -L \
             -m "**/JsonContext.cs" \

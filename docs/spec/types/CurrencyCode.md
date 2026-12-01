@@ -68,7 +68,7 @@ unit metadata; it does not define monetary, cash-rounding, or historical policy.
 - `CurrencyCode` is defined by `Incursa.Types` in namespace `Incursa`.
 - The removed `Incursa.Types.Primitives` assembly is not retained as a
   compatibility package; consumers of that assembly identity must recompile.
-- The .NET 8 asset keeps modern framework interfaces. The .NET Standard 2.0
+- The .NET 10 asset keeps modern framework interfaces. The .NET Standard 2.0
   asset keeps concrete string-based parsing without those interfaces.
 - Consumers must not introduce a competing currency type or metadata catalog.
 

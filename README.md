@@ -31,7 +31,7 @@ The optional packages provide libphonenumber-backed phone parsing, MimeKit-backe
 email parsing, and Cronos-backed cron evaluation. The former
 `Incursa.Types.Primitives` project has been consolidated into `Incursa.Types`.
 
-The package targets **.NET 8.0** and **.NET Standard 2.0**. On .NET Standard 2.0,
+The package targets **.NET 10.0** and **.NET Standard 2.0**. On .NET Standard 2.0,
 modern framework interfaces such as `IParsable<T>` and span-based formatting
 contracts are omitted; concrete string-based parsing methods remain available.
 

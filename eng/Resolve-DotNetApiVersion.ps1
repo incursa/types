@@ -153,6 +153,34 @@ function Get-ApiSurface {
     return ,$surface
 }
 
+function Get-TargetFrameworks {
+    param(
+        [Parameter(Mandatory)][string] $Project,
+        [string] $Tag = ''
+    )
+
+    if ($Tag) {
+        $projectFile = ((Invoke-Git -Arguments @('ls-tree', '-r', '--name-only', $Tag, '--', $Project)) -split "`r?`n") |
+            Where-Object { $_.EndsWith('.csproj', [StringComparison]::OrdinalIgnoreCase) } |
+            Select-Object -First 1
+        $content = if ($projectFile) { Invoke-Git -Arguments @('show', "$Tag`:$projectFile") } else { '' }
+    }
+    else {
+        $projectFile = Get-ChildItem -LiteralPath (Join-Path $repositoryRoot $Project) -Filter *.csproj -File |
+            Select-Object -First 1
+        $content = if ($projectFile) { Get-Content -LiteralPath $projectFile.FullName -Raw -Encoding utf8 } else { '' }
+    }
+
+    $frameworks = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($match in [regex]::Matches($content, '<TargetFrameworks?>([^<]+)</TargetFrameworks?>', [Text.RegularExpressions.RegexOptions]::IgnoreCase)) {
+        foreach ($framework in ($match.Groups[1].Value -split ';')) {
+            $normalized = $framework.Trim()
+            if (-not [string]::IsNullOrWhiteSpace($normalized)) { [void] $frameworks.Add($normalized) }
+        }
+    }
+    return ,$frameworks
+}
+
 function Get-SetDifferenceCount {
     param(
         [Parameter(Mandatory)][System.Collections.Generic.HashSet[string]] $Left,
@@ -217,7 +245,8 @@ $deltas = [System.Collections.Generic.List[object]]::new()
 if (-not $BaselineTag) {
     foreach ($project in ($currentProjects | Sort-Object)) {
         $surface = Get-ApiSurface -Project $project
-        $deltas.Add([pscustomobject]@{ Project = $project; Kind = 'Initial'; Added = $surface.Count; Removed = 0 })
+        $frameworks = Get-TargetFrameworks -Project $project
+        $deltas.Add([pscustomobject]@{ Project = $project; Kind = 'Initial'; Added = $surface.Count; Removed = 0; FrameworkChange = "Initial: $(@($frameworks | Sort-Object) -join ', ')" })
     }
     $changeKind = 'Initial'
     $requiredBump = 'Initial'
@@ -229,20 +258,29 @@ else {
     foreach ($project in $allProjects) {
         if (-not $currentProjects.Contains($project)) {
             $priorSurface = Get-ApiSurface -Project $project -Tag $BaselineTag -IncludeUnshipped
-            $deltas.Add([pscustomobject]@{ Project = $project; Kind = 'Breaking'; Added = 0; Removed = $priorSurface.Count })
+            $deltas.Add([pscustomobject]@{ Project = $project; Kind = 'Breaking'; Added = 0; Removed = $priorSurface.Count; FrameworkChange = 'Project removed' })
             continue
         }
         if (-not $priorProjects.Contains($project)) {
             $currentSurface = Get-ApiSurface -Project $project
-            $deltas.Add([pscustomobject]@{ Project = $project; Kind = 'Additive'; Added = $currentSurface.Count; Removed = 0 })
+            $currentFrameworks = Get-TargetFrameworks -Project $project
+            $deltas.Add([pscustomobject]@{ Project = $project; Kind = 'Additive'; Added = $currentSurface.Count; Removed = 0; FrameworkChange = "Added: $(@($currentFrameworks | Sort-Object) -join ', ')" })
             continue
         }
         $currentSurface = Get-ApiSurface -Project $project
         $priorSurface = Get-ApiSurface -Project $project -Tag $BaselineTag -IncludeUnshipped
         $added = Get-SetDifferenceCount -Left $currentSurface -Right $priorSurface
         $removed = Get-SetDifferenceCount -Left $priorSurface -Right $currentSurface
-        $kind = if ($removed -gt 0) { 'Breaking' } elseif ($added -gt 0) { 'Additive' } else { 'NoChange' }
-        $deltas.Add([pscustomobject]@{ Project = $project; Kind = $kind; Added = $added; Removed = $removed })
+        $currentFrameworks = Get-TargetFrameworks -Project $project
+        $priorFrameworks = Get-TargetFrameworks -Project $project -Tag $BaselineTag
+        $addedFrameworks = @($currentFrameworks | Where-Object { -not $priorFrameworks.Contains($_) } | Sort-Object)
+        $removedFrameworks = @($priorFrameworks | Where-Object { -not $currentFrameworks.Contains($_) } | Sort-Object)
+        $kind = if ($removed -gt 0 -or $removedFrameworks.Count -gt 0) { 'Breaking' } elseif ($added -gt 0 -or $addedFrameworks.Count -gt 0) { 'Additive' } else { 'NoChange' }
+        $frameworkChanges = @()
+        if ($addedFrameworks.Count -gt 0) { $frameworkChanges += "Added: $($addedFrameworks -join ', ')" }
+        if ($removedFrameworks.Count -gt 0) { $frameworkChanges += "Removed: $($removedFrameworks -join ', ')" }
+        $frameworkChange = if ($frameworkChanges.Count -gt 0) { $frameworkChanges -join '; ' } else { 'No change' }
+        $deltas.Add([pscustomobject]@{ Project = $project; Kind = $kind; Added = $added; Removed = $removed; FrameworkChange = $frameworkChange })
     }
     $changeKind = if ($deltas.Kind -contains 'Breaking') { 'Breaking' } elseif ($deltas.Kind -contains 'Additive') { 'Additive' } else { 'NoChange' }
     $requiredBump = @{ Breaking = 'Major'; Additive = 'Minor'; NoChange = 'Patch' }[$changeKind]
@@ -277,10 +315,10 @@ if ($SummaryPath) {
     $summary.Add("- Required bump: **$requiredBump**")
     $summary.Add("- Candidate version: **$candidateVersion**")
     $summary.Add('')
-    $summary.Add('| Project | Change | Added API lines | Removed API lines |')
-    $summary.Add('| --- | --- | ---: | ---: |')
+    $summary.Add('| Project | Change | Target frameworks | Added API lines | Removed API lines |')
+    $summary.Add('| --- | --- | --- | ---: | ---: |')
     foreach ($delta in $deltas) {
-        $summary.Add("| ``$($delta.Project)`` | $($delta.Kind) | $($delta.Added) | $($delta.Removed) |")
+        $summary.Add("| ``$($delta.Project)`` | $($delta.Kind) | $($delta.FrameworkChange) | $($delta.Added) | $($delta.Removed) |")
     }
     Add-Content -LiteralPath $SummaryPath -Value $summary -Encoding utf8
 }
