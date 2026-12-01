@@ -38,7 +38,7 @@ Optional packages add richer parsing and evaluation features when needed:
 
 ## Target Framework
 
-- `net8.0`
+- `net10.0`
 - `netstandard2.0` (with the modern .NET interfaces omitted from that target)
 
 ## Documentation

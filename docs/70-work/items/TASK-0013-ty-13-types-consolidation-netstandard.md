@@ -27,7 +27,7 @@ title: TY-13 consolidate Types and add netstandard2.0 support
 ## Summary
 
 Consolidate the recently created `Incursa.Types.Primitives` project into
-`Incursa.Types`, retain modern framework interfaces for the .NET 8 target, and
+`Incursa.Types`, retain modern framework interfaces for the .NET 10 target, and
 publish a usable .NET Standard 2.0 target with those framework-specific
 interfaces omitted. Keep concrete parsing methods on the core types, provide
 portable DateTime/TimeSpan alternatives where DateOnly/TimeOnly are absent,
@@ -39,12 +39,12 @@ stream access.
 
 - [ ] Remove the Primitives project/package and assembly forwarders; define its
   types in the `Incursa.Types` assembly.
-- [ ] Multi-target core and optional packages for `net8.0` and `netstandard2.0`.
-- [ ] Preserve the .NET 8 API, including modern interfaces; omit unsupported
+- [ ] Multi-target core and optional packages for `net10.0` and `netstandard2.0`.
+- [ ] Preserve the .NET 10 API, including modern interfaces; omit unsupported
   static-abstract/span contracts on .NET Standard while keeping ordinary
   parsing and formatting methods.
 - [ ] Provide portable DateTime/TimeSpan alternatives for DateOnly/TimeOnly
-  functionality, with modern conveniences retained on .NET 8.
+  functionality, with modern conveniences retained on .NET 10.
 - [ ] Remove MimeKit, Cronos, libphonenumber, BinaryData package support, and
   other avoidable runtime dependencies from core; offer optional integration
   packages for the first three.
@@ -62,9 +62,9 @@ stream access.
 - Current worktree is isolated on the listed `users/` branch.
 - The full solution builds with warnings treated as errors. A packed-package
   consumer targeting `netstandard2.0` compiled successfully.
-- The test project now targets both `net8.0` and `net48`; the Windows/.NET
+- The test project now targets both `net10.0` and `net48`; the Windows/.NET
   Framework 4.8 target exercises the `netstandard2.0` core and optional packages.
-  All 506 tests passed on .NET Framework 4.8. The local machine does not have a
-  .NET 8 runtime installed, so the `net8.0` suite must be confirmed by GitHub CI.
-- The PublicAPI analyzer baseline intentionally tracks the .NET 8 surface;
+  All 518 tests passed on .NET 10 and all 506 tests passed on .NET Framework
+  4.8. Both suites are now part of the local and GitHub qualification matrix.
+- The PublicAPI analyzer baseline intentionally tracks the .NET 10 surface;
   conditional .NET Standard omissions are excluded from that baseline check.

@@ -21,7 +21,7 @@ if (($actualIds -join ",") -ne (($expectedIds | Sort-Object) -join ",")) {
 }
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$requiredTargets = @("lib/net8.0/", "lib/netstandard2.0/")
+$requiredTargets = @("lib/net10.0/", "lib/netstandard2.0/")
 $expectedDependencies = @{
     "Incursa.Types" = @("Microsoft.Bcl.HashCode", "System.Memory", "System.Text.Json")
     "Incursa.Types.PhoneNumbers" = @("Incursa.Types", "libphonenumber-csharp")
@@ -67,7 +67,7 @@ foreach ($package in $packages) {
             throw "The core package has a parsing integration dependency: $($dependencies -join ', ')."
         }
 
-        Write-Host "Qualified $packageId $version assets: net8.0, netstandard2.0; dependencies: $($dependencies -join ', ')."
+        Write-Host "Qualified $packageId $version assets: net10.0, netstandard2.0; dependencies: $($dependencies -join ', ')."
     }
     finally { $archive.Dispose() }
 }
