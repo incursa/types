@@ -279,21 +279,26 @@ public class SpecDrivenWaveOneHardeningTests
     }
 
     [Fact]
-    public void MoneyExtensions_Sum_HandlesEmptyAndNullableSelectors()
+    public void Money_Sum_HandlesEmptyAndNullableProjectionsWithExplicitCurrency()
     {
-        Array.Empty<Money>().Sum().ShouldBe(Money.Zero);
-        Array.Empty<Money?>().Sum().ShouldBe(Money.Zero);
+        CurrencyCode usd = CurrencyCode.Parse("USD");
+        Money zero = Money.FromMinorUnits(0, usd);
+        Money.Sum(Array.Empty<Money>(), usd).ShouldBe(zero);
+        Money.Sum(Array.Empty<Money?>().Where(v => v.HasValue).Select(v => v!.Value), usd).ShouldBe(zero);
 
         var entries = new[] { 10m, 20m, 30m };
-        entries.Sum(v => new Money(v)).ShouldBe(new Money(60m));
+        Money.Sum(entries.Select(v => Money.FromDecimalExact(v, usd)), usd)
+            .ShouldBe(Money.FromDecimalExact(60m, usd));
 
         var maybeEntries = new decimal?[] { 10m, null, 20m };
-        Money? maybeSum = maybeEntries.Sum(v => v.HasValue ? new Money(v.Value) : (Money?)null);
-        maybeSum.ShouldNotBeNull();
-        maybeSum.Value.ShouldBe(new Money(30m));
+        Money maybeSum = Money.Sum(
+            maybeEntries.Where(v => v.HasValue).Select(v => Money.FromDecimalExact(v!.Value, usd)),
+            usd);
+        maybeSum.ShouldBe(Money.FromDecimalExact(30m, usd));
 
-        Money? allNull = new decimal?[] { null, null }.Sum(v => v.HasValue ? new Money(v.Value) : (Money?)null);
-        allNull.ShouldNotBeNull();
-        allNull.Value.ShouldBe(Money.Zero);
+        Money allNull = Money.Sum(
+            new decimal?[] { null, null }.Where(v => v.HasValue).Select(v => Money.FromDecimalExact(v!.Value, usd)),
+            usd);
+        allNull.ShouldBe(zero);
     }
 }
