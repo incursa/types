@@ -1,1 +1,42 @@
 #nullable enable
+Incursa.MinorUnitMoney
+Incursa.MinorUnitMoney.MinorUnitMoney() -> void
+Incursa.MinorUnitMoney.Currency.get -> Incursa.CurrencyCode
+Incursa.MinorUnitMoney.IsValid.get -> bool
+Incursa.MinorUnitMoney.MinorUnits.get -> long
+Incursa.MinorUnitMoney.Scale.get -> int
+Incursa.MinorUnitMoney.CompareTo(Incursa.MinorUnitMoney other) -> int
+Incursa.MinorUnitMoney.CompareTo(object? obj) -> int
+Incursa.MinorUnitMoney.Equals(Incursa.MinorUnitMoney other) -> bool
+Incursa.MinorUnitMoney.MinorUnitMoneyJsonConverter
+Incursa.MinorUnitMoney.MinorUnitMoneyJsonConverter.MinorUnitMoneyJsonConverter() -> void
+const Incursa.MinorUnitMoney.MaximumSupportedScale = 4 -> int
+override Incursa.MinorUnitMoney.Equals(object? obj) -> bool
+override Incursa.MinorUnitMoney.GetHashCode() -> int
+static Incursa.MinorUnitMoney.FromBigDecimal(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.MinorUnitMoney
+static Incursa.MinorUnitMoney.FromBigDecimalExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency) -> Incursa.MinorUnitMoney
+static Incursa.MinorUnitMoney.FromDecimal(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.MinorUnitMoney
+static Incursa.MinorUnitMoney.FromDecimalExact(decimal value, Incursa.CurrencyCode currency) -> Incursa.MinorUnitMoney
+static Incursa.MinorUnitMoney.FromMinorUnits(long minorUnits, Incursa.CurrencyCode currency) -> Incursa.MinorUnitMoney
+static Incursa.MinorUnitMoney.TryParseCanonical(string? text, out Incursa.MinorUnitMoney result) -> bool
+static Incursa.MinorUnitMoney.operator !=(Incursa.MinorUnitMoney left, Incursa.MinorUnitMoney right) -> bool
+static Incursa.MinorUnitMoney.operator <(Incursa.MinorUnitMoney left, Incursa.MinorUnitMoney right) -> bool
+static Incursa.MinorUnitMoney.operator <=(Incursa.MinorUnitMoney left, Incursa.MinorUnitMoney right) -> bool
+static Incursa.MinorUnitMoney.operator ==(Incursa.MinorUnitMoney left, Incursa.MinorUnitMoney right) -> bool
+static Incursa.MinorUnitMoney.operator >(Incursa.MinorUnitMoney left, Incursa.MinorUnitMoney right) -> bool
+static Incursa.MinorUnitMoney.operator >=(Incursa.MinorUnitMoney left, Incursa.MinorUnitMoney right) -> bool
+static Incursa.MinorUnitMoney.operator +(Incursa.MinorUnitMoney left, Incursa.MinorUnitMoney right) -> Incursa.MinorUnitMoney
+static Incursa.MinorUnitMoney.operator +(Incursa.MinorUnitMoney value) -> Incursa.MinorUnitMoney
+static Incursa.MinorUnitMoney.operator -(Incursa.MinorUnitMoney left, Incursa.MinorUnitMoney right) -> Incursa.MinorUnitMoney
+static Incursa.MinorUnitMoney.operator -(Incursa.MinorUnitMoney value) -> Incursa.MinorUnitMoney
+Incursa.MinorUnitMoney.DivideAndFinalize(Incursa.BigDecimal divisor, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.MinorUnitMoney
+override Incursa.MinorUnitMoney.MinorUnitMoneyJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.MinorUnitMoney
+override Incursa.MinorUnitMoney.MinorUnitMoneyJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.MinorUnitMoney value, System.Text.Json.JsonSerializerOptions! options) -> void
+Incursa.MinorUnitMoney.MultiplyAndFinalize(Incursa.BigDecimal multiplier, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.MinorUnitMoney
+Incursa.MinorUnitMoney.ToBigDecimalExact() -> Incursa.BigDecimal
+Incursa.MinorUnitMoney.ToDecimalExact() -> decimal
+Incursa.MinorUnitMoney.ToLocalizedString(System.Globalization.CultureInfo! culture) -> string!
+override Incursa.MinorUnitMoney.ToString() -> string!
+static Incursa.MinorUnitMoney.ParseCanonical(string! text) -> Incursa.MinorUnitMoney
+static Incursa.MinorUnitMoney.ParseLocalized(string! text, Incursa.CurrencyCode currency, System.Globalization.CultureInfo! culture, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.MinorUnitMoney
+static Incursa.MinorUnitMoney.Sum(System.Collections.Generic.IEnumerable<Incursa.MinorUnitMoney>! values, Incursa.CurrencyCode currency) -> Incursa.MinorUnitMoney
