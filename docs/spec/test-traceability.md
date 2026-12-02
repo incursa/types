@@ -112,7 +112,6 @@ This file maps behavioral specification clauses to concrete tests.
 | BINARYFILE-TRYPARSE-001 | `docs/spec/types/BinaryFile.md` / Factory Validation | `Incursa.Types.Tests.SpecDrivenWaveOneHardeningTests.BinaryFile_PathFactories_ValidateInputs_AndResolveMimeTypes` | Implemented |
 | BINARYFILE-FORMAT-001 | `docs/spec/types/BinaryFile.md` / Object Serialization | `Incursa.Types.Tests.SpecDrivenWaveOneHardeningTests.BinaryFile_JsonConstructor_RoundTrips` | Implemented |
 | BINARYFILE-CONVERT-001 | `docs/spec/types/BinaryFile.md` / Base64 Factories | `Incursa.Types.Tests.SpecDrivenWaveOneHardeningTests.BinaryFile_Constructors_And_Factories_PreserveMetadataAndData` | Implemented |
-| BINARYFILE-MEDIATYPE-001 | `docs/spec/types/BinaryFile.md` / Normalization Rules | `Incursa.Types.Tests.OptionalEmailBoundaryTests.BinaryFileMediaTypeInferenceIsCaseInsensitiveAndHasAnExplicitFallback` | Implemented |
 | MAYBE-CONSTRUCT-001 | `docs/spec/types/Maybe.md` / Construction | `Incursa.Types.Tests.AdditionalValueObjectTests.Maybe_MatchAndSelect` | Implemented |
 | MAYBE-TRYPARSE-001 | `docs/spec/types/Maybe.md` / Parse/TryParse | `Incursa.Types.Tests.SpecDrivenSupportingTypesTests.Maybe_TryGetValue_None_ReturnsFalse` | Implemented |
 | EMAILADDRESS-CONSTRUCT-001 | `docs/spec/types/EmailAddress.md` / Construction | `Incursa.Types.Tests.NewValueObjectsTests.EmailAddress_Normalizes_Domain_And_Local` | Implemented |
@@ -120,8 +119,6 @@ This file maps behavioral specification clauses to concrete tests.
 | EMAILADDRESS-TRYPARSE-001 | `docs/spec/types/EmailAddress.md` / Parse/TryParse | `Incursa.Types.Tests.SpecDrivenWaveOneHardeningTests.EmailAddress_ParseTryParse_And_Converters_UseNormalizedValue` | Implemented |
 | EMAILADDRESS-FORMAT-001 | `docs/spec/types/EmailAddress.md` / Formatting/ToString | `Incursa.Types.Tests.SpecDrivenWaveOneHardeningTests.EmailAddress_ParseTryParse_And_Converters_UseNormalizedValue` | Implemented |
 | EMAILADDRESS-CONVERT-001 | `docs/spec/types/EmailAddress.md` / Converters/Serialization | `Incursa.Types.Tests.HardeningRegressionTests.TypeConverters_FailFast_OnInvalidInput` | Implemented |
-| EMAILADDRESS-MIMEKIT-001 | `docs/spec/types/EmailAddress.md` / Construction | `Incursa.Types.Tests.OptionalEmailBoundaryTests.RichMailboxFormsReturnCanonicalCoreValues`; `InternationalLocalAndDomainPartsUseTheCoreNormalizationContract` | Implemented |
-| EMAILADDRESS-MIMEKIT-002 | `docs/spec/types/EmailAddress.md` / Error Contracts | `Incursa.Types.Tests.OptionalEmailBoundaryTests.NullOrWhitespaceMailboxFailsAtTheIntegrationBoundary`; `MailboxListsAndMalformedTextAreNotAcceptedAsOneAddress`; `CoreAssemblyDoesNotReferenceMimeKit` | Implemented |
 | PHONENUMBER-CONSTRUCT-001 | `docs/spec/types/PhoneNumber.md` / Construction | `Incursa.Types.Tests.NewValueObjectsTests.PhoneNumber_Formats_To_E164` | Implemented |
 | PHONENUMBER-PARSE-001 | `docs/spec/types/PhoneNumber.md` / Parse/TryParse | `Incursa.Types.Tests.NewValueObjectsTests.PhoneNumber_Rejects_ShortCodes` | Implemented |
 | PHONENUMBER-TRYPARSE-001 | `docs/spec/types/PhoneNumber.md` / Parse/TryParse | `Incursa.Types.Tests.SpecDrivenLowCoverageTypesTests.PhoneNumber_Parse_TryParse_Compare_And_Converters_AreConsistent` | Implemented |

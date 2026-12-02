@@ -40,12 +40,21 @@ public sealed class OptionalEmailBoundaryTests
         EmailAddress.Parse(result.Value).ShouldBe(result);
     }
 
+    [Fact]
+    public void CoreParserPreservesPlatformExtractionForMultipleAddressText()
+    {
+        EmailAddress result = EmailAddress.Parse("jane@example.com, john@example.com");
+
+        result.Value.ShouldBe("john@example.com");
+    }
+
     [Theory]
+    [InlineData(null)]
     [InlineData("")]
     [InlineData(" ")]
-    public void NullOrWhitespaceMailboxFailsAtTheIntegrationBoundary(string value)
+    public void NullOrWhitespaceMailboxFailsAtTheIntegrationBoundary(string? value)
     {
-        ArgumentException exception = Should.Throw<ArgumentException>(() => MimeKitEmailParser.Parse(value));
+        ArgumentException exception = Should.Throw<ArgumentException>(() => MimeKitEmailParser.Parse(value!));
 
         exception.ParamName.ShouldBe("value");
     }

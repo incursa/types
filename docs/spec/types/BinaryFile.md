@@ -12,7 +12,7 @@ workbench:
 - Type: `BinaryFile`
 - Namespace: `Incursa`
 - Status: `Approved`
-- Last Updated: `2026-02-19`
+- Last Updated: `2026-12-02`
 
 ## Domain Purpose
 Represents binary file content with optional file name and content type metadata.
@@ -73,4 +73,3 @@ Represents binary file content with optional file name and content type metadata
   - BINARYFILE-TRYPARSE-001
   - BINARYFILE-FORMAT-001
   - BINARYFILE-CONVERT-001
-  - BINARYFILE-MEDIATYPE-001
