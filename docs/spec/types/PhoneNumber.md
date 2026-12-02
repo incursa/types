@@ -15,17 +15,21 @@ workbench:
 - Last Updated: `2026-12-02`
 
 ## Domain Purpose
-Represents one structurally valid canonical E.164 telephone number with optional
-region metadata supplied by an integration parser.
+Represents one project-canonical, E.164-shaped telephone-number value with
+optional region metadata supplied by an integration parser.
 
 ## Canonical Value Model
-- Backing representation: canonical E.164 text with optional region metadata.
-- Canonical string representation: E.164 format (for example `+14155552671`).
-- Equality/comparison basis: Normalized E.164 value.
+- Backing representation: project-canonical `+` and ASCII-digit text with
+  optional region metadata.
+- Canonical string representation: E.164-shaped text (for example
+  `+14155552671`).
+- Equality/comparison basis: exact project-canonical text.
 
 ## Input Contract
 ### Accepted
-- Core accepts a leading `+` followed by 2 through 15 ASCII digits.
+- Core accepts a leading `+` followed by 2 through 15 ASCII digits. This bounded
+  shape check accepts values such as `+00` and `+01`; it does not validate an
+  E.164 country-code allocation or numbering plan.
 - `Incursa.Types.PhoneNumbers` accepts regional and international forms that
   libphonenumber can parse and validate, then returns the core `PhoneNumber`.
 
@@ -36,14 +40,15 @@ region metadata supplied by an integration parser.
   does not consider possible and valid for its numbering-plan data.
 
 ## Normalization Rules
-- Core preserves already-canonical E.164 text and does not infer a region,
+- Core preserves accepted project-canonical text and does not infer a region,
   allocation, validity, reachability, or callability claim.
 - The optional parser normalizes accepted input to E.164 and attaches the
   region code reported by libphonenumber.
 
 ## Public API Behavior
 ### Construction
-- Core `Parse` and `FromE164` enforce only the bounded E.164 structural contract.
+- Core `Parse` and `FromE164` enforce only the bounded project shape. The
+  `FromE164` name does not add country-code or numbering-plan validation.
 - `PhoneNumberParser.Parse(value, defaultRegion)` is the opt-in regional parser;
   it returns this same core type and does not introduce another phone value.
 
@@ -66,11 +71,13 @@ region metadata supplied by an integration parser.
   `FormatException`.
 
 ## Compatibility Notes
-- Core parsing is dependency-free and accepts canonical E.164 text only.
+- Core parsing is dependency-free and accepts only the project-canonical
+  E.164-shaped text described above; it does not prove full E.164 validity.
   Consumers needing regional parsing, numbering-plan validity, or region
   inference add `Incursa.Types.PhoneNumbers` and call `PhoneNumberParser.Parse`.
-- Canonical E.164 equality and JSON text remain the shared wire identity across
-  the core and optional paths.
+- Project-canonical text equality and JSON text remain the shared wire identity
+  across the core and optional paths. Values produced by the optional parser
+  are normalized E.164 values within that broader core shape.
 - Other behavior changes from current runtime semantics require an entry in
   `docs/spec/compat-decisions.md`.
 

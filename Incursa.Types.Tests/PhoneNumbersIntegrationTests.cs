@@ -63,8 +63,17 @@ public sealed class OptionalPhoneNumberBoundaryTests
         Should.Throw<FormatException>(() => PhoneNumberParser.Parse(value, defaultRegion));
     }
 
+    [Theory]
+    [InlineData("+00")]
+    [InlineData("+01")]
+    public void CoreAcceptsProjectCanonicalShapesWithoutCountryCodeValidation(string value)
+    {
+        PhoneNumber.Parse(value).Value.ShouldBe(value);
+        Should.Throw<FormatException>(() => PhoneNumberParser.Parse(value, "US"));
+    }
+
     [Fact]
-    public void CoreValidationIsStructuralRatherThanAllocationValidation()
+    public void CoreValidationDoesNotClaimAllocationValidation()
     {
         const string structurallyValidButUnallocated = "+10000000000";
 
