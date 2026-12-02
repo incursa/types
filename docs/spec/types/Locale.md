@@ -3,8 +3,7 @@ workbench:
   type: doc
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/spec/types/Locale.md"
+  pathHistory: []
   path: /docs/spec/types/Locale.md
 ---
 

@@ -24,7 +24,10 @@ using System.Text.Json.Serialization;
 
 [JsonConverter(typeof(ShortCodeJsonConverter))]
 [TypeConverter(typeof(ShortCodeTypeConverter))]
-public readonly record struct ShortCode : IBvParsable<ShortCode>, IParsable<ShortCode>
+public readonly record struct ShortCode
+#if NET8_0_OR_GREATER
+    : IBvParsable<ShortCode>, IParsable<ShortCode>
+#endif
 {
     private const int DefaultLength = 8;
     private const int MinLength = 4;
@@ -102,7 +105,11 @@ public readonly record struct ShortCode : IBvParsable<ShortCode>, IParsable<Shor
             byte[] randomNumber;
             do
             {
-                randomNumber = RandomNumberGenerator.GetBytes(1);
+                randomNumber = new byte[1];
+                using (RandomNumberGenerator random = RandomNumberGenerator.Create())
+                {
+                    random.GetBytes(randomNumber);
+                }
             }
             while (!IsFairRoll(randomNumber[0], charsLength));
 
@@ -130,9 +137,9 @@ public readonly record struct ShortCode : IBvParsable<ShortCode>, IParsable<Shor
 
     private static string NormalizeAndValidate(string code)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(code);
+        CompatGuard.ThrowIfNullOrWhiteSpace(code);
 
-        string normalized = code.Replace("-", string.Empty, StringComparison.Ordinal).Trim().ToUpperInvariant();
+        string normalized = code.Replace("-", string.Empty).Trim().ToUpperInvariant();
         if (normalized.Length is < MinLength or > MaxLength)
         {
             throw new ArgumentOutOfRangeException(nameof(code), $"ShortCode length must be between {MinLength} and {MaxLength}.");

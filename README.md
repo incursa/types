@@ -4,7 +4,7 @@ A set of reusable value objects and helper abstractions that can be shared acros
 
 ## Migration guidance
 
-Review the migration notes before upgrading across a major version:
+Review the [semantic-versioning policy](docs/versioning.md) and migration notes before upgrading across a major version:
 
 - [`docs/migration-v2.md`](docs/migration-v2.md)
 - [`CHANGELOG.md`](CHANGELOG.md)
@@ -15,9 +15,25 @@ Review the migration notes before upgrading across a major version:
 ```bash
 # using dotnet CLI
 dotnet add package Incursa.Types
+
+# optional phone-number parsing
+dotnet add package Incursa.Types.PhoneNumbers
+
+# optional MimeKit email parsing
+dotnet add package Incursa.Types.Email.MimeKit
+
+# optional cron recurrence evaluation
+dotnet add package Incursa.Types.Recurrence.Cron
 ```
 
-The library targets **.NET 8.0**. If your solution uses an earlier target, enable multi-targeting in your project file or add a `TargetFramework` compatible with .NET 8 when consuming the package locally.
+The core package contains the value objects and their ordinary parsing methods.
+The optional packages provide libphonenumber-backed phone parsing, MimeKit-backed
+email parsing, and Cronos-backed cron evaluation. The former
+`Incursa.Types.Primitives` project has been consolidated into `Incursa.Types`.
+
+The package targets **.NET 10.0** and **.NET Standard 2.0**. On .NET Standard 2.0,
+modern framework interfaces such as `IParsable<T>` and span-based formatting
+contracts are omitted; concrete string-based parsing methods remain available.
 
 ## Quick start
 
@@ -29,6 +45,18 @@ var subtotal = new Money(12.34m);
 var taxRate = Percentage.ParseScaled("8.25");
 var total = subtotal + (subtotal * taxRate);
 Console.WriteLine(total.ToAccounting()); // $13.35
+
+// Exact finite decimal identity (coefficient × 10^exponent)
+var exact = BigDecimal.Parse("12345678901234567890.0100");
+Console.WriteLine(exact); // 1234567890123456789001e-2
+var eighth = BigDecimal.One.DivideRounded(
+    BigDecimal.Parse("8"), 2, BigDecimalRoundingMode.ToNearestTiesToEven);
+Console.WriteLine(eighth); // 12e-2
+
+// Exact elapsed units and zone-free local fields
+var elapsed = ElapsedDuration.Parse("-PT1.0000001S");
+var localFields = LocalDateTime.Parse("2024-02-29T12:34:56.1234567");
+var instant = localFields.WithOffset(TimeSpan.FromHours(-7));
 
 // FastId deterministic identifier
 record Order(FastId Id);
@@ -53,8 +81,8 @@ Console.WriteLine(maybeEmail.GetValueOrDefault("no-email@example.com"));
 # restore and run analyzers/tests
 dotnet test
 
-# enforce coverage thresholds locally (line+branch >= 85%)
-dotnet test Incursa.Core.slnx -c Release /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura /p:Threshold=85 /p:ThresholdType=line,branch /p:ThresholdStat=total
+# enforce the current CI coverage thresholds locally (line >= 65%, branch >= 50%)
+dotnet test Incursa.Core.slnx -c Release /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura /p:Threshold=65%2c50 /p:ThresholdType=line%2cbranch /p:ThresholdStat=total
 
 # build the library only
 dotnet build Incursa.Types/Incursa.Types.csproj
@@ -63,8 +91,11 @@ dotnet build Incursa.Types/Incursa.Types.csproj
 dotnet format --verify-no-changes
 
 # run mutation tests (same gate strategy used in CI)
-dotnet tool install --tool-path .tools dotnet-stryker --version 4.9.0
-./.tools/dotnet-stryker -p Incursa.Types/Incursa.Types.csproj -tp Incursa.Types.Tests/Incursa.Types.Tests.csproj -l Basic -b 70 --threshold-low 70 --threshold-high 85
+dotnet tool install --tool-path .tools dotnet-stryker --version 5.1.0
+Push-Location Incursa.Types.Tests
+../.tools/dotnet-stryker -p Incursa.Types.Primitives.csproj -l Basic -L -m "**/Money.cs" -m "**/Percentage.cs" -b 35 --threshold-low 35 --threshold-high 55 --break-on-initial-test-failure
+../.tools/dotnet-stryker -p Incursa.Types.csproj -l Basic -L -m "**/JsonContext.cs" -m "**/MonthOnly.cs" -m "**/TimeZoneId.cs" -b 35 --threshold-low 35 --threshold-high 55 --break-on-initial-test-failure
+Pop-Location
 ```
 
 ## Tooling and style
@@ -74,8 +105,9 @@ dotnet tool install --tool-path .tools dotnet-stryker --version 4.9.0
   * formatting/analyzers
   * deterministic build/pack reproducibility checks
   * unit tests
-  * coverage threshold (`line` + `branch` >= 85%)
-  * mutation threshold (Stryker `break-at` 70%)
+  * coverage thresholds (line >= 65%, branch >= 50%)
+  * mutation thresholds (Stryker `break-at` 35%, low 35%, high 55%)
+* The staged path toward 85% line and 85% branch coverage is documented in [`docs/coverage-ratchet-plan.md`](docs/coverage-ratchet-plan.md); 85/85 is not the current gate.
 * Enable XML documentation on public APIs. When adding new types, include `<summary>` and parameter remarks so reference docs stay complete.
 * Use `dotnet pack Incursa.Types/Incursa.Types.csproj -p:ContinuousIntegrationBuild=true -o ./artifacts` to validate the NuGet package layout locally. Packages are generated on build because `GeneratePackageOnBuild` is enabled.
 
@@ -84,12 +116,16 @@ dotnet tool install --tool-path .tools dotnet-stryker --version 4.9.0
 * **FastId** – Snowflake-like, time-sortable identifier with deterministic GUID/string conversion helpers.
 * **Money** – Banker-rounded two-decimal monetary amounts with accounting/number formatting helpers.
 * **Percentage** – Percentage value object that truncates to two decimal places and supports arithmetic.
+* **BigDecimal** – dependency-free exact finite decimal with bounded parsing, canonical identity, named profiles, checked exact arithmetic, explicit rounding, and exact native conversions.
+* **ElapsedDuration** – signed exact 100-nanosecond elapsed units with checked arithmetic and canonical seconds text.
+* **LocalDateTime** – Gregorian local date/time fields at 100ns resolution with explicit offset or named-zone resolution.
 * **Duration** – ISO 8601 duration parser/formatter; supports fractional units and date arithmetic.
 * **Period** – ISO 8601 time interval composed of a start and `Duration`; uses half-open semantics `[start, end)`.
 * **RecurringPeriod** – Cron expression wrapper that materializes deterministic `Period` windows from the provided reference time.
 * **ShortCode** – validated uppercase Crockford-style code value object with strict parse behavior.
+* **AclKey** – case-sensitive, versioned ACL resource key with validated organization, actor, and hierarchical resource-path grammar.
 * **VirtualPath** – Directory separator-aware virtual path with JSON converter and System.IO helpers.
-* **BvFile** – In-memory file payload with MIME inference and base64/path factories.
+* **BinaryFile** – In-memory file payload with MIME inference and base64/path factories.
 * **Maybe<T>** – Lightweight option monad with LINQ-like combinators.
 * **Backed type interfaces** – `IStringBackedType`, `INumberBackedType`, and multi-backed variants for strongly typed IDs and values.
 * **Contact & locale** – `EmailAddress`, `PhoneNumber`, `CountryCode`, `CurrencyCode`, `Locale`, and `TimeZoneId` wrap platform data with parsing/normalization.

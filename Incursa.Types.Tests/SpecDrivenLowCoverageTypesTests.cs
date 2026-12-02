@@ -34,7 +34,7 @@ public class SpecDrivenLowCoverageTypesTests
         Span<char> buffer = stackalloc char[3];
         parsed.TryFormat(buffer, out int written, default, null).ShouldBeTrue();
         written.ShouldBe(3);
-        new string(buffer).ShouldBe("EUR");
+        new string(buffer.ToArray()).ShouldBe("EUR");
     }
 
     [Fact]
@@ -48,6 +48,51 @@ public class SpecDrivenLowCoverageTypesTests
 
         JsonSerializer.Deserialize<CurrencyCode>("\"usd\"").Code.ShouldBe("USD");
         Should.Throw<JsonException>(() => JsonSerializer.Deserialize<CurrencyCode>("\"not-a-currency\""));
+    }
+
+    [Fact]
+    public void CurrencyCode_Default_IsAnInvalidButNonThrowingSentinel()
+    {
+        CurrencyCode value = default;
+
+        value.Code.ShouldBeNull();
+        value.NumericCode.ShouldBe(0);
+        value.MinorUnit.ShouldBe(0);
+        value.ToString().ShouldBeEmpty();
+
+        Span<char> destination = stackalloc char[0];
+        value.TryFormat(destination, out int written, default, null).ShouldBeTrue();
+        written.ShouldBe(0);
+        JsonSerializer.Serialize(value).ShouldBe("null");
+    }
+
+    [Fact]
+    public void CurrencyCode_MetadataSnapshot_IsVersionedAndStableForReferenceCases()
+    {
+        CurrencyCode.MetadataRevision.ShouldBe("incursa-types-currency-metadata-1");
+
+        CurrencyCode.Parse("USD").ShouldBe(new CurrencyCode("usd"));
+        CurrencyCode.Parse("JPY").MinorUnit.ShouldBe(0);
+        CurrencyCode.Parse("BHD").MinorUnit.ShouldBe(3);
+        CurrencyCode.Parse("CLF").MinorUnit.ShouldBe(4);
+        CurrencyCode.Parse("XTS").NumericCode.ShouldBe(963);
+    }
+
+    [Fact]
+    public void CurrencyCode_PackedIdentityRoundTripsEntireEmbeddedCatalog()
+    {
+        foreach (KeyValuePair<string, CurrencyMetadata> entry in Iso4217CurrencyData.Metadata)
+        {
+            string code = entry.Key;
+            CurrencyMetadata metadata = entry.Value;
+            CurrencyCode parsed = CurrencyCode.Parse(code);
+
+            parsed.Code.ShouldBe(code);
+            parsed.ToString().ShouldBe(code);
+            parsed.NumericCode.ShouldBe(metadata.NumericCode);
+            parsed.MinorUnit.ShouldBe(metadata.MinorUnit);
+            CurrencyCode.Parse(parsed.ToString()).ShouldBe(parsed);
+        }
     }
 
     [Fact]
@@ -76,7 +121,7 @@ public class SpecDrivenLowCoverageTypesTests
         Span<char> buffer = stackalloc char[2];
         parsed.TryFormat(buffer, out int written, default, null).ShouldBeTrue();
         written.ShouldBe(2);
-        new string(buffer).ShouldBe("GB");
+        new string(buffer.ToArray()).ShouldBe("GB");
 
         Span<char> tooSmall = stackalloc char[1];
         parsed.TryFormat(tooSmall, out int tooSmallWritten, default, null).ShouldBeFalse();
@@ -127,15 +172,15 @@ public class SpecDrivenLowCoverageTypesTests
     [Fact]
     public void PhoneNumber_Parse_TryParse_Compare_And_Converters_AreConsistent()
     {
-        PhoneNumber parsed = PhoneNumber.Parse("+1 (415) 555-2671");
+        PhoneNumber parsed = PhoneNumberParser.Parse("+1 (415) 555-2671", "US");
         parsed.Value.ShouldBe("+14155552671");
         parsed.Number.ShouldBe("+14155552671");
         parsed.RegionCode.ShouldBe("US");
 
-        PhoneNumber.Parse("+1 (415) 555-2671", provider: null).ShouldBe(parsed);
-        PhoneNumber.TryParse("+1 (415) 555-2671", out PhoneNumber parsedTry).ShouldBeTrue();
+        PhoneNumber.Parse("+14155552671", provider: null).ShouldBe(parsed);
+        PhoneNumber.TryParse("+14155552671", out PhoneNumber parsedTry).ShouldBeTrue();
         parsedTry.ShouldBe(parsed);
-        PhoneNumber.TryParse("+1 (415) 555-2671", provider: null, out PhoneNumber parsedTryWithProvider).ShouldBeTrue();
+        PhoneNumber.TryParse("+14155552671", provider: null, out PhoneNumber parsedTryWithProvider).ShouldBeTrue();
         parsedTryWithProvider.ShouldBe(parsed);
 
         PhoneNumber.TryParse("abc", out _).ShouldBeFalse();
@@ -143,7 +188,7 @@ public class SpecDrivenLowCoverageTypesTests
         Should.Throw<FormatException>(() => PhoneNumber.Parse("abc"));
 
         TypeConverter converter = TypeDescriptor.GetConverter(typeof(PhoneNumber));
-        PhoneNumber fromConverter = (PhoneNumber)converter.ConvertFrom("+1 415 555 2671")!;
+        PhoneNumber fromConverter = (PhoneNumber)converter.ConvertFrom("+14155552671")!;
         converter.ConvertTo(fromConverter, typeof(string)).ShouldBe("+14155552671");
         Should.Throw<FormatException>(() => converter.ConvertFrom("not-a-phone"));
 

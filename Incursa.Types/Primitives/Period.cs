@@ -18,7 +18,6 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using CommunityToolkit.Diagnostics;
 
 /// <summary>
 /// This represents an ISO 8601 Time Interval, of the format {DateTime}/{Duration}.
@@ -66,7 +65,7 @@ public readonly record struct Period
 
     public static Period Parse(string value)
     {
-        Guard.IsNotNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
 
         var split = value.Split('/');
         if (split.Length != 2)
@@ -75,7 +74,7 @@ public readonly record struct Period
         }
         else
         {
-            if (DateTimeOffset.TryParse(split[0], DateTimeFormatInfo.InvariantInfo, out DateTimeOffset start) &&
+            if (DateTimeOffset.TryParse(split[0], DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None, out DateTimeOffset start) &&
                 Duration.TryParse(split[1], out Duration duration))
             {
                 return new Period(start, duration);
@@ -101,7 +100,7 @@ public readonly record struct Period
         }
         else
         {
-            if (DateTimeOffset.TryParse(split[0], DateTimeFormatInfo.InvariantInfo, out DateTimeOffset start) &&
+            if (DateTimeOffset.TryParse(split[0], DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None, out DateTimeOffset start) &&
                 Duration.TryParse(split[1], out Duration duration))
             {
                 return new Period(start, duration);
@@ -128,7 +127,7 @@ public readonly record struct Period
             return false;
         }
 
-        if (DateTimeOffset.TryParse(split[0], DateTimeFormatInfo.InvariantInfo, out DateTimeOffset start) && Duration.TryParse(split[1], out Duration duration))
+        if (DateTimeOffset.TryParse(split[0], DateTimeFormatInfo.InvariantInfo, DateTimeStyles.None, out DateTimeOffset start) && Duration.TryParse(split[1], out Duration duration))
         {
             result = new Period(start, duration);
             return true;
@@ -138,11 +137,19 @@ public readonly record struct Period
         return false;
     }
 
-    public DateOnly ClampDate(bool inclusive = false)
+    public DateTime ClampDateTime(bool inclusive = false)
     {
         DateTimeOffset date = inclusive ? this.EndInclusive : this.EndExclusive;
+        return new DateTime(date.Year, date.Month, date.Day, 0, 0, 0, DateTimeKind.Unspecified);
+    }
+
+#if NET8_0_OR_GREATER
+    public DateOnly ClampDate(bool inclusive = false)
+    {
+        DateTime date = ClampDateTime(inclusive);
         return new DateOnly(date.Year, date.Month, date.Day);
     }
+#endif
 
     public bool Contains(DateTimeOffset date) => date >= this.StartInclusive && date < this.EndExclusive;
 

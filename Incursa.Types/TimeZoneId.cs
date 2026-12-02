@@ -14,7 +14,7 @@
 
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
-using TimeZoneConverter;
+using System.Security;
 
 #nullable enable
 
@@ -22,11 +22,14 @@ namespace Incursa;
 
 [JsonConverter(typeof(TimeZoneIdJsonConverter))]
 [TypeConverter(typeof(TimeZoneIdTypeConverter))]
-public readonly record struct TimeZoneId : IParsable<TimeZoneId>
+public readonly record struct TimeZoneId
+#if NET8_0_OR_GREATER
+    : IParsable<TimeZoneId>
+#endif
 {
     public TimeZoneId(string id)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        CompatGuard.ThrowIfNullOrWhiteSpace(id);
         string trimmed = id.Trim();
 
         TimeZoneInfo info = ResolveTimeZone(trimmed);
@@ -60,7 +63,7 @@ public readonly record struct TimeZoneId : IParsable<TimeZoneId>
 
         try
         {
-            result = new TimeZoneId(s);
+            result = new TimeZoneId(s!);
             return true;
         }
         catch
@@ -74,7 +77,11 @@ public readonly record struct TimeZoneId : IParsable<TimeZoneId>
     {
         try
         {
-            return TZConvert.GetTimeZoneInfo(id);
+            return ResolveSystemTimeZone(id);
+        }
+        catch (TimeZoneNotFoundException ex) when (RequiresUnavailableIanaData(id))
+        {
+            throw CreatePlatformDataException(id, ex);
         }
         catch (TimeZoneNotFoundException ex)
         {
@@ -82,29 +89,87 @@ public readonly record struct TimeZoneId : IParsable<TimeZoneId>
         }
         catch (InvalidTimeZoneException ex)
         {
-            throw new ArgumentException($"Invalid time zone identifier '{id}'.", nameof(id), ex);
+            throw new InvalidTimeZoneException($"System time zone data for '{id}' is invalid.", ex);
         }
+        catch (SecurityException ex)
+        {
+            throw new PlatformNotSupportedException($"System time zone data for '{id}' is not accessible on this host.", ex);
+        }
+    }
+
+    private static TimeZoneInfo ResolveSystemTimeZone(string id)
+    {
+        try
+        {
+            return TimeZoneInfo.FindSystemTimeZoneById(id);
+        }
+        catch (TimeZoneNotFoundException) when (TryGetCanonicalIanaAlias(id, out string? canonicalIanaId))
+        {
+            return TimeZoneInfo.FindSystemTimeZoneById(canonicalIanaId);
+        }
+    }
+
+    private static bool TryGetCanonicalIanaAlias([NotNullWhen(true)] string? id, [NotNullWhen(true)] out string? canonicalIanaId)
+    {
+#if NET8_0_OR_GREATER
+        canonicalIanaId = null;
+        return id is not null &&
+               id.IndexOf('/') >= 0 &&
+               TimeZoneInfo.TryConvertIanaIdToWindowsId(id, out string? windowsId) &&
+               TimeZoneInfo.TryConvertWindowsIdToIanaId(windowsId, out canonicalIanaId) &&
+               !string.Equals(id, canonicalIanaId, StringComparison.OrdinalIgnoreCase);
+#else
+        canonicalIanaId = null;
+        return false;
+#endif
     }
 
     private static string NormalizeIdentifier(string originalId, TimeZoneInfo info)
     {
-        if (TZConvert.KnownWindowsTimeZoneIds.Contains(originalId, StringComparer.OrdinalIgnoreCase))
+#if NET8_0_OR_GREATER
+        if (TimeZoneInfo.TryConvertWindowsIdToIanaId(originalId, out string? ianaId))
         {
-            return TZConvert.WindowsToIana(originalId);
+            return ianaId;
         }
 
-        if (TZConvert.KnownIanaTimeZoneNames.Contains(originalId, StringComparer.OrdinalIgnoreCase))
+        if (info.HasIanaId)
         {
             return originalId;
         }
 
-        if (TZConvert.TryWindowsToIana(info.Id, out string? iana))
+        if (TimeZoneInfo.TryConvertWindowsIdToIanaId(info.Id, out ianaId))
         {
-            return iana;
+            return ianaId;
         }
 
-        return info.Id;
+        throw CreatePlatformDataException(originalId);
+#else
+        return originalId;
+#endif
     }
+
+    private static bool RequiresUnavailableIanaData(string id) =>
+#if NET8_0_OR_GREATER
+        !HasIanaConversionData() &&
+        (id.IndexOf('/') >= 0 ||
+         id.IndexOf(' ') >= 0 ||
+         string.Equals(id, "UTC", StringComparison.OrdinalIgnoreCase));
+#else
+        false;
+#endif
+
+    private static bool HasIanaConversionData() =>
+#if NET8_0_OR_GREATER
+        TimeZoneInfo.TryConvertWindowsIdToIanaId("UTC", out _);
+#else
+        false;
+#endif
+
+    private static PlatformNotSupportedException CreatePlatformDataException(string id, Exception? innerException = null) =>
+        new(
+            $"Time zone identifier '{id}' requires ICU/CLDR conversion data that is unavailable on this host. " +
+            "Enable ICU globalization data and disable invariant or Windows NLS-only globalization modes.",
+            innerException);
 
     public class TimeZoneIdTypeConverter : TypeConverter
     {

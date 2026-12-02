@@ -22,11 +22,14 @@ namespace Incursa;
 
 [JsonConverter(typeof(UrlJsonConverter))]
 [TypeConverter(typeof(UrlTypeConverter))]
-public readonly record struct Url : IParsable<Url>
+public readonly record struct Url
+#if NET8_0_OR_GREATER
+    : IParsable<Url>
+#endif
 {
     public Url(string value)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
 
         if (!Uri.TryCreate(value.Trim(), UriKind.RelativeOrAbsolute, out Uri? parsed))
         {
@@ -66,7 +69,7 @@ public readonly record struct Url : IParsable<Url>
 
         try
         {
-            result = new Url(s);
+            result = new Url(s!);
             return true;
         }
         catch

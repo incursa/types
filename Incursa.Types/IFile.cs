@@ -16,5 +16,7 @@ namespace Incursa;
 
 public interface IFile
 {
-    public BinaryData Data { get; }
+    ReadOnlyMemory<byte> Content { get; }
+
+    Stream OpenRead();
 }

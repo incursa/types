@@ -57,7 +57,7 @@ public interface IBvJsonParsable<TSelf>
 
     static virtual TSelf Parse(string value)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(value);
+        CompatGuard.ThrowIfNullOrWhiteSpace(value);
 
         JsonNode? json = JsonSerializer.Deserialize(value, SourceGenerationContext.Default.JsonNode);
 

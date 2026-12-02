@@ -1,0 +1,1316 @@
+#nullable enable
+~const Incursa.UsaState.AlabamaDisplayName = "Alabama" -> string
+~const Incursa.UsaState.AlabamaValue = "AL" -> string
+~const Incursa.UsaState.AlaskaDisplayName = "Alaska" -> string
+~const Incursa.UsaState.AlaskaValue = "AK" -> string
+~const Incursa.UsaState.ArizonaDisplayName = "Arizona" -> string
+~const Incursa.UsaState.ArizonaValue = "AZ" -> string
+~const Incursa.UsaState.ArkansasDisplayName = "Arkansas" -> string
+~const Incursa.UsaState.ArkansasValue = "AR" -> string
+~const Incursa.UsaState.CaliforniaDisplayName = "California" -> string
+~const Incursa.UsaState.CaliforniaValue = "CA" -> string
+~const Incursa.UsaState.ColoradoDisplayName = "Colorado" -> string
+~const Incursa.UsaState.ColoradoValue = "CO" -> string
+~const Incursa.UsaState.ConnecticutDisplayName = "Connecticut" -> string
+~const Incursa.UsaState.ConnecticutValue = "CT" -> string
+~const Incursa.UsaState.DelawareDisplayName = "Delaware" -> string
+~const Incursa.UsaState.DelawareValue = "DE" -> string
+~const Incursa.UsaState.DistrictOfColumbiaDisplayName = "District of Columbia" -> string
+~const Incursa.UsaState.DistrictOfColumbiaValue = "DC" -> string
+~const Incursa.UsaState.FloridaDisplayName = "Florida" -> string
+~const Incursa.UsaState.FloridaValue = "FL" -> string
+~const Incursa.UsaState.GeorgiaDisplayName = "Georgia" -> string
+~const Incursa.UsaState.GeorgiaValue = "GA" -> string
+~const Incursa.UsaState.HawaiiDisplayName = "Hawaii" -> string
+~const Incursa.UsaState.HawaiiValue = "HI" -> string
+~const Incursa.UsaState.IdahoDisplayName = "Idaho" -> string
+~const Incursa.UsaState.IdahoValue = "ID" -> string
+~const Incursa.UsaState.IllinoisDisplayName = "Illinois" -> string
+~const Incursa.UsaState.IllinoisValue = "IL" -> string
+~const Incursa.UsaState.IndianaDisplayName = "Indiana" -> string
+~const Incursa.UsaState.IndianaValue = "IN" -> string
+~const Incursa.UsaState.IowaDisplayName = "Iowa" -> string
+~const Incursa.UsaState.IowaValue = "IA" -> string
+~const Incursa.UsaState.KansasDisplayName = "Kansas" -> string
+~const Incursa.UsaState.KansasValue = "KS" -> string
+~const Incursa.UsaState.KentuckyDisplayName = "Kentucky" -> string
+~const Incursa.UsaState.KentuckyValue = "KY" -> string
+~const Incursa.UsaState.LouisianaDisplayName = "Louisiana" -> string
+~const Incursa.UsaState.LouisianaValue = "LA" -> string
+~const Incursa.UsaState.MaineDisplayName = "Maine" -> string
+~const Incursa.UsaState.MaineValue = "ME" -> string
+~const Incursa.UsaState.MarylandDisplayName = "Maryland" -> string
+~const Incursa.UsaState.MarylandValue = "MD" -> string
+~const Incursa.UsaState.MassachusettsDisplayName = "Massachusetts" -> string
+~const Incursa.UsaState.MassachusettsValue = "MA" -> string
+~const Incursa.UsaState.MichiganDisplayName = "Michigan" -> string
+~const Incursa.UsaState.MichiganValue = "MI" -> string
+~const Incursa.UsaState.MinnesotaDisplayName = "Minnesota" -> string
+~const Incursa.UsaState.MinnesotaValue = "MN" -> string
+~const Incursa.UsaState.MississippiDisplayName = "Mississippi" -> string
+~const Incursa.UsaState.MississippiValue = "MS" -> string
+~const Incursa.UsaState.MissouriDisplayName = "Missouri" -> string
+~const Incursa.UsaState.MissouriValue = "MO" -> string
+~const Incursa.UsaState.MontanaDisplayName = "Montana" -> string
+~const Incursa.UsaState.MontanaValue = "MT" -> string
+~const Incursa.UsaState.NebraskaDisplayName = "Nebraska" -> string
+~const Incursa.UsaState.NebraskaValue = "NE" -> string
+~const Incursa.UsaState.NevadaDisplayName = "Nevada" -> string
+~const Incursa.UsaState.NevadaValue = "NV" -> string
+~const Incursa.UsaState.NewHampshireDisplayName = "New Hampshire" -> string
+~const Incursa.UsaState.NewHampshireValue = "NH" -> string
+~const Incursa.UsaState.NewJerseyDisplayName = "New Jersey" -> string
+~const Incursa.UsaState.NewJerseyValue = "NJ" -> string
+~const Incursa.UsaState.NewMexicoDisplayName = "New Mexico" -> string
+~const Incursa.UsaState.NewMexicoValue = "NM" -> string
+~const Incursa.UsaState.NewYorkDisplayName = "New York" -> string
+~const Incursa.UsaState.NewYorkValue = "NY" -> string
+~const Incursa.UsaState.NorthCarolinaDisplayName = "North Carolina" -> string
+~const Incursa.UsaState.NorthCarolinaValue = "NC" -> string
+~const Incursa.UsaState.NorthDakotaDisplayName = "North Dakota" -> string
+~const Incursa.UsaState.NorthDakotaValue = "ND" -> string
+~const Incursa.UsaState.OhioDisplayName = "Ohio" -> string
+~const Incursa.UsaState.OhioValue = "OH" -> string
+~const Incursa.UsaState.OklahomaDisplayName = "Oklahoma" -> string
+~const Incursa.UsaState.OklahomaValue = "OK" -> string
+~const Incursa.UsaState.OregonDisplayName = "Oregon" -> string
+~const Incursa.UsaState.OregonValue = "OR" -> string
+~const Incursa.UsaState.PennsylvaniaDisplayName = "Pennsylvania" -> string
+~const Incursa.UsaState.PennsylvaniaValue = "PA" -> string
+~const Incursa.UsaState.RhodeIslandDisplayName = "Rhode Island" -> string
+~const Incursa.UsaState.RhodeIslandValue = "RI" -> string
+~const Incursa.UsaState.SouthCarolinaDisplayName = "South Carolina" -> string
+~const Incursa.UsaState.SouthCarolinaValue = "SC" -> string
+~const Incursa.UsaState.SouthDakotaDisplayName = "South Dakota" -> string
+~const Incursa.UsaState.SouthDakotaValue = "SD" -> string
+~const Incursa.UsaState.TennesseeDisplayName = "Tennessee" -> string
+~const Incursa.UsaState.TennesseeValue = "TN" -> string
+~const Incursa.UsaState.TexasDisplayName = "Texas" -> string
+~const Incursa.UsaState.TexasValue = "TX" -> string
+~const Incursa.UsaState.UtahDisplayName = "Utah" -> string
+~const Incursa.UsaState.UtahValue = "UT" -> string
+~const Incursa.UsaState.VermontDisplayName = "Vermont" -> string
+~const Incursa.UsaState.VermontValue = "VT" -> string
+~const Incursa.UsaState.VirginiaDisplayName = "Virginia" -> string
+~const Incursa.UsaState.VirginiaValue = "VA" -> string
+~const Incursa.UsaState.WashingtonDisplayName = "Washington" -> string
+~const Incursa.UsaState.WashingtonValue = "WA" -> string
+~const Incursa.UsaState.WestVirginiaDisplayName = "West Virginia" -> string
+~const Incursa.UsaState.WestVirginiaValue = "WV" -> string
+~const Incursa.UsaState.WisconsinDisplayName = "Wisconsin" -> string
+~const Incursa.UsaState.WisconsinValue = "WI" -> string
+~const Incursa.UsaState.WyomingDisplayName = "Wyoming" -> string
+~const Incursa.UsaState.WyomingValue = "WY" -> string
+~Incursa.IBvEnum.DisplayName.get -> string
+~Incursa.IBvEnum.Value.get -> string
+~Incursa.IBvJsonParsable<TSelf>.Parse(string value) -> TSelf
+~Incursa.IBvJsonParsable<TSelf>.Parse(System.Text.Json.Nodes.JsonNode value) -> TSelf
+~Incursa.IBvJsonParsable<TSelf>.TypeInfo.get -> System.Text.Json.Serialization.Metadata.JsonTypeInfo<TSelf>
+~Incursa.JsonContext.GetData<T>(string name, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> jsonTypeInfo) -> T
+~Incursa.JsonContext.GetData<T>(string name) -> T
+~Incursa.JsonContext.GetData<T>(System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> jsonTypeInfo) -> T
+~Incursa.JsonContext.JsonContext(System.Collections.Generic.IReadOnlyDictionary<string, string> values) -> void
+~Incursa.JsonContext.JsonContext(System.Collections.Generic.IReadOnlyDictionary<string, System.Text.Json.Nodes.JsonValue> values) -> void
+~Incursa.JsonContext.JsonContext(System.Text.Json.Nodes.JsonObject value) -> void
+~Incursa.JsonContext.RawData.get -> System.Text.Json.Nodes.JsonObject
+~Incursa.JsonContext.SetData(string name, object data, System.Text.Json.Serialization.Metadata.JsonTypeInfo jsonTypeInfo) -> void
+~Incursa.JsonContext.SetData(string name, object data) -> void
+~Incursa.JsonContext.SetData<T>(string name, T data, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> jsonTypeInfo) -> void
+~Incursa.JsonContext.SetData<T>(string name, T data) -> void
+~Incursa.JsonContext.Value.get -> string
+~Incursa.UsaState.DisplayName.get -> string
+~Incursa.UsaState.DisplayName.init -> void
+~Incursa.UsaState.Match(System.Action caseAlabama, System.Action caseAlaska, System.Action caseArizona, System.Action caseArkansas, System.Action caseCalifornia, System.Action caseColorado, System.Action caseConnecticut, System.Action caseDelaware, System.Action caseDistrictOfColumbia, System.Action caseFlorida, System.Action caseGeorgia, System.Action caseHawaii, System.Action caseIdaho, System.Action caseIllinois, System.Action caseIndiana, System.Action caseIowa, System.Action caseKansas, System.Action caseKentucky, System.Action caseLouisiana, System.Action caseMaine, System.Action caseMontana, System.Action caseNebraska, System.Action caseNevada, System.Action caseNewHampshire, System.Action caseNewJersey, System.Action caseNewMexico, System.Action caseNewYork, System.Action caseNorthCarolina, System.Action caseNorthDakota, System.Action caseOhio, System.Action caseOklahoma, System.Action caseOregon, System.Action caseMaryland, System.Action caseMassachusetts, System.Action caseMichigan, System.Action caseMinnesota, System.Action caseMississippi, System.Action caseMissouri, System.Action casePennsylvania, System.Action caseRhodeIsland, System.Action caseSouthCarolina, System.Action caseSouthDakota, System.Action caseTennessee, System.Action caseTexas, System.Action caseUtah, System.Action caseVermont, System.Action caseVirginia, System.Action caseWashington, System.Action caseWestVirginia, System.Action caseWisconsin, System.Action caseWyoming) -> void
+~Incursa.UsaState.Match<T>(System.Func<T> caseAlabama, System.Func<T> caseAlaska, System.Func<T> caseArizona, System.Func<T> caseArkansas, System.Func<T> caseCalifornia, System.Func<T> caseColorado, System.Func<T> caseConnecticut, System.Func<T> caseDelaware, System.Func<T> caseDistrictOfColumbia, System.Func<T> caseFlorida, System.Func<T> caseGeorgia, System.Func<T> caseHawaii, System.Func<T> caseIdaho, System.Func<T> caseIllinois, System.Func<T> caseIndiana, System.Func<T> caseIowa, System.Func<T> caseKansas, System.Func<T> caseKentucky, System.Func<T> caseLouisiana, System.Func<T> caseMaine, System.Func<T> caseMontana, System.Func<T> caseNebraska, System.Func<T> caseNevada, System.Func<T> caseNewHampshire, System.Func<T> caseNewJersey, System.Func<T> caseNewMexico, System.Func<T> caseNewYork, System.Func<T> caseNorthCarolina, System.Func<T> caseNorthDakota, System.Func<T> caseOhio, System.Func<T> caseOklahoma, System.Func<T> caseOregon, System.Func<T> caseMaryland, System.Func<T> caseMassachusetts, System.Func<T> caseMichigan, System.Func<T> caseMinnesota, System.Func<T> caseMississippi, System.Func<T> caseMissouri, System.Func<T> casePennsylvania, System.Func<T> caseRhodeIsland, System.Func<T> caseSouthCarolina, System.Func<T> caseSouthDakota, System.Func<T> caseTennessee, System.Func<T> caseTexas, System.Func<T> caseUtah, System.Func<T> caseVermont, System.Func<T> caseVirginia, System.Func<T> caseWashington, System.Func<T> caseWestVirginia, System.Func<T> caseWisconsin, System.Func<T> caseWyoming) -> T
+~Incursa.UsaState.TryMatch(System.Action caseAlabama, System.Action caseAlaska, System.Action caseArizona, System.Action caseArkansas, System.Action caseCalifornia, System.Action caseColorado, System.Action caseConnecticut, System.Action caseDelaware, System.Action caseDistrictOfColumbia, System.Action caseFlorida, System.Action caseGeorgia, System.Action caseHawaii, System.Action caseIdaho, System.Action caseIllinois, System.Action caseIndiana, System.Action caseIowa, System.Action caseKansas, System.Action caseKentucky, System.Action caseLouisiana, System.Action caseMaine, System.Action caseMontana, System.Action caseNebraska, System.Action caseNevada, System.Action caseNewHampshire, System.Action caseNewJersey, System.Action caseNewMexico, System.Action caseNewYork, System.Action caseNorthCarolina, System.Action caseNorthDakota, System.Action caseOhio, System.Action caseOklahoma, System.Action caseOregon, System.Action caseMaryland, System.Action caseMassachusetts, System.Action caseMichigan, System.Action caseMinnesota, System.Action caseMississippi, System.Action caseMissouri, System.Action casePennsylvania, System.Action caseRhodeIsland, System.Action caseSouthCarolina, System.Action caseSouthDakota, System.Action caseTennessee, System.Action caseTexas, System.Action caseUtah, System.Action caseVermont, System.Action caseVirginia, System.Action caseWashington, System.Action caseWestVirginia, System.Action caseWisconsin, System.Action caseWyoming) -> bool
+~Incursa.UsaState.TryMatch<T>(System.Func<T> caseAlabama, System.Func<T> caseAlaska, System.Func<T> caseArizona, System.Func<T> caseArkansas, System.Func<T> caseCalifornia, System.Func<T> caseColorado, System.Func<T> caseConnecticut, System.Func<T> caseDelaware, System.Func<T> caseDistrictOfColumbia, System.Func<T> caseFlorida, System.Func<T> caseGeorgia, System.Func<T> caseHawaii, System.Func<T> caseIdaho, System.Func<T> caseIllinois, System.Func<T> caseIndiana, System.Func<T> caseIowa, System.Func<T> caseKansas, System.Func<T> caseKentucky, System.Func<T> caseLouisiana, System.Func<T> caseMaine, System.Func<T> caseMontana, System.Func<T> caseNebraska, System.Func<T> caseNevada, System.Func<T> caseNewHampshire, System.Func<T> caseNewJersey, System.Func<T> caseNewMexico, System.Func<T> caseNewYork, System.Func<T> caseNorthCarolina, System.Func<T> caseNorthDakota, System.Func<T> caseOhio, System.Func<T> caseOklahoma, System.Func<T> caseOregon, System.Func<T> caseMaryland, System.Func<T> caseMassachusetts, System.Func<T> caseMichigan, System.Func<T> caseMinnesota, System.Func<T> caseMississippi, System.Func<T> caseMissouri, System.Func<T> casePennsylvania, System.Func<T> caseRhodeIsland, System.Func<T> caseSouthCarolina, System.Func<T> caseSouthDakota, System.Func<T> caseTennessee, System.Func<T> caseTexas, System.Func<T> caseUtah, System.Func<T> caseVermont, System.Func<T> caseVirginia, System.Func<T> caseWashington, System.Func<T> caseWestVirginia, System.Func<T> caseWisconsin, System.Func<T> caseWyoming, out T result) -> bool
+~Incursa.UsaState.Value.get -> string
+~Incursa.UsaState.Value.init -> void
+~Incursa.VirtualPath.Segments.get -> System.Collections.Generic.IReadOnlyList<string>
+~Incursa.VirtualPath.ToString(char overrideSeperator) -> string
+~Incursa.VirtualPath.VirtualPath(string value, char directorySeparator) -> void
+~Incursa.VirtualPath.VirtualPath(string value) -> void
+~Incursa.VirtualPath.VirtualPath(System.Collections.Generic.IEnumerable<string> segments, char directorySeperator) -> void
+~Incursa.VirtualPath.VirtualPath(System.Collections.Generic.IReadOnlyList<string> segments) -> void
+~override Incursa.AclKey.Equals(object obj) -> bool
+~override Incursa.CidrRange.Equals(object obj) -> bool
+~override Incursa.CountryCode.Equals(object obj) -> bool
+~override Incursa.EmailAddress.Equals(object obj) -> bool
+~override Incursa.EncryptedString.Equals(object obj) -> bool
+~override Incursa.IpAddress.Equals(object obj) -> bool
+~override Incursa.JsonContext.Equals(object obj) -> bool
+~override Incursa.JsonContext.JsonContextJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.JsonContext
+~override Incursa.JsonContext.JsonContextJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.JsonContext value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.JsonContext.JsonContextTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type sourceType) -> bool
+~override Incursa.JsonContext.JsonContextTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object value) -> object?
+~override Incursa.JsonContext.JsonContextTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type destinationType) -> object?
+~override Incursa.JsonContext.ToString() -> string
+~override Incursa.Locale.Equals(object obj) -> bool
+~override Incursa.MonthOnly.MonthOnlyJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.MonthOnly
+~override Incursa.MonthOnly.MonthOnlyJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.MonthOnly value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.MonthOnly.MonthOnlyTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type sourceType) -> bool
+~override Incursa.MonthOnly.MonthOnlyTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object value) -> object?
+~override Incursa.MonthOnly.MonthOnlyTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type destinationType) -> object?
+~override Incursa.MonthOnly.ToString() -> string
+~override Incursa.PhoneNumber.Equals(object obj) -> bool
+~override Incursa.RecurringPeriod.Equals(object obj) -> bool
+~override Incursa.RecurringPeriod.RecurringPeriodJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.RecurringPeriod
+~override Incursa.RecurringPeriod.RecurringPeriodJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.RecurringPeriod value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.RecurringPeriod.ToString() -> string
+~override Incursa.TimeZoneId.Equals(object obj) -> bool
+~override Incursa.Url.Equals(object obj) -> bool
+~override Incursa.UsaState.Equals(object obj) -> bool
+~override Incursa.UsaState.ToString() -> string
+~override Incursa.UsaState.UsaStateJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.UsaState
+~override Incursa.UsaState.UsaStateJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.UsaState
+~override Incursa.UsaState.UsaStateJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.UsaState value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.UsaState.UsaStateJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter writer, Incursa.UsaState value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.UsaState.UsaStateTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type sourceType) -> bool
+~override Incursa.UsaState.UsaStateTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object value) -> object?
+~override Incursa.UsaState.UsaStateTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type destinationType) -> object?
+~override Incursa.VirtualPath.Equals(object obj) -> bool
+~override Incursa.VirtualPath.ToString() -> string
+~override Incursa.VirtualPath.VirtualPathJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.VirtualPath
+~override Incursa.VirtualPath.VirtualPathJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.VirtualPath value, System.Text.Json.JsonSerializerOptions options) -> void
+~static Incursa.JsonContext.FromObject<T>(T data, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> jsonTypeInfo) -> Incursa.JsonContext
+~static Incursa.JsonContext.Parse(string value) -> Incursa.JsonContext
+~static Incursa.JsonContext.TryParse(string value, out Incursa.JsonContext id) -> bool
+~static Incursa.JsonContext.TryParse(string value) -> Incursa.JsonContext?
+~static Incursa.MonthOnly.Parse(string s, System.IFormatProvider? provider) -> Incursa.MonthOnly
+~static Incursa.MonthOnly.Parse(string value) -> Incursa.MonthOnly
+~static Incursa.MonthOnly.TryParse(string value) -> Incursa.MonthOnly?
+~static Incursa.RecurringPeriod.Parse(string value) -> Incursa.RecurringPeriod
+~static Incursa.RecurringPeriod.TryParse(string value, out Incursa.RecurringPeriod result) -> bool
+~static Incursa.RecurringPeriod.TryParse(string value) -> Incursa.RecurringPeriod?
+~static Incursa.UsaState.AllValues.get -> System.Collections.Generic.IReadOnlySet<Incursa.UsaState>
+~static Incursa.UsaState.From(string value) -> Incursa.UsaState
+~static Incursa.UsaState.Parse(string s, System.IFormatProvider? provider) -> Incursa.UsaState
+~static Incursa.UsaState.Parse(string value) -> Incursa.UsaState
+~static Incursa.VirtualPath.Parse(string s, char directorySeparator) -> Incursa.VirtualPath
+~static Incursa.VirtualPath.Parse(string s) -> Incursa.VirtualPath
+~static Incursa.VirtualPath.TryParse(string value, out Incursa.VirtualPath id) -> bool
+~static Incursa.VirtualPath.TryParse(string value) -> Incursa.VirtualPath?
+~static Incursa.VirtualPathExtensions.Combine(this Incursa.VirtualPath source, string other) -> Incursa.VirtualPath?
+~static Incursa.VirtualPathExtensions.GetExtension(this Incursa.VirtualPath source) -> string
+~static Incursa.VirtualPathExtensions.GetFileName(this Incursa.VirtualPath source) -> string
+~static Incursa.VirtualPathExtensions.GetFileNameWithoutExtension(this Incursa.VirtualPath source) -> string
+~static Incursa.VirtualPathExtensions.ToSystemPath(this Incursa.VirtualPath source) -> string
+const Incursa.AclKey.ExactRegexString = "^(?-i:\\Aacl:(?<version>v[1-9]\\d*):org:(?<orgId>[A-Za-z0-9._-]{1,128}):actor:(?<actorId>[A-Za-z0-9._-]{1,128}):res:(?<resourcePath>(?<segment>[A-Za-z0-9._-]{1,128}(?::[A-Za-z0-9._-]{1,128})*)(?:/(?<segment>[A-Za-z0-9._-]{1,128}(?::[A-Za-z0-9._-]{1,128})*))*)\\z)$" -> string!
+const Incursa.AclKey.RegexString = "(?-i:\\Aacl:(?<version>v[1-9]\\d*):org:(?<orgId>[A-Za-z0-9._-]{1,128}):actor:(?<actorId>[A-Za-z0-9._-]{1,128}):res:(?<resourcePath>(?<segment>[A-Za-z0-9._-]{1,128}(?::[A-Za-z0-9._-]{1,128})*)(?:/(?<segment>[A-Za-z0-9._-]{1,128}(?::[A-Za-z0-9._-]{1,128})*))*)\\z)" -> string!
+const Incursa.MonthOnly.MonthsInYear = 12 -> int
+Incursa.AclKey
+Incursa.AclKey.AclKey() -> void
+Incursa.AclKey.AclKey(string! value) -> void
+Incursa.AclKey.AclKeyJsonConverter
+Incursa.AclKey.AclKeyJsonConverter.AclKeyJsonConverter() -> void
+Incursa.AclKey.AclKeyTypeConverter
+Incursa.AclKey.AclKeyTypeConverter.AclKeyTypeConverter() -> void
+Incursa.AclKey.CompareTo(Incursa.AclKey other) -> int
+Incursa.AclKey.CompareTo(object? obj) -> int
+Incursa.AclKey.Equals(Incursa.AclKey other) -> bool
+Incursa.AclKey.Value.get -> string!
+Incursa.AclKey.Value.init -> void
+Incursa.CidrRange
+Incursa.CidrRange.CidrRange() -> void
+Incursa.CidrRange.CidrRange(string! cidr) -> void
+Incursa.CidrRange.CidrRangeJsonConverter
+Incursa.CidrRange.CidrRangeJsonConverter.CidrRangeJsonConverter() -> void
+Incursa.CidrRange.CidrRangeTypeConverter
+Incursa.CidrRange.CidrRangeTypeConverter.CidrRangeTypeConverter() -> void
+Incursa.CidrRange.Contains(Incursa.IpAddress address) -> bool
+Incursa.CidrRange.Equals(Incursa.CidrRange other) -> bool
+Incursa.CidrRange.Network.get -> Incursa.IpAddress
+Incursa.CidrRange.PrefixLength.get -> int
+Incursa.CidrRange.Value.get -> string!
+Incursa.CountryCode
+Incursa.CountryCode.CountryCode() -> void
+Incursa.CountryCode.CountryCode(string! code) -> void
+Incursa.CountryCode.CountryCodeJsonConverter
+Incursa.CountryCode.CountryCodeJsonConverter.CountryCodeJsonConverter() -> void
+Incursa.CountryCode.CountryCodeTypeConverter
+Incursa.CountryCode.CountryCodeTypeConverter.CountryCodeTypeConverter() -> void
+Incursa.CountryCode.EnglishName.get -> string!
+Incursa.CountryCode.Equals(Incursa.CountryCode other) -> bool
+Incursa.CountryCode.ThreeLetterCode.get -> string!
+Incursa.CountryCode.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
+Incursa.CountryCode.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool
+Incursa.CountryCode.TwoLetterCode.get -> string!
+Incursa.EmailAddress
+Incursa.EmailAddress.Address.get -> System.Net.Mail.MailAddress!
+Incursa.EmailAddress.Address.init -> void
+Incursa.EmailAddress.CompareTo(Incursa.EmailAddress other) -> int
+Incursa.EmailAddress.CompareTo(object? obj) -> int
+Incursa.EmailAddress.EmailAddress() -> void
+Incursa.EmailAddress.EmailAddressJsonConverter
+Incursa.EmailAddress.EmailAddressJsonConverter.EmailAddressJsonConverter() -> void
+Incursa.EmailAddress.EmailAddressTypeConverter
+Incursa.EmailAddress.EmailAddressTypeConverter.EmailAddressTypeConverter() -> void
+Incursa.EmailAddress.Equals(Incursa.EmailAddress other) -> bool
+Incursa.EmailAddress.Value.get -> string!
+Incursa.EmailAddress.Value.init -> void
+Incursa.EncryptedString
+Incursa.EncryptedString.CompareTo(Incursa.EncryptedString other) -> int
+Incursa.EncryptedString.CompareTo(object? obj) -> int
+Incursa.EncryptedString.EncryptedString() -> void
+Incursa.EncryptedString.EncryptedStringJsonConverter
+Incursa.EncryptedString.EncryptedStringJsonConverter.EncryptedStringJsonConverter() -> void
+Incursa.EncryptedString.EncryptedStringTypeConverter
+Incursa.EncryptedString.EncryptedStringTypeConverter.EncryptedStringTypeConverter() -> void
+Incursa.EncryptedString.Equals(Incursa.EncryptedString other) -> bool
+Incursa.EncryptedString.IsEmpty.get -> bool
+Incursa.EncryptedString.Value.get -> string!
+Incursa.EncryptedString.Value.init -> void
+Incursa.IBvEnum
+Incursa.IBvEnum<TSelf>
+Incursa.IBvJsonParsable<TSelf>
+Incursa.IBvJsonParsable<TSelf>.TryParse(string? value, out TSelf result) -> bool
+Incursa.IBvJsonParsable<TSelf>.TryParse(System.Text.Json.Nodes.JsonNode? value, out TSelf result) -> bool
+Incursa.IFile
+Incursa.IHasValueConverter
+Incursa.IpAddress
+Incursa.IpAddress.Address.get -> System.Net.IPAddress!
+Incursa.IpAddress.Equals(Incursa.IpAddress other) -> bool
+Incursa.IpAddress.IpAddress() -> void
+Incursa.IpAddress.IpAddress(string! value) -> void
+Incursa.IpAddress.IpAddressJsonConverter
+Incursa.IpAddress.IpAddressJsonConverter.IpAddressJsonConverter() -> void
+Incursa.IpAddress.IpAddressTypeConverter
+Incursa.IpAddress.IpAddressTypeConverter.IpAddressTypeConverter() -> void
+Incursa.IpAddress.IsIPv4.get -> bool
+Incursa.IpAddress.IsIPv6.get -> bool
+Incursa.IpAddress.Value.get -> string!
+Incursa.JsonContext
+Incursa.JsonContext.Equals(Incursa.JsonContext other) -> bool
+Incursa.JsonContext.GetData<T>() -> T
+Incursa.JsonContext.JsonContext() -> void
+Incursa.JsonContext.JsonContextJsonConverter
+Incursa.JsonContext.JsonContextJsonConverter.JsonContextJsonConverter() -> void
+Incursa.JsonContext.JsonContextTypeConverter
+Incursa.JsonContext.JsonContextTypeConverter.JsonContextTypeConverter() -> void
+Incursa.Locale
+Incursa.Locale.Bcp47Tag.get -> string!
+Incursa.Locale.DisplayName.get -> string!
+Incursa.Locale.Equals(Incursa.Locale other) -> bool
+Incursa.Locale.Locale() -> void
+Incursa.Locale.Locale(string! tag) -> void
+Incursa.Locale.LocaleJsonConverter
+Incursa.Locale.LocaleJsonConverter.LocaleJsonConverter() -> void
+Incursa.Locale.LocaleTypeConverter
+Incursa.Locale.LocaleTypeConverter.LocaleTypeConverter() -> void
+Incursa.Locale.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
+Incursa.Locale.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool
+Incursa.MonthOnly
+Incursa.MonthOnly.AddMonths(int value) -> Incursa.MonthOnly
+Incursa.MonthOnly.AddYears(int value) -> Incursa.MonthOnly
+Incursa.MonthOnly.CompareTo(Incursa.MonthOnly obj) -> int
+Incursa.MonthOnly.CompareTo(object? obj) -> int
+Incursa.MonthOnly.Equals(Incursa.MonthOnly other) -> bool
+Incursa.MonthOnly.Month.get -> int
+Incursa.MonthOnly.MonthNumber.get -> int
+Incursa.MonthOnly.MonthOnly() -> void
+Incursa.MonthOnly.MonthOnly(int year, int month) -> void
+Incursa.MonthOnly.MonthOnlyJsonConverter
+Incursa.MonthOnly.MonthOnlyJsonConverter.MonthOnlyJsonConverter() -> void
+Incursa.MonthOnly.MonthOnlyTypeConverter
+Incursa.MonthOnly.MonthOnlyTypeConverter.MonthOnlyTypeConverter() -> void
+Incursa.MonthOnly.ToDateTime(System.TimeOnly time, System.DateTimeKind kind) -> System.DateTime
+Incursa.MonthOnly.ToDateTime(System.TimeOnly time) -> System.DateTime
+Incursa.MonthOnly.Year.get -> int
+Incursa.PhoneNumber
+Incursa.PhoneNumber.CompareTo(Incursa.PhoneNumber other) -> int
+Incursa.PhoneNumber.CompareTo(object? obj) -> int
+Incursa.PhoneNumber.Equals(Incursa.PhoneNumber other) -> bool
+Incursa.PhoneNumber.Number.get -> string!
+Incursa.PhoneNumber.Number.init -> void
+Incursa.PhoneNumber.PhoneNumber() -> void
+Incursa.PhoneNumber.PhoneNumberJsonConverter
+Incursa.PhoneNumber.PhoneNumberJsonConverter.PhoneNumberJsonConverter() -> void
+Incursa.PhoneNumber.PhoneNumberTypeConverter
+Incursa.PhoneNumber.PhoneNumberTypeConverter.PhoneNumberTypeConverter() -> void
+Incursa.PhoneNumber.RegionCode.get -> string?
+Incursa.PhoneNumber.RegionCode.init -> void
+Incursa.PhoneNumber.Value.get -> string!
+Incursa.PhoneNumber.Value.init -> void
+Incursa.RecurringPeriod
+Incursa.RecurringPeriod.Equals(Incursa.RecurringPeriod other) -> bool
+Incursa.RecurringPeriod.RecurringPeriod() -> void
+Incursa.RecurringPeriod.RecurringPeriodJsonConverter
+Incursa.RecurringPeriod.RecurringPeriodJsonConverter.RecurringPeriodJsonConverter() -> void
+Incursa.TimeZoneId
+Incursa.TimeZoneId.CanonicalId.get -> string!
+Incursa.TimeZoneId.Equals(Incursa.TimeZoneId other) -> bool
+Incursa.TimeZoneId.TimeZoneId() -> void
+Incursa.TimeZoneId.TimeZoneId(string! id) -> void
+Incursa.TimeZoneId.TimeZoneIdJsonConverter
+Incursa.TimeZoneId.TimeZoneIdJsonConverter.TimeZoneIdJsonConverter() -> void
+Incursa.TimeZoneId.TimeZoneIdTypeConverter
+Incursa.TimeZoneId.TimeZoneIdTypeConverter.TimeZoneIdTypeConverter() -> void
+Incursa.TimeZoneId.TimeZoneInfo.get -> System.TimeZoneInfo!
+Incursa.Url
+Incursa.Url.Equals(Incursa.Url other) -> bool
+Incursa.Url.IsAbsolute.get -> bool
+Incursa.Url.Uri.get -> System.Uri!
+Incursa.Url.Url() -> void
+Incursa.Url.Url(string! value) -> void
+Incursa.Url.UrlJsonConverter
+Incursa.Url.UrlJsonConverter.UrlJsonConverter() -> void
+Incursa.Url.UrlTypeConverter
+Incursa.Url.UrlTypeConverter.UrlTypeConverter() -> void
+Incursa.Url.Value.get -> string!
+Incursa.UsaState
+Incursa.UsaState.CompareTo(Incursa.UsaState other) -> int
+Incursa.UsaState.CompareTo(object? obj) -> int
+Incursa.UsaState.Equals(Incursa.UsaState other) -> bool
+Incursa.UsaState.UsaState() -> void
+Incursa.UsaState.UsaStateJsonConverter
+Incursa.UsaState.UsaStateJsonConverter.UsaStateJsonConverter() -> void
+Incursa.UsaState.UsaStateTypeConverter
+Incursa.UsaState.UsaStateTypeConverter.UsaStateTypeConverter() -> void
+Incursa.VirtualPath
+Incursa.VirtualPath.CompareTo(Incursa.VirtualPath other) -> int
+Incursa.VirtualPath.CompareTo(object? obj) -> int
+Incursa.VirtualPath.DirectorySeperator.get -> char
+Incursa.VirtualPath.Equals(Incursa.VirtualPath other) -> bool
+Incursa.VirtualPath.VirtualPath() -> void
+Incursa.VirtualPath.VirtualPathJsonConverter
+Incursa.VirtualPath.VirtualPathJsonConverter.VirtualPathJsonConverter() -> void
+Incursa.VirtualPathExtensions
+override Incursa.AclKey.AclKeyJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.AclKey
+override Incursa.AclKey.AclKeyJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.AclKey
+override Incursa.AclKey.AclKeyJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.AclKey value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.AclKey.AclKeyJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Incursa.AclKey value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.AclKey.AclKeyTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Incursa.AclKey.AclKeyTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.AclKey.AclKeyTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+override Incursa.AclKey.AclKeyTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
+override Incursa.AclKey.GetHashCode() -> int
+override Incursa.AclKey.ToString() -> string!
+override Incursa.CidrRange.CidrRangeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.CidrRange
+override Incursa.CidrRange.CidrRangeJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.CidrRange value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.CidrRange.CidrRangeTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Incursa.CidrRange.CidrRangeTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.CidrRange.CidrRangeTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+override Incursa.CidrRange.CidrRangeTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
+override Incursa.CidrRange.GetHashCode() -> int
+override Incursa.CidrRange.ToString() -> string!
+override Incursa.CountryCode.CountryCodeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.CountryCode
+override Incursa.CountryCode.CountryCodeJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.CountryCode value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.CountryCode.CountryCodeTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Incursa.CountryCode.CountryCodeTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.CountryCode.CountryCodeTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+override Incursa.CountryCode.CountryCodeTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
+override Incursa.CountryCode.GetHashCode() -> int
+override Incursa.CountryCode.ToString() -> string!
+override Incursa.EmailAddress.EmailAddressJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.EmailAddress
+override Incursa.EmailAddress.EmailAddressJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.EmailAddress
+override Incursa.EmailAddress.EmailAddressJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.EmailAddress value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.EmailAddress.EmailAddressJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Incursa.EmailAddress value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.EmailAddress.EmailAddressTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Incursa.EmailAddress.EmailAddressTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.EmailAddress.EmailAddressTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+override Incursa.EmailAddress.EmailAddressTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
+override Incursa.EmailAddress.GetHashCode() -> int
+override Incursa.EmailAddress.ToString() -> string!
+override Incursa.EncryptedString.EncryptedStringJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.EncryptedString
+override Incursa.EncryptedString.EncryptedStringJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.EncryptedString
+override Incursa.EncryptedString.EncryptedStringJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.EncryptedString value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.EncryptedString.EncryptedStringJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Incursa.EncryptedString value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.EncryptedString.EncryptedStringTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Incursa.EncryptedString.EncryptedStringTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.EncryptedString.EncryptedStringTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+override Incursa.EncryptedString.EncryptedStringTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
+override Incursa.EncryptedString.GetHashCode() -> int
+override Incursa.EncryptedString.ToString() -> string!
+override Incursa.IpAddress.GetHashCode() -> int
+override Incursa.IpAddress.IpAddressJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.IpAddress
+override Incursa.IpAddress.IpAddressJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.IpAddress value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.IpAddress.IpAddressTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Incursa.IpAddress.IpAddressTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.IpAddress.IpAddressTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+override Incursa.IpAddress.IpAddressTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
+override Incursa.IpAddress.ToString() -> string!
+override Incursa.JsonContext.GetHashCode() -> int
+override Incursa.JsonContext.JsonContextTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.Locale.GetHashCode() -> int
+override Incursa.Locale.LocaleJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.Locale
+override Incursa.Locale.LocaleJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.Locale value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.Locale.LocaleTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Incursa.Locale.LocaleTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.Locale.LocaleTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+override Incursa.Locale.LocaleTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
+override Incursa.Locale.ToString() -> string!
+override Incursa.MonthOnly.Equals(object? obj) -> bool
+override Incursa.MonthOnly.GetHashCode() -> int
+override Incursa.MonthOnly.MonthOnlyTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.PhoneNumber.GetHashCode() -> int
+override Incursa.PhoneNumber.PhoneNumberJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.PhoneNumber
+override Incursa.PhoneNumber.PhoneNumberJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.PhoneNumber
+override Incursa.PhoneNumber.PhoneNumberJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.PhoneNumber value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.PhoneNumber.PhoneNumberJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Incursa.PhoneNumber value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.PhoneNumber.PhoneNumberTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Incursa.PhoneNumber.PhoneNumberTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.PhoneNumber.PhoneNumberTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+override Incursa.PhoneNumber.PhoneNumberTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
+override Incursa.PhoneNumber.ToString() -> string!
+override Incursa.RecurringPeriod.GetHashCode() -> int
+override Incursa.TimeZoneId.GetHashCode() -> int
+override Incursa.TimeZoneId.TimeZoneIdJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.TimeZoneId
+override Incursa.TimeZoneId.TimeZoneIdJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.TimeZoneId value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.TimeZoneId.TimeZoneIdTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Incursa.TimeZoneId.TimeZoneIdTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.TimeZoneId.TimeZoneIdTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+override Incursa.TimeZoneId.TimeZoneIdTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
+override Incursa.TimeZoneId.ToString() -> string!
+override Incursa.Url.GetHashCode() -> int
+override Incursa.Url.ToString() -> string!
+override Incursa.Url.UrlJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.Url
+override Incursa.Url.UrlJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.Url value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.Url.UrlTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Incursa.Url.UrlTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.Url.UrlTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+override Incursa.Url.UrlTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
+override Incursa.UsaState.GetHashCode() -> int
+override Incursa.UsaState.UsaStateTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.VirtualPath.GetHashCode() -> int
+static Incursa.AclKey.From(string! value) -> Incursa.AclKey
+static Incursa.AclKey.operator !=(Incursa.AclKey left, Incursa.AclKey right) -> bool
+static Incursa.AclKey.operator <(Incursa.AclKey left, Incursa.AclKey right) -> bool
+static Incursa.AclKey.operator <=(Incursa.AclKey left, Incursa.AclKey right) -> bool
+static Incursa.AclKey.operator ==(Incursa.AclKey left, Incursa.AclKey right) -> bool
+static Incursa.AclKey.operator >(Incursa.AclKey left, Incursa.AclKey right) -> bool
+static Incursa.AclKey.operator >=(Incursa.AclKey left, Incursa.AclKey right) -> bool
+static Incursa.AclKey.Parse(string! value) -> Incursa.AclKey
+static Incursa.AclKey.TryParse(string? value, out Incursa.AclKey result) -> bool
+static Incursa.AclKey.TryParse(string? value) -> Incursa.AclKey?
+static Incursa.AclKey.ValidationRegex -> System.Text.RegularExpressions.Regex!
+static Incursa.CidrRange.operator !=(Incursa.CidrRange left, Incursa.CidrRange right) -> bool
+static Incursa.CidrRange.operator ==(Incursa.CidrRange left, Incursa.CidrRange right) -> bool
+static Incursa.CidrRange.Parse(string! s, System.IFormatProvider? provider) -> Incursa.CidrRange
+static Incursa.CidrRange.Parse(string! s) -> Incursa.CidrRange
+static Incursa.CidrRange.TryParse(string? s, out Incursa.CidrRange result) -> bool
+static Incursa.CidrRange.TryParse(string? s, System.IFormatProvider? provider, out Incursa.CidrRange result) -> bool
+static Incursa.CountryCode.operator !=(Incursa.CountryCode left, Incursa.CountryCode right) -> bool
+static Incursa.CountryCode.operator ==(Incursa.CountryCode left, Incursa.CountryCode right) -> bool
+static Incursa.CountryCode.Parse(string! s, System.IFormatProvider? provider) -> Incursa.CountryCode
+static Incursa.CountryCode.Parse(string! s) -> Incursa.CountryCode
+static Incursa.CountryCode.TryParse(string? s, out Incursa.CountryCode result) -> bool
+static Incursa.CountryCode.TryParse(string? s, System.IFormatProvider? provider, out Incursa.CountryCode result) -> bool
+static Incursa.EmailAddress.From(string! value) -> Incursa.EmailAddress
+static Incursa.EmailAddress.GenerateRandom() -> Incursa.EmailAddress
+static Incursa.EmailAddress.operator !=(Incursa.EmailAddress left, Incursa.EmailAddress right) -> bool
+static Incursa.EmailAddress.operator <(Incursa.EmailAddress left, Incursa.EmailAddress right) -> bool
+static Incursa.EmailAddress.operator <=(Incursa.EmailAddress left, Incursa.EmailAddress right) -> bool
+static Incursa.EmailAddress.operator ==(Incursa.EmailAddress left, Incursa.EmailAddress right) -> bool
+static Incursa.EmailAddress.operator >(Incursa.EmailAddress left, Incursa.EmailAddress right) -> bool
+static Incursa.EmailAddress.operator >=(Incursa.EmailAddress left, Incursa.EmailAddress right) -> bool
+static Incursa.EmailAddress.Parse(string! value, System.IFormatProvider? provider) -> Incursa.EmailAddress
+static Incursa.EmailAddress.Parse(string! value) -> Incursa.EmailAddress
+static Incursa.EmailAddress.TryParse(string? value, out Incursa.EmailAddress result) -> bool
+static Incursa.EmailAddress.TryParse(string? value, System.IFormatProvider? provider, out Incursa.EmailAddress result) -> bool
+static Incursa.EmailAddress.TryParse(string? value) -> Incursa.EmailAddress?
+static Incursa.EncryptedString.From(string! value) -> Incursa.EncryptedString
+static Incursa.EncryptedString.GenerateRandom() -> Incursa.EncryptedString
+static Incursa.EncryptedString.operator !=(Incursa.EncryptedString left, Incursa.EncryptedString right) -> bool
+static Incursa.EncryptedString.operator <(Incursa.EncryptedString left, Incursa.EncryptedString right) -> bool
+static Incursa.EncryptedString.operator <=(Incursa.EncryptedString left, Incursa.EncryptedString right) -> bool
+static Incursa.EncryptedString.operator ==(Incursa.EncryptedString left, Incursa.EncryptedString right) -> bool
+static Incursa.EncryptedString.operator >(Incursa.EncryptedString left, Incursa.EncryptedString right) -> bool
+static Incursa.EncryptedString.operator >=(Incursa.EncryptedString left, Incursa.EncryptedString right) -> bool
+static Incursa.EncryptedString.Parse(string! value, System.IFormatProvider? provider) -> Incursa.EncryptedString
+static Incursa.EncryptedString.Parse(string! value) -> Incursa.EncryptedString
+static Incursa.EncryptedString.TryParse(string? value, out Incursa.EncryptedString result) -> bool
+static Incursa.EncryptedString.TryParse(string? value, System.IFormatProvider? provider, out Incursa.EncryptedString result) -> bool
+static Incursa.EncryptedString.TryParse(string? value) -> Incursa.EncryptedString?
+static Incursa.IpAddress.operator !=(Incursa.IpAddress left, Incursa.IpAddress right) -> bool
+static Incursa.IpAddress.operator ==(Incursa.IpAddress left, Incursa.IpAddress right) -> bool
+static Incursa.IpAddress.Parse(string! s, System.IFormatProvider? provider) -> Incursa.IpAddress
+static Incursa.IpAddress.Parse(string! s) -> Incursa.IpAddress
+static Incursa.IpAddress.TryParse(string? s, out Incursa.IpAddress result) -> bool
+static Incursa.IpAddress.TryParse(string? s, System.IFormatProvider? provider, out Incursa.IpAddress result) -> bool
+static Incursa.JsonContext.Empty() -> Incursa.JsonContext
+static Incursa.JsonContext.FromJson(System.Text.Json.Nodes.JsonObject? data) -> Incursa.JsonContext?
+static Incursa.JsonContext.FromObject<T>(T data) -> Incursa.JsonContext
+static Incursa.JsonContext.operator !=(Incursa.JsonContext left, Incursa.JsonContext right) -> bool
+static Incursa.JsonContext.operator ==(Incursa.JsonContext left, Incursa.JsonContext right) -> bool
+static Incursa.Locale.operator !=(Incursa.Locale left, Incursa.Locale right) -> bool
+static Incursa.Locale.operator ==(Incursa.Locale left, Incursa.Locale right) -> bool
+static Incursa.Locale.Parse(string! s, System.IFormatProvider? provider) -> Incursa.Locale
+static Incursa.Locale.Parse(string! s) -> Incursa.Locale
+static Incursa.Locale.TryParse(string? s, out Incursa.Locale result) -> bool
+static Incursa.Locale.TryParse(string? s, System.IFormatProvider? provider, out Incursa.Locale result) -> bool
+static Incursa.MonthOnly.FromDate(System.DateOnly date) -> Incursa.MonthOnly
+static Incursa.MonthOnly.FromDateTime(System.DateTime dateTime) -> Incursa.MonthOnly
+static Incursa.MonthOnly.FromMonthNumber(int monthNumber) -> Incursa.MonthOnly
+static Incursa.MonthOnly.MaxValue.get -> Incursa.MonthOnly
+static Incursa.MonthOnly.MinValue.get -> Incursa.MonthOnly
+static Incursa.MonthOnly.operator !=(Incursa.MonthOnly left, Incursa.MonthOnly right) -> bool
+static Incursa.MonthOnly.operator <(Incursa.MonthOnly left, Incursa.MonthOnly right) -> bool
+static Incursa.MonthOnly.operator <=(Incursa.MonthOnly left, Incursa.MonthOnly right) -> bool
+static Incursa.MonthOnly.operator ==(Incursa.MonthOnly left, Incursa.MonthOnly right) -> bool
+static Incursa.MonthOnly.operator >(Incursa.MonthOnly left, Incursa.MonthOnly right) -> bool
+static Incursa.MonthOnly.operator >=(Incursa.MonthOnly left, Incursa.MonthOnly right) -> bool
+static Incursa.MonthOnly.TryParse(string? s, System.IFormatProvider? provider, out Incursa.MonthOnly id) -> bool
+static Incursa.MonthOnly.TryParse(string? value, out Incursa.MonthOnly id) -> bool
+static Incursa.PhoneNumber.From(string! value) -> Incursa.PhoneNumber
+static Incursa.PhoneNumber.GenerateRandom() -> Incursa.PhoneNumber
+static Incursa.PhoneNumber.operator !=(Incursa.PhoneNumber left, Incursa.PhoneNumber right) -> bool
+static Incursa.PhoneNumber.operator <(Incursa.PhoneNumber left, Incursa.PhoneNumber right) -> bool
+static Incursa.PhoneNumber.operator <=(Incursa.PhoneNumber left, Incursa.PhoneNumber right) -> bool
+static Incursa.PhoneNumber.operator ==(Incursa.PhoneNumber left, Incursa.PhoneNumber right) -> bool
+static Incursa.PhoneNumber.operator >(Incursa.PhoneNumber left, Incursa.PhoneNumber right) -> bool
+static Incursa.PhoneNumber.operator >=(Incursa.PhoneNumber left, Incursa.PhoneNumber right) -> bool
+static Incursa.PhoneNumber.Parse(string! value, System.IFormatProvider? provider) -> Incursa.PhoneNumber
+static Incursa.PhoneNumber.Parse(string! value) -> Incursa.PhoneNumber
+static Incursa.PhoneNumber.TryParse(string? value, out Incursa.PhoneNumber result) -> bool
+static Incursa.PhoneNumber.TryParse(string? value, System.IFormatProvider? provider, out Incursa.PhoneNumber result) -> bool
+static Incursa.PhoneNumber.TryParse(string? value) -> Incursa.PhoneNumber?
+static Incursa.RecurringPeriod.operator !=(Incursa.RecurringPeriod left, Incursa.RecurringPeriod right) -> bool
+static Incursa.RecurringPeriod.operator ==(Incursa.RecurringPeriod left, Incursa.RecurringPeriod right) -> bool
+static Incursa.TimeZoneId.operator !=(Incursa.TimeZoneId left, Incursa.TimeZoneId right) -> bool
+static Incursa.TimeZoneId.operator ==(Incursa.TimeZoneId left, Incursa.TimeZoneId right) -> bool
+static Incursa.TimeZoneId.Parse(string! s, System.IFormatProvider? provider) -> Incursa.TimeZoneId
+static Incursa.TimeZoneId.Parse(string! s) -> Incursa.TimeZoneId
+static Incursa.TimeZoneId.TryParse(string? s, out Incursa.TimeZoneId result) -> bool
+static Incursa.TimeZoneId.TryParse(string? s, System.IFormatProvider? provider, out Incursa.TimeZoneId result) -> bool
+static Incursa.Url.operator !=(Incursa.Url left, Incursa.Url right) -> bool
+static Incursa.Url.operator ==(Incursa.Url left, Incursa.Url right) -> bool
+static Incursa.Url.Parse(string! s, System.IFormatProvider? provider) -> Incursa.Url
+static Incursa.Url.Parse(string! s) -> Incursa.Url
+static Incursa.Url.TryParse(string? s, out Incursa.Url result) -> bool
+static Incursa.Url.TryParse(string? s, System.IFormatProvider? provider, out Incursa.Url result) -> bool
+static Incursa.UsaState.operator !=(Incursa.UsaState left, Incursa.UsaState right) -> bool
+static Incursa.UsaState.operator <(Incursa.UsaState left, Incursa.UsaState right) -> bool
+static Incursa.UsaState.operator <=(Incursa.UsaState left, Incursa.UsaState right) -> bool
+static Incursa.UsaState.operator ==(Incursa.UsaState left, Incursa.UsaState right) -> bool
+static Incursa.UsaState.operator >(Incursa.UsaState left, Incursa.UsaState right) -> bool
+static Incursa.UsaState.operator >=(Incursa.UsaState left, Incursa.UsaState right) -> bool
+static Incursa.UsaState.TryParse(string? s, System.IFormatProvider? provider, out Incursa.UsaState result) -> bool
+static Incursa.UsaState.TryParse(string? value, out Incursa.UsaState parsed) -> bool
+static Incursa.UsaState.TryParse(string? value) -> Incursa.UsaState?
+static Incursa.VirtualPath.operator !=(Incursa.VirtualPath left, Incursa.VirtualPath right) -> bool
+static Incursa.VirtualPath.operator ==(Incursa.VirtualPath left, Incursa.VirtualPath right) -> bool
+static Incursa.VirtualPathExtensions.ChangeExtension(this Incursa.VirtualPath source, string? extension) -> Incursa.VirtualPath
+static Incursa.VirtualPathExtensions.Combine(this Incursa.VirtualPath source, Incursa.VirtualPath other) -> Incursa.VirtualPath?
+static Incursa.VirtualPathExtensions.HasExtension(this Incursa.VirtualPath source) -> bool
+static readonly Incursa.UsaState.Alabama -> Incursa.UsaState
+static readonly Incursa.UsaState.Alaska -> Incursa.UsaState
+static readonly Incursa.UsaState.Arizona -> Incursa.UsaState
+static readonly Incursa.UsaState.Arkansas -> Incursa.UsaState
+static readonly Incursa.UsaState.California -> Incursa.UsaState
+static readonly Incursa.UsaState.Colorado -> Incursa.UsaState
+static readonly Incursa.UsaState.Connecticut -> Incursa.UsaState
+static readonly Incursa.UsaState.Delaware -> Incursa.UsaState
+static readonly Incursa.UsaState.DistrictOfColumbia -> Incursa.UsaState
+static readonly Incursa.UsaState.Florida -> Incursa.UsaState
+static readonly Incursa.UsaState.Georgia -> Incursa.UsaState
+static readonly Incursa.UsaState.Hawaii -> Incursa.UsaState
+static readonly Incursa.UsaState.Idaho -> Incursa.UsaState
+static readonly Incursa.UsaState.Illinois -> Incursa.UsaState
+static readonly Incursa.UsaState.Indiana -> Incursa.UsaState
+static readonly Incursa.UsaState.Iowa -> Incursa.UsaState
+static readonly Incursa.UsaState.Kansas -> Incursa.UsaState
+static readonly Incursa.UsaState.Kentucky -> Incursa.UsaState
+static readonly Incursa.UsaState.Louisiana -> Incursa.UsaState
+static readonly Incursa.UsaState.Maine -> Incursa.UsaState
+static readonly Incursa.UsaState.Maryland -> Incursa.UsaState
+static readonly Incursa.UsaState.Massachusetts -> Incursa.UsaState
+static readonly Incursa.UsaState.Michigan -> Incursa.UsaState
+static readonly Incursa.UsaState.Minnesota -> Incursa.UsaState
+static readonly Incursa.UsaState.Mississippi -> Incursa.UsaState
+static readonly Incursa.UsaState.Missouri -> Incursa.UsaState
+static readonly Incursa.UsaState.Montana -> Incursa.UsaState
+static readonly Incursa.UsaState.Nebraska -> Incursa.UsaState
+static readonly Incursa.UsaState.Nevada -> Incursa.UsaState
+static readonly Incursa.UsaState.NewHampshire -> Incursa.UsaState
+static readonly Incursa.UsaState.NewJersey -> Incursa.UsaState
+static readonly Incursa.UsaState.NewMexico -> Incursa.UsaState
+static readonly Incursa.UsaState.NewYork -> Incursa.UsaState
+static readonly Incursa.UsaState.NorthCarolina -> Incursa.UsaState
+static readonly Incursa.UsaState.NorthDakota -> Incursa.UsaState
+static readonly Incursa.UsaState.Ohio -> Incursa.UsaState
+static readonly Incursa.UsaState.Oklahoma -> Incursa.UsaState
+static readonly Incursa.UsaState.Oregon -> Incursa.UsaState
+static readonly Incursa.UsaState.Pennsylvania -> Incursa.UsaState
+static readonly Incursa.UsaState.RhodeIsland -> Incursa.UsaState
+static readonly Incursa.UsaState.SouthCarolina -> Incursa.UsaState
+static readonly Incursa.UsaState.SouthDakota -> Incursa.UsaState
+static readonly Incursa.UsaState.Tennessee -> Incursa.UsaState
+static readonly Incursa.UsaState.Texas -> Incursa.UsaState
+static readonly Incursa.UsaState.Utah -> Incursa.UsaState
+static readonly Incursa.UsaState.Vermont -> Incursa.UsaState
+static readonly Incursa.UsaState.Virginia -> Incursa.UsaState
+static readonly Incursa.UsaState.Washington -> Incursa.UsaState
+static readonly Incursa.UsaState.WestVirginia -> Incursa.UsaState
+static readonly Incursa.UsaState.Wisconsin -> Incursa.UsaState
+static readonly Incursa.UsaState.Wyoming -> Incursa.UsaState
+static readonly Incursa.VirtualPath.DefaultDirectorySeperator -> char
+static readonly Incursa.VirtualPath.Root -> Incursa.VirtualPath
+const Incursa.CurrencyCode.MetadataRevision = "incursa-types-currency-metadata-1" -> string!
+const Incursa.ElapsedDuration.UnitsPerSecond = 10000000 -> long
+Incursa.BigDecimal
+Incursa.BigDecimal.Add(Incursa.BigDecimal other) -> Incursa.BigDecimal
+Incursa.BigDecimal.BigDecimal() -> void
+Incursa.BigDecimal.BigDecimal(System.Numerics.BigInteger coefficient, int exponent) -> void
+Incursa.BigDecimal.Coefficient.get -> System.Numerics.BigInteger
+Incursa.BigDecimal.CompareTo(Incursa.BigDecimal other) -> int
+Incursa.BigDecimal.CompareTo(object? obj) -> int
+Incursa.BigDecimal.DivideExact(Incursa.BigDecimal divisor) -> Incursa.BigDecimal
+Incursa.BigDecimal.DivideRounded(Incursa.BigDecimal divisor, int targetScale, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigDecimal
+Incursa.BigDecimal.Equals(Incursa.BigDecimal other) -> bool
+Incursa.BigDecimal.Exponent.get -> int
+Incursa.BigDecimal.Multiply(Incursa.BigDecimal other) -> Incursa.BigDecimal
+Incursa.BigDecimal.Quantize(int targetScale, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigDecimal
+Incursa.BigDecimal.Remainder(Incursa.BigDecimal divisor) -> Incursa.BigDecimal
+Incursa.BigDecimal.Subtract(Incursa.BigDecimal other) -> Incursa.BigDecimal
+Incursa.BigDecimal.ToBigIntegerExact() -> System.Numerics.BigInteger
+Incursa.BigDecimal.ToDecimalExact() -> decimal
+Incursa.BigDecimal.ToInt32Exact() -> int
+Incursa.BigDecimal.ToInt64Exact() -> long
+Incursa.BigDecimal.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool
+Incursa.BigDecimal.TryToBigIntegerExact(out System.Numerics.BigInteger result) -> bool
+Incursa.BigDecimal.TryToDecimalExact(out decimal result) -> bool
+Incursa.BigDecimal.TryToInt32Exact(out int result) -> bool
+Incursa.BigDecimal.TryToInt64Exact(out long result) -> bool
+Incursa.BigDecimalContext
+Incursa.BigDecimalContext.<Clone>$() -> Incursa.BigDecimalContext!
+Incursa.BigDecimalContext.Equals(Incursa.BigDecimalContext? other) -> bool
+Incursa.BigDecimalLimitException
+Incursa.BigDecimalLimitException.BigDecimalLimitException() -> void
+Incursa.BigDecimalNonTerminatingDivisionException
+Incursa.BigDecimalNonTerminatingDivisionException.BigDecimalNonTerminatingDivisionException() -> void
+Incursa.BigDecimalProfile
+Incursa.BigDecimalProfile.<Clone>$() -> Incursa.BigDecimalProfile!
+Incursa.BigDecimalProfile.Equals(Incursa.BigDecimalProfile? other) -> bool
+Incursa.BigDecimalProfile.MaxCoefficientDigits.get -> int
+Incursa.BigDecimalProfile.MaxExponent.get -> int
+Incursa.BigDecimalProfile.MaxInputLength.get -> int
+Incursa.BigDecimalProfile.MaxTemporaryAllocationBytes.get -> int
+Incursa.BigDecimalProfile.MaxWorkingDigits.get -> int
+Incursa.BigDecimalProfile.MinExponent.get -> int
+Incursa.BigDecimalRoundingMode
+Incursa.BigDecimalRoundingMode.AwayFromZero = 1 -> Incursa.BigDecimalRoundingMode
+Incursa.BigDecimalRoundingMode.ToNearestTiesAwayFromZero = 5 -> Incursa.BigDecimalRoundingMode
+Incursa.BigDecimalRoundingMode.ToNearestTiesToEven = 4 -> Incursa.BigDecimalRoundingMode
+Incursa.BigDecimalRoundingMode.TowardNegativeInfinity = 3 -> Incursa.BigDecimalRoundingMode
+Incursa.BigDecimalRoundingMode.TowardPositiveInfinity = 2 -> Incursa.BigDecimalRoundingMode
+Incursa.BigDecimalRoundingMode.TowardZero = 0 -> Incursa.BigDecimalRoundingMode
+Incursa.BinaryFile
+Incursa.BinaryFile.<Clone>$() -> Incursa.BinaryFile!
+Incursa.BinaryFile.Content.get -> System.ReadOnlyMemory<byte>
+Incursa.BinaryFile.Equals(Incursa.BinaryFile? other) -> bool
+Incursa.CalendarDuration
+Incursa.CalendarDuration.Apply(Incursa.LocalDateTime start) -> Incursa.LocalDateTime
+Incursa.CalendarDuration.CalendarDuration() -> void
+Incursa.CalendarDuration.CalendarDuration(int months, int days, Incursa.ElapsedDuration elapsed) -> void
+Incursa.CalendarDuration.Days.get -> int
+Incursa.CalendarDuration.Elapsed.get -> Incursa.ElapsedDuration
+Incursa.CalendarDuration.Equals(Incursa.CalendarDuration other) -> bool
+Incursa.CalendarDuration.Months.get -> int
+Incursa.CalendarDurationJsonConverter
+Incursa.CalendarDurationJsonConverter.CalendarDurationJsonConverter() -> void
+Incursa.CurrencyCode
+Incursa.CurrencyCode.Code.get -> string!
+Incursa.CurrencyCode.CurrencyCode() -> void
+Incursa.CurrencyCode.CurrencyCode(string! code) -> void
+Incursa.CurrencyCode.CurrencyCodeJsonConverter
+Incursa.CurrencyCode.CurrencyCodeJsonConverter.CurrencyCodeJsonConverter() -> void
+Incursa.CurrencyCode.CurrencyCodeTypeConverter
+Incursa.CurrencyCode.CurrencyCodeTypeConverter.CurrencyCodeTypeConverter() -> void
+Incursa.CurrencyCode.Equals(Incursa.CurrencyCode other) -> bool
+Incursa.CurrencyCode.MinorUnit.get -> int
+Incursa.CurrencyCode.NumericCode.get -> int
+Incursa.CurrencyCode.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
+Incursa.CurrencyCode.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool
+Incursa.Duration
+Incursa.Duration.Calculate(System.DateTimeOffset start) -> System.DateTimeOffset
+Incursa.Duration.CompareTo(Incursa.Duration other) -> int
+Incursa.Duration.CompareTo(object? obj) -> int
+Incursa.Duration.Days.get -> double?
+Incursa.Duration.Duration() -> void
+Incursa.Duration.Duration(double? years, double? months, double? weeks, double? days, double? hours, double? minutes, double? seconds) -> void
+Incursa.Duration.DurationJsonConverter
+Incursa.Duration.DurationJsonConverter.DurationJsonConverter() -> void
+Incursa.Duration.Equals(Incursa.Duration other) -> bool
+Incursa.Duration.Hours.get -> double?
+Incursa.Duration.Minutes.get -> double?
+Incursa.Duration.Months.get -> double?
+Incursa.Duration.Seconds.get -> double?
+Incursa.Duration.Weeks.get -> double?
+Incursa.Duration.Years.get -> double?
+Incursa.ElapsedDuration
+Incursa.ElapsedDuration.Add(Incursa.ElapsedDuration other) -> Incursa.ElapsedDuration
+Incursa.ElapsedDuration.CompareTo(Incursa.ElapsedDuration other) -> int
+Incursa.ElapsedDuration.CompareTo(object? obj) -> int
+Incursa.ElapsedDuration.ElapsedDuration() -> void
+Incursa.ElapsedDuration.ElapsedDuration(long units) -> void
+Incursa.ElapsedDuration.Equals(Incursa.ElapsedDuration other) -> bool
+Incursa.ElapsedDuration.Subtract(Incursa.ElapsedDuration other) -> Incursa.ElapsedDuration
+Incursa.ElapsedDuration.ToTimeSpanExact() -> System.TimeSpan
+Incursa.ElapsedDuration.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool
+Incursa.ElapsedDuration.Units.get -> long
+Incursa.ElapsedDurationJsonConverter
+Incursa.ElapsedDurationJsonConverter.ElapsedDurationJsonConverter() -> void
+Incursa.ExactPeriod
+Incursa.ExactPeriod.Contains(System.DateTimeOffset instant) -> bool
+Incursa.ExactPeriod.Elapsed.get -> Incursa.ElapsedDuration
+Incursa.ExactPeriod.EndExclusive.get -> System.DateTimeOffset
+Incursa.ExactPeriod.Equals(Incursa.ExactPeriod other) -> bool
+Incursa.ExactPeriod.ExactPeriod() -> void
+Incursa.ExactPeriod.ExactPeriod(System.DateTimeOffset startInclusive, System.DateTimeOffset endExclusive) -> void
+Incursa.ExactPeriod.IsEmpty.get -> bool
+Incursa.ExactPeriod.IsInstantEquivalentTo(Incursa.ExactPeriod other) -> bool
+Incursa.ExactPeriod.Overlaps(Incursa.ExactPeriod other) -> bool
+Incursa.ExactPeriod.StartInclusive.get -> System.DateTimeOffset
+Incursa.ExactPeriodJsonConverter
+Incursa.ExactPeriodJsonConverter.ExactPeriodJsonConverter() -> void
+Incursa.FastId
+Incursa.FastId.CompareTo(Incursa.FastId other) -> int
+Incursa.FastId.CompareTo(object? obj) -> int
+Incursa.FastId.CrockfordBase32
+Incursa.FastId.Encoded.get -> string!
+Incursa.FastId.Equals(Incursa.FastId other) -> bool
+Incursa.FastId.FastId() -> void
+Incursa.FastId.FastId(long value) -> void
+Incursa.FastId.FastIdJsonConverter
+Incursa.FastId.FastIdJsonConverter.FastIdJsonConverter() -> void
+Incursa.FastId.FastIdTypeConverter
+Incursa.FastId.FastIdTypeConverter.FastIdTypeConverter() -> void
+Incursa.FastId.IsEmpty.get -> bool
+Incursa.FastId.LongBitShuffler
+Incursa.FastId.Value.get -> long
+Incursa.FastId.Value.init -> void
+Incursa.IBvParsable<TSelf>
+Incursa.IBvParsable<TSelf>.TryParse(string? value, out TSelf result) -> bool
+Incursa.IFastIdBackedType<TSelf>.FastId.get -> Incursa.FastId
+Incursa.IFastIdBackedType<TSelf>.From(Incursa.FastId value) -> TSelf
+Incursa.IFastIdBackedType<TSelf>.From(long value) -> TSelf
+Incursa.IFastIdBackedType<TSelf>.Value.get -> long
+Incursa.IFile.Content.get -> System.ReadOnlyMemory<byte>
+Incursa.IGuidBackedType<TSelf>.From(System.Guid value) -> TSelf
+Incursa.IGuidBackedType<TSelf>.Value.get -> System.Guid
+Incursa.INumberBackedType
+Incursa.INumberBackedType<TSelf, TNumber>.From(TNumber value) -> TSelf
+Incursa.INumberBackedType<TSelf, TNumber>.Value.get -> TNumber
+Incursa.LocalDateTime
+Incursa.LocalDateTime.Add(Incursa.ElapsedDuration duration) -> Incursa.LocalDateTime
+Incursa.LocalDateTime.CompareTo(Incursa.LocalDateTime other) -> int
+Incursa.LocalDateTime.CompareTo(object? obj) -> int
+Incursa.LocalDateTime.Day.get -> int
+Incursa.LocalDateTime.Equals(Incursa.LocalDateTime other) -> bool
+Incursa.LocalDateTime.Hour.get -> int
+Incursa.LocalDateTime.LocalDateTime() -> void
+Incursa.LocalDateTime.LocalDateTime(int year, int month, int day, int hour, int minute, int second, int subsecondTicks = 0) -> void
+Incursa.LocalDateTime.LocalDateTime(System.DateTime value) -> void
+Incursa.LocalDateTime.Minute.get -> int
+Incursa.LocalDateTime.Month.get -> int
+Incursa.LocalDateTime.Second.get -> int
+Incursa.LocalDateTime.SubsecondTicks.get -> int
+Incursa.LocalDateTime.Subtract(Incursa.ElapsedDuration duration) -> Incursa.LocalDateTime
+Incursa.LocalDateTime.Subtract(Incursa.LocalDateTime other) -> Incursa.ElapsedDuration
+Incursa.LocalDateTime.Ticks.get -> long
+Incursa.LocalDateTime.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format, System.IFormatProvider? provider) -> bool
+Incursa.LocalDateTime.Value.get -> System.DateTime
+Incursa.LocalDateTime.WithOffset(System.TimeSpan offset) -> System.DateTimeOffset
+Incursa.LocalDateTime.Year.get -> int
+Incursa.LocalDateTimeJsonConverter
+Incursa.LocalDateTimeJsonConverter.LocalDateTimeJsonConverter() -> void
+Incursa.LocalTimeResolution
+Incursa.LocalTimeResolution.EarlierInstant = 1 -> Incursa.LocalTimeResolution
+Incursa.LocalTimeResolution.LaterInstant = 2 -> Incursa.LocalTimeResolution
+Incursa.LocalTimeResolution.Reject = 0 -> Incursa.LocalTimeResolution
+Incursa.LocalTimeResolution.ShiftBackward = 4 -> Incursa.LocalTimeResolution
+Incursa.LocalTimeResolution.ShiftForward = 3 -> Incursa.LocalTimeResolution
+Incursa.Maybe<T>
+Incursa.Maybe<T>.Equals(Incursa.Maybe<T> other) -> bool
+Incursa.Maybe<T>.GetValueOrDefault() -> T
+Incursa.Maybe<T>.GetValueOrDefault(T defaultValue) -> T
+Incursa.Maybe<T>.HasValue.get -> bool
+Incursa.Maybe<T>.Maybe() -> void
+Incursa.Maybe<T>.Maybe(T value) -> void
+Incursa.Maybe<T>.Maybe(T value, bool nullIsNone) -> void
+Incursa.Maybe<T>.Or(T value) -> T
+Incursa.Maybe<T>.TryGetValue(out T value) -> bool
+Incursa.Maybe<T>.Value.get -> T
+Incursa.Money
+Incursa.Money.CalculateRelativePercentageFrom(Incursa.Money denominator) -> Incursa.Percentage
+Incursa.Money.CalculateRelativePercentageTo(Incursa.Money numerator) -> Incursa.Percentage
+Incursa.Money.CompareTo(Incursa.Money other) -> int
+Incursa.Money.CompareTo(object? obj) -> int
+Incursa.Money.Currency.get -> Incursa.CurrencyCode?
+Incursa.Money.Equals(Incursa.Money other) -> bool
+Incursa.Money.FractionalDigits.get -> int
+Incursa.Money.FractionalValue.get -> long
+Incursa.Money.HasCurrency.get -> bool
+Incursa.Money.IntegerValue.get -> long
+Incursa.Money.Money() -> void
+Incursa.Money.Money(decimal value) -> void
+Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency) -> void
+Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> void
+Incursa.Money.MoneyJsonConverter
+Incursa.Money.MoneyJsonConverter.MoneyJsonConverter() -> void
+Incursa.Money.MoneyTypeConverter
+Incursa.Money.MoneyTypeConverter.MoneyTypeConverter() -> void
+Incursa.Money.Normalize() -> Incursa.Money
+Incursa.Money.RequireCurrency() -> Incursa.CurrencyCode
+Incursa.Money.ToBigDecimalExact() -> Incursa.BigDecimal
+Incursa.Money.ToDecimal() -> decimal
+Incursa.Money.Value.get -> decimal
+Incursa.MoneyExtensions
+Incursa.MonthOnly.ToDateTime(System.TimeSpan timeOfDay) -> System.DateTime
+Incursa.MonthOnly.ToDateTime(System.TimeSpan timeOfDay, System.DateTimeKind kind) -> System.DateTime
+Incursa.Percentage
+Incursa.Percentage.CompareTo(Incursa.Percentage other) -> int
+Incursa.Percentage.Equals(Incursa.Percentage other) -> bool
+Incursa.Percentage.Percentage() -> void
+Incursa.Percentage.Percentage(decimal value) -> void
+Incursa.Percentage.Percentage(double value) -> void
+Incursa.Percentage.PercentageJsonConverter
+Incursa.Percentage.PercentageJsonConverter.PercentageJsonConverter() -> void
+Incursa.Percentage.PercentageTypeConverter
+Incursa.Percentage.PercentageTypeConverter.PercentageTypeConverter() -> void
+Incursa.Percentage.ScaledValue.get -> decimal
+Incursa.Percentage.Value.get -> decimal
+Incursa.Period
+Incursa.Period.ClampDate(bool inclusive = false) -> System.DateOnly
+Incursa.Period.ClampDateTime(bool inclusive = false) -> System.DateTime
+Incursa.Period.Contains(System.DateTimeOffset date) -> bool
+Incursa.Period.Duration.get -> Incursa.Duration
+Incursa.Period.EndExclusive.get -> System.DateTimeOffset
+Incursa.Period.EndInclusive.get -> System.DateTimeOffset
+Incursa.Period.Equals(Incursa.Period other) -> bool
+Incursa.Period.Overlaps(in Incursa.Period other) -> bool
+Incursa.Period.Period() -> void
+Incursa.Period.Period(System.DateTimeOffset start, Incursa.Duration duration) -> void
+Incursa.Period.Period(System.DateTimeOffset start, System.DateTimeOffset end) -> void
+Incursa.Period.PeriodJsonConverter
+Incursa.Period.PeriodJsonConverter.PeriodJsonConverter() -> void
+Incursa.Period.StartInclusive.get -> System.DateTimeOffset
+Incursa.ShortCode
+Incursa.ShortCode.Equals(Incursa.ShortCode other) -> bool
+Incursa.ShortCode.IsEmpty.get -> bool
+Incursa.ShortCode.ShortCode() -> void
+Incursa.ShortCode.ShortCodeJsonConverter
+Incursa.ShortCode.ShortCodeJsonConverter.ShortCodeJsonConverter() -> void
+Incursa.ShortCode.ShortCodeTypeConverter
+Incursa.ShortCode.ShortCodeTypeConverter.ShortCodeTypeConverter() -> void
+override Incursa.BigDecimal.Equals(object? obj) -> bool
+override Incursa.BigDecimal.GetHashCode() -> int
+override Incursa.BigDecimalContext.Equals(object? obj) -> bool
+override Incursa.BigDecimalContext.GetHashCode() -> int
+override Incursa.BigDecimalContext.ToString() -> string!
+override Incursa.BigDecimalProfile.Equals(object? obj) -> bool
+override Incursa.BigDecimalProfile.GetHashCode() -> int
+override Incursa.BigDecimalProfile.ToString() -> string!
+override Incursa.BinaryFile.Equals(object? obj) -> bool
+override Incursa.BinaryFile.GetHashCode() -> int
+override Incursa.BinaryFile.ToString() -> string!
+override Incursa.CalendarDuration.GetHashCode() -> int
+override Incursa.CurrencyCode.CurrencyCodeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.CurrencyCode
+override Incursa.CurrencyCode.CurrencyCodeJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.CurrencyCode value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.CurrencyCode.CurrencyCodeTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Incursa.CurrencyCode.CurrencyCodeTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.CurrencyCode.CurrencyCodeTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+override Incursa.CurrencyCode.CurrencyCodeTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
+override Incursa.CurrencyCode.GetHashCode() -> int
+override Incursa.CurrencyCode.ToString() -> string!
+override Incursa.Duration.GetHashCode() -> int
+override Incursa.ElapsedDuration.GetHashCode() -> int
+override Incursa.ExactPeriod.Equals(object? obj) -> bool
+override Incursa.ExactPeriod.GetHashCode() -> int
+override Incursa.FastId.FastIdJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.FastId
+override Incursa.FastId.FastIdJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Incursa.FastId
+override Incursa.FastId.FastIdJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Incursa.FastId value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.FastId.FastIdJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Incursa.FastId value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Incursa.FastId.FastIdTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type! sourceType) -> bool
+override Incursa.FastId.FastIdTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.FastId.FastIdTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object! value) -> object?
+override Incursa.FastId.FastIdTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type! destinationType) -> object?
+override Incursa.FastId.GetHashCode() -> int
+override Incursa.FastId.ToString() -> string!
+override Incursa.LocalDateTime.GetHashCode() -> int
+override Incursa.Maybe<T>.GetHashCode() -> int
+override Incursa.Money.GetHashCode() -> int
+override Incursa.Money.MoneyTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+override Incursa.Percentage.GetHashCode() -> int
+override Incursa.Period.GetHashCode() -> int
+override Incursa.ShortCode.GetHashCode() -> int
+override Incursa.ShortCode.ShortCodeTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+static Incursa.BigDecimal.FromDecimalExact(decimal value) -> Incursa.BigDecimal
+static Incursa.BigDecimal.operator !=(Incursa.BigDecimal left, Incursa.BigDecimal right) -> bool
+static Incursa.BigDecimal.operator %(Incursa.BigDecimal left, Incursa.BigDecimal right) -> Incursa.BigDecimal
+static Incursa.BigDecimal.operator *(Incursa.BigDecimal left, Incursa.BigDecimal right) -> Incursa.BigDecimal
+static Incursa.BigDecimal.operator +(Incursa.BigDecimal left, Incursa.BigDecimal right) -> Incursa.BigDecimal
+static Incursa.BigDecimal.operator +(Incursa.BigDecimal value) -> Incursa.BigDecimal
+static Incursa.BigDecimal.operator -(Incursa.BigDecimal left, Incursa.BigDecimal right) -> Incursa.BigDecimal
+static Incursa.BigDecimal.operator -(Incursa.BigDecimal value) -> Incursa.BigDecimal
+static Incursa.BigDecimal.operator /(Incursa.BigDecimal left, Incursa.BigDecimal right) -> Incursa.BigDecimal
+static Incursa.BigDecimal.operator <(Incursa.BigDecimal left, Incursa.BigDecimal right) -> bool
+static Incursa.BigDecimal.operator <=(Incursa.BigDecimal left, Incursa.BigDecimal right) -> bool
+static Incursa.BigDecimal.operator ==(Incursa.BigDecimal left, Incursa.BigDecimal right) -> bool
+static Incursa.BigDecimal.operator >(Incursa.BigDecimal left, Incursa.BigDecimal right) -> bool
+static Incursa.BigDecimal.operator >=(Incursa.BigDecimal left, Incursa.BigDecimal right) -> bool
+static Incursa.BigDecimal.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Incursa.BigDecimal
+static Incursa.BigDecimal.TryParse(string? s, out Incursa.BigDecimal result) -> bool
+static Incursa.BigDecimal.TryParse(string? s, System.IFormatProvider? provider, out Incursa.BigDecimal result) -> bool
+static Incursa.BigDecimal.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Incursa.BigDecimal result) -> bool
+static Incursa.BigDecimalContext.operator !=(Incursa.BigDecimalContext? left, Incursa.BigDecimalContext? right) -> bool
+static Incursa.BigDecimalContext.operator ==(Incursa.BigDecimalContext? left, Incursa.BigDecimalContext? right) -> bool
+static Incursa.BigDecimalProfile.operator !=(Incursa.BigDecimalProfile? left, Incursa.BigDecimalProfile? right) -> bool
+static Incursa.BigDecimalProfile.operator ==(Incursa.BigDecimalProfile? left, Incursa.BigDecimalProfile? right) -> bool
+static Incursa.BinaryFile.operator !=(Incursa.BinaryFile? left, Incursa.BinaryFile? right) -> bool
+static Incursa.BinaryFile.operator ==(Incursa.BinaryFile? left, Incursa.BinaryFile? right) -> bool
+static Incursa.CalendarDuration.operator !=(Incursa.CalendarDuration left, Incursa.CalendarDuration right) -> bool
+static Incursa.CalendarDuration.operator ==(Incursa.CalendarDuration left, Incursa.CalendarDuration right) -> bool
+static Incursa.CalendarDuration.TryParse(string? value, out Incursa.CalendarDuration result) -> bool
+static Incursa.CurrencyCode.operator !=(Incursa.CurrencyCode left, Incursa.CurrencyCode right) -> bool
+static Incursa.CurrencyCode.operator ==(Incursa.CurrencyCode left, Incursa.CurrencyCode right) -> bool
+static Incursa.CurrencyCode.Parse(string! s) -> Incursa.CurrencyCode
+static Incursa.CurrencyCode.Parse(string! s, System.IFormatProvider? provider) -> Incursa.CurrencyCode
+static Incursa.CurrencyCode.TryParse(string? s, out Incursa.CurrencyCode result) -> bool
+static Incursa.CurrencyCode.TryParse(string? s, System.IFormatProvider? provider, out Incursa.CurrencyCode result) -> bool
+static Incursa.Duration.operator !=(Incursa.Duration left, Incursa.Duration right) -> bool
+static Incursa.Duration.operator ==(Incursa.Duration left, Incursa.Duration right) -> bool
+static Incursa.ElapsedDuration.FromTimeSpanExact(System.TimeSpan value) -> Incursa.ElapsedDuration
+static Incursa.ElapsedDuration.FromUnits(long units) -> Incursa.ElapsedDuration
+static Incursa.ElapsedDuration.operator !=(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> bool
+static Incursa.ElapsedDuration.operator +(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> Incursa.ElapsedDuration
+static Incursa.ElapsedDuration.operator +(Incursa.ElapsedDuration value) -> Incursa.ElapsedDuration
+static Incursa.ElapsedDuration.operator -(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> Incursa.ElapsedDuration
+static Incursa.ElapsedDuration.operator -(Incursa.ElapsedDuration value) -> Incursa.ElapsedDuration
+static Incursa.ElapsedDuration.operator <(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> bool
+static Incursa.ElapsedDuration.operator <=(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> bool
+static Incursa.ElapsedDuration.operator ==(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> bool
+static Incursa.ElapsedDuration.operator >(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> bool
+static Incursa.ElapsedDuration.operator >=(Incursa.ElapsedDuration left, Incursa.ElapsedDuration right) -> bool
+static Incursa.ElapsedDuration.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Incursa.ElapsedDuration
+static Incursa.ElapsedDuration.TryParse(string? s, out Incursa.ElapsedDuration result) -> bool
+static Incursa.ElapsedDuration.TryParse(string? s, System.IFormatProvider? provider, out Incursa.ElapsedDuration result) -> bool
+static Incursa.ElapsedDuration.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Incursa.ElapsedDuration result) -> bool
+static Incursa.ExactPeriod.FromElapsed(System.DateTimeOffset startInclusive, Incursa.ElapsedDuration elapsed) -> Incursa.ExactPeriod
+static Incursa.ExactPeriod.operator !=(Incursa.ExactPeriod left, Incursa.ExactPeriod right) -> bool
+static Incursa.ExactPeriod.operator ==(Incursa.ExactPeriod left, Incursa.ExactPeriod right) -> bool
+static Incursa.ExactPeriod.TryParse(string? value, out Incursa.ExactPeriod result) -> bool
+static Incursa.FastId.CrockfordBase32.Decode(string! crockfordString) -> ulong
+static Incursa.FastId.CrockfordBase32.Decode(System.ReadOnlySpan<char> crockfordString) -> ulong
+static Incursa.FastId.CrockfordBase32.DecodeToInt64(System.ReadOnlySpan<char> crockfordString) -> long
+static Incursa.FastId.CrockfordBase32.Encode(long number) -> string!
+static Incursa.FastId.CrockfordBase32.Encode(ulong number) -> string!
+static Incursa.FastId.From(long value) -> Incursa.FastId
+static Incursa.FastId.From(long? value) -> Incursa.FastId?
+static Incursa.FastId.FromGuidWithinTimestampRange(System.Guid guid, System.DateTimeOffset maxTimestamp) -> Incursa.FastId
+static Incursa.FastId.FromStringWithinTimestampRange(string! sourceString, System.DateTimeOffset maxTimestamp) -> Incursa.FastId
+static Incursa.FastId.LongBitShuffler.ShuffleBits(long value) -> long
+static Incursa.FastId.LongBitShuffler.UnshuffleBits(long shuffledValue) -> long
+static Incursa.FastId.New() -> Incursa.FastId
+static Incursa.FastId.operator !=(Incursa.FastId left, Incursa.FastId right) -> bool
+static Incursa.FastId.operator ==(Incursa.FastId left, Incursa.FastId right) -> bool
+static Incursa.FastId.Parse(string! value) -> Incursa.FastId
+static Incursa.FastId.Parse(string! value, System.IFormatProvider? provider) -> Incursa.FastId
+static Incursa.FastId.Parse(System.ReadOnlySpan<char> s) -> Incursa.FastId
+static Incursa.FastId.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Incursa.FastId
+static Incursa.FastId.TryParse(string? value) -> Incursa.FastId?
+static Incursa.FastId.TryParse(string? value, out Incursa.FastId result) -> bool
+static Incursa.FastId.TryParse(string? value, System.IFormatProvider? provider, out Incursa.FastId result) -> bool
+static Incursa.FastId.TryParse(System.ReadOnlySpan<char> value) -> Incursa.FastId?
+static Incursa.FastId.TryParse(System.ReadOnlySpan<char> value, out Incursa.FastId result) -> bool
+static Incursa.FastId.TryParse(System.ReadOnlySpan<char> value, System.IFormatProvider? provider, out Incursa.FastId result) -> bool
+static Incursa.LocalDateTime.FromTicks(long ticks) -> Incursa.LocalDateTime
+static Incursa.LocalDateTime.MaxValue.get -> Incursa.LocalDateTime
+static Incursa.LocalDateTime.MinValue.get -> Incursa.LocalDateTime
+static Incursa.LocalDateTime.operator !=(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> bool
+static Incursa.LocalDateTime.operator +(Incursa.LocalDateTime value, Incursa.ElapsedDuration duration) -> Incursa.LocalDateTime
+static Incursa.LocalDateTime.operator -(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> Incursa.ElapsedDuration
+static Incursa.LocalDateTime.operator -(Incursa.LocalDateTime value, Incursa.ElapsedDuration duration) -> Incursa.LocalDateTime
+static Incursa.LocalDateTime.operator <(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> bool
+static Incursa.LocalDateTime.operator <=(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> bool
+static Incursa.LocalDateTime.operator ==(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> bool
+static Incursa.LocalDateTime.operator >(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> bool
+static Incursa.LocalDateTime.operator >=(Incursa.LocalDateTime left, Incursa.LocalDateTime right) -> bool
+static Incursa.LocalDateTime.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Incursa.LocalDateTime
+static Incursa.LocalDateTime.TryParse(string? s, out Incursa.LocalDateTime result) -> bool
+static Incursa.LocalDateTime.TryParse(string? s, System.IFormatProvider? provider, out Incursa.LocalDateTime result) -> bool
+static Incursa.LocalDateTime.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Incursa.LocalDateTime result) -> bool
+static Incursa.Maybe<T>.implicit operator Incursa.Maybe<T>(T value) -> Incursa.Maybe<T>
+static Incursa.Maybe<T>.operator !=(Incursa.Maybe<T> left, Incursa.Maybe<T> right) -> bool
+static Incursa.Maybe<T>.operator ==(Incursa.Maybe<T> left, Incursa.Maybe<T> right) -> bool
+static Incursa.Money.CalculateRelativePercentage(Incursa.Money? numerator, Incursa.Money? denominator) -> Incursa.Percentage
+static Incursa.Money.From(decimal value) -> Incursa.Money
+static Incursa.Money.From(decimal? value) -> Incursa.Money?
+static Incursa.Money.FromExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money
+static Incursa.Money.operator !=(decimal a, Incursa.Money b) -> bool
+static Incursa.Money.operator !=(Incursa.Money a, decimal b) -> bool
+static Incursa.Money.operator !=(Incursa.Money a, int b) -> bool
+static Incursa.Money.operator !=(Incursa.Money left, Incursa.Money right) -> bool
+static Incursa.Money.operator !=(int a, Incursa.Money b) -> bool
+static Incursa.Money.operator %(Incursa.Money a, decimal b) -> Incursa.Money
+static Incursa.Money.operator %(Incursa.Money a, Incursa.Money b) -> Incursa.Money
+static Incursa.Money.operator *(decimal a, Incursa.Money b) -> Incursa.Money
+static Incursa.Money.operator *(Incursa.Money a, decimal b) -> Incursa.Money
+static Incursa.Money.operator *(Incursa.Money a, Incursa.Percentage b) -> Incursa.Money
+static Incursa.Money.operator *(Incursa.Money a, int b) -> Incursa.Money
+static Incursa.Money.operator *(Incursa.Percentage a, Incursa.Money b) -> Incursa.Money
+static Incursa.Money.operator *(int a, Incursa.Money b) -> Incursa.Money
+static Incursa.Money.operator +(decimal a, Incursa.Money b) -> Incursa.Money
+static Incursa.Money.operator +(Incursa.Money a) -> Incursa.Money
+static Incursa.Money.operator +(Incursa.Money a, decimal b) -> Incursa.Money
+static Incursa.Money.operator +(Incursa.Money a, Incursa.Money b) -> Incursa.Money
+static Incursa.Money.operator +(Incursa.Money a, int b) -> Incursa.Money
+static Incursa.Money.operator +(int a, Incursa.Money b) -> Incursa.Money
+static Incursa.Money.operator -(decimal a, Incursa.Money b) -> Incursa.Money
+static Incursa.Money.operator -(Incursa.Money a) -> Incursa.Money
+static Incursa.Money.operator -(Incursa.Money a, decimal b) -> Incursa.Money
+static Incursa.Money.operator -(Incursa.Money a, Incursa.Money b) -> Incursa.Money
+static Incursa.Money.operator -(Incursa.Money a, int b) -> Incursa.Money
+static Incursa.Money.operator -(int a, Incursa.Money b) -> Incursa.Money
+static Incursa.Money.operator /(Incursa.Money a, decimal b) -> Incursa.Money
+static Incursa.Money.operator /(Incursa.Money a, Incursa.Money b) -> decimal
+static Incursa.Money.operator /(Incursa.Money a, int b) -> Incursa.Money
+static Incursa.Money.operator <(Incursa.Money a, decimal b) -> bool
+static Incursa.Money.operator <(Incursa.Money a, Incursa.Money b) -> bool
+static Incursa.Money.operator <(Incursa.Money a, int b) -> bool
+static Incursa.Money.operator <=(Incursa.Money a, decimal b) -> bool
+static Incursa.Money.operator <=(Incursa.Money a, Incursa.Money b) -> bool
+static Incursa.Money.operator <=(Incursa.Money a, int b) -> bool
+static Incursa.Money.operator ==(decimal a, Incursa.Money b) -> bool
+static Incursa.Money.operator ==(Incursa.Money a, decimal b) -> bool
+static Incursa.Money.operator ==(Incursa.Money a, int b) -> bool
+static Incursa.Money.operator ==(Incursa.Money left, Incursa.Money right) -> bool
+static Incursa.Money.operator ==(int a, Incursa.Money b) -> bool
+static Incursa.Money.operator >(Incursa.Money a, decimal b) -> bool
+static Incursa.Money.operator >(Incursa.Money a, Incursa.Money b) -> bool
+static Incursa.Money.operator >(Incursa.Money a, int b) -> bool
+static Incursa.Money.operator >=(Incursa.Money a, decimal b) -> bool
+static Incursa.Money.operator >=(Incursa.Money a, Incursa.Money b) -> bool
+static Incursa.Money.operator >=(Incursa.Money a, int b) -> bool
+static Incursa.Money.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Incursa.Money
+static Incursa.Money.TryParse(string? s, System.IFormatProvider? provider, out Incursa.Money result) -> bool
+static Incursa.Money.TryParse(string? value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode, out Incursa.Money result) -> bool
+static Incursa.Money.TryParse(string? value, Incursa.CurrencyCode currency, out Incursa.Money result) -> bool
+static Incursa.Money.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Incursa.Money result) -> bool
+static Incursa.Percentage.From(decimal value) -> Incursa.Percentage
+static Incursa.Percentage.From(decimal? value) -> Incursa.Percentage?
+static Incursa.Percentage.operator !=(Incursa.Percentage left, Incursa.Percentage right) -> bool
+static Incursa.Percentage.operator <(Incursa.Percentage a, decimal b) -> bool
+static Incursa.Percentage.operator <(Incursa.Percentage a, Incursa.Percentage b) -> bool
+static Incursa.Percentage.operator <(Incursa.Percentage a, int b) -> bool
+static Incursa.Percentage.operator <=(Incursa.Percentage a, decimal b) -> bool
+static Incursa.Percentage.operator <=(Incursa.Percentage a, Incursa.Percentage b) -> bool
+static Incursa.Percentage.operator <=(Incursa.Percentage a, int b) -> bool
+static Incursa.Percentage.operator ==(Incursa.Percentage left, Incursa.Percentage right) -> bool
+static Incursa.Percentage.operator >(Incursa.Percentage a, decimal b) -> bool
+static Incursa.Percentage.operator >(Incursa.Percentage a, Incursa.Percentage b) -> bool
+static Incursa.Percentage.operator >(Incursa.Percentage a, int b) -> bool
+static Incursa.Percentage.operator >=(Incursa.Percentage a, decimal b) -> bool
+static Incursa.Percentage.operator >=(Incursa.Percentage a, Incursa.Percentage b) -> bool
+static Incursa.Percentage.operator >=(Incursa.Percentage a, int b) -> bool
+static Incursa.Period.operator !=(Incursa.Period left, Incursa.Period right) -> bool
+static Incursa.Period.operator ==(Incursa.Period left, Incursa.Period right) -> bool
+static Incursa.PhoneNumber.FromE164(string! value) -> Incursa.PhoneNumber
+static Incursa.PhoneNumber.FromE164(string! value, string? regionCode) -> Incursa.PhoneNumber
+static Incursa.ShortCode.Generate(int length) -> Incursa.ShortCode
+static Incursa.ShortCode.operator !=(Incursa.ShortCode left, Incursa.ShortCode right) -> bool
+static Incursa.ShortCode.operator ==(Incursa.ShortCode left, Incursa.ShortCode right) -> bool
+static Incursa.ShortCode.TryParse(string? s, System.IFormatProvider? provider, out Incursa.ShortCode result) -> bool
+static Incursa.ShortCode.TryParse(string? value, out Incursa.ShortCode result) -> bool
+static readonly Incursa.BigDecimal.One -> Incursa.BigDecimal
+static readonly Incursa.BigDecimal.Zero -> Incursa.BigDecimal
+static readonly Incursa.CalendarDuration.Zero -> Incursa.CalendarDuration
+static readonly Incursa.ElapsedDuration.Zero -> Incursa.ElapsedDuration
+static readonly Incursa.FastId.CustomEpoch -> System.DateTimeOffset
+static readonly Incursa.FastId.Empty -> Incursa.FastId
+static readonly Incursa.Maybe<T>.None -> Incursa.Maybe<T>
+static readonly Incursa.Money.Zero -> Incursa.Money
+static readonly Incursa.Percentage.Hundred -> Incursa.Percentage
+static readonly Incursa.Percentage.Zero -> Incursa.Percentage
+static readonly Incursa.ShortCode.Empty -> Incursa.ShortCode
+~Incursa.BigDecimal.Add(Incursa.BigDecimal other, Incursa.BigDecimalContext context) -> Incursa.BigDecimal
+~Incursa.BigDecimal.BigDecimal(System.Numerics.BigInteger coefficient, int exponent, Incursa.BigDecimalProfile profile) -> void
+~Incursa.BigDecimal.DivideExact(Incursa.BigDecimal divisor, Incursa.BigDecimalContext context) -> Incursa.BigDecimal
+~Incursa.BigDecimal.DivideRounded(Incursa.BigDecimal divisor, int targetScale, Incursa.BigDecimalRoundingMode roundingMode, Incursa.BigDecimalContext context) -> Incursa.BigDecimal
+~Incursa.BigDecimal.Multiply(Incursa.BigDecimal other, Incursa.BigDecimalContext context) -> Incursa.BigDecimal
+~Incursa.BigDecimal.Quantize(int targetScale, Incursa.BigDecimalRoundingMode roundingMode, Incursa.BigDecimalContext context) -> Incursa.BigDecimal
+~Incursa.BigDecimal.Remainder(Incursa.BigDecimal divisor, Incursa.BigDecimalContext context) -> Incursa.BigDecimal
+~Incursa.BigDecimal.Subtract(Incursa.BigDecimal other, Incursa.BigDecimalContext context) -> Incursa.BigDecimal
+~Incursa.BigDecimal.ToString(string? format, System.IFormatProvider? formatProvider) -> string
+~Incursa.BigDecimalContext.BigDecimalContext(Incursa.BigDecimalProfile profile) -> void
+~Incursa.BigDecimalContext.Profile.get -> Incursa.BigDecimalProfile
+~Incursa.BigDecimalLimitException.BigDecimalLimitException(string message) -> void
+~Incursa.BigDecimalLimitException.BigDecimalLimitException(string message, System.Exception innerException) -> void
+~Incursa.BigDecimalNonTerminatingDivisionException.BigDecimalNonTerminatingDivisionException(string message) -> void
+~Incursa.BigDecimalNonTerminatingDivisionException.BigDecimalNonTerminatingDivisionException(string message, System.Exception innerException) -> void
+~Incursa.BigDecimalProfile.BigDecimalProfile(string name, int maxCoefficientDigits, int minExponent, int maxExponent, int maxInputLength, int maxWorkingDigits, int maxTemporaryAllocationBytes) -> void
+~Incursa.BigDecimalProfile.Name.get -> string
+~Incursa.BinaryFile.Base64Data.get -> string
+~Incursa.BinaryFile.BinaryFile(byte[] bytes, string fileName, string contentType) -> void
+~Incursa.BinaryFile.BinaryFile(string base64Data, string fileName, string contentType) -> void
+~Incursa.BinaryFile.BinaryFile(System.IO.Stream stream, string fileName, string contentType) -> void
+~Incursa.BinaryFile.BinaryFile(System.ReadOnlySpan<byte> bytes, string fileName, string contentType) -> void
+~Incursa.BinaryFile.ContentType.get -> string
+~Incursa.BinaryFile.FileName.get -> string
+~Incursa.BinaryFile.OpenRead() -> System.IO.Stream
+~Incursa.BinaryFile.ToArray() -> byte[]
+~Incursa.CalendarDuration.ApplyInTimeZone(Incursa.LocalDateTime start, System.TimeZoneInfo timeZone, Incursa.LocalTimeResolution resolution) -> System.DateTimeOffset
+~Incursa.Duration.Value.get -> string
+~Incursa.ElapsedDuration.ToString(string? format, System.IFormatProvider? formatProvider) -> string
+~Incursa.IBvParsable<TSelf>.Parse(string value) -> TSelf
+~Incursa.IByteBackedType<TSelf>
+~Incursa.IDecimalBackedType<TSelf>
+~Incursa.IDoubleBackedType<TSelf>
+~Incursa.IFastIdBackedType<TSelf>
+~Incursa.IFile.OpenRead() -> System.IO.Stream
+~Incursa.IGenericBackedType<TSelf>
+~Incursa.IGuidBackedType<TSelf>
+~Incursa.IInt32BackedType<TSelf>
+~Incursa.ILongBackedType<TSelf>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8, T9>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7, T8>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6, T7>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5, T6>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4, T5>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3, T4>
+~Incursa.IMultiBackedType<TSelf, T1, T2, T3>
+~Incursa.IMultiBackedType<TSelf, T1, T2>
+~Incursa.INumberBackedType<TSelf, TNumber>
+~Incursa.IShortBackedType<TSelf>
+~Incursa.IStringBackedType<TSelf>
+~Incursa.IStringBackedType<TSelf>.From(string value) -> TSelf
+~Incursa.IStringBackedType<TSelf>.Value.get -> string
+~Incursa.LocalDateTime.InTimeZone(System.TimeZoneInfo timeZone) -> System.DateTimeOffset
+~Incursa.LocalDateTime.InTimeZone(System.TimeZoneInfo timeZone, Incursa.LocalTimeResolution resolution) -> System.DateTimeOffset
+~Incursa.LocalDateTime.ToString(string? format, System.IFormatProvider? formatProvider) -> string
+~Incursa.Maybe<T>.Match<TResult>(System.Func<TResult> none, System.Func<T, TResult> some) -> TResult
+~Incursa.Maybe<T>.Select<TResult>(System.Func<T, TResult> f) -> Incursa.Maybe<TResult>
+~Incursa.Maybe<T>.SelectMany<TCollection, TResult>(System.Func<T, Incursa.Maybe<TCollection>> collectionSelector, System.Func<T, TCollection, TResult> resultSelector) -> Incursa.Maybe<TResult>
+~Incursa.Maybe<T>.SelectMany<TResult>(System.Func<T, Incursa.Maybe<TResult>> f) -> Incursa.Maybe<TResult>
+~Incursa.Money.ToAccounting(bool flipSign = false, bool includeCurrencySymbol = true) -> string
+~Incursa.Money.ToCurrency() -> string
+~Incursa.Money.ToCurrencyCodeString() -> string
+~Incursa.Money.ToNumberString() -> string
+~Incursa.Money.ToPlainNumberString() -> string
+~Incursa.Money.ToWords() -> string
+~Incursa.Percentage.CompareTo(object obj) -> int
+~Incursa.Percentage.ToString(int decimals) -> string
+~Incursa.Percentage.ToStringRaw() -> string
+~Incursa.RecurringPeriod.Expression.get -> string
+~Incursa.RecurringPeriod.RecurringPeriod(string expression) -> void
+~Incursa.ShortCode.FormattedCode.get -> string
+~Incursa.ShortCode.RawCode.get -> string
+~Incursa.ShortCode.ShortCode(string code) -> void
+~override Incursa.BigDecimal.ToString() -> string
+~override Incursa.CalendarDuration.Equals(object obj) -> bool
+~override Incursa.CalendarDuration.ToString() -> string
+~override Incursa.CalendarDurationJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.CalendarDuration
+~override Incursa.CalendarDurationJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.CalendarDuration value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.CurrencyCode.Equals(object obj) -> bool
+~override Incursa.Duration.DurationJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Duration
+~override Incursa.Duration.DurationJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.Duration value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.Duration.Equals(object obj) -> bool
+~override Incursa.Duration.ToString() -> string
+~override Incursa.ElapsedDuration.Equals(object obj) -> bool
+~override Incursa.ElapsedDuration.ToString() -> string
+~override Incursa.ElapsedDurationJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.ElapsedDuration
+~override Incursa.ElapsedDurationJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.ElapsedDuration value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.ExactPeriod.ToString() -> string
+~override Incursa.ExactPeriodJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.ExactPeriod
+~override Incursa.ExactPeriodJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.ExactPeriod value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.FastId.Equals(object obj) -> bool
+~override Incursa.LocalDateTime.Equals(object obj) -> bool
+~override Incursa.LocalDateTime.ToString() -> string
+~override Incursa.LocalDateTimeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.LocalDateTime
+~override Incursa.LocalDateTimeJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.LocalDateTime value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.Maybe<T>.Equals(object obj) -> bool
+~override Incursa.Maybe<T>.ToString() -> string
+~override Incursa.Money.Equals(object obj) -> bool
+~override Incursa.Money.MoneyJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Money
+~override Incursa.Money.MoneyJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.Money value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.Money.MoneyTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type sourceType) -> bool
+~override Incursa.Money.MoneyTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object value) -> object
+~override Incursa.Money.MoneyTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type destinationType) -> object
+~override Incursa.Money.ToString() -> string
+~override Incursa.Percentage.Equals(object obj) -> bool
+~override Incursa.Percentage.PercentageJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Percentage
+~override Incursa.Percentage.PercentageJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.Percentage value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.Percentage.PercentageTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext context, System.Type sourceType) -> bool
+~override Incursa.Percentage.PercentageTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext context, System.Type destinationType) -> bool
+~override Incursa.Percentage.PercentageTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext context, System.Globalization.CultureInfo culture, object value) -> object
+~override Incursa.Percentage.PercentageTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext context, System.Globalization.CultureInfo culture, object value, System.Type destinationType) -> object
+~override Incursa.Percentage.ToString() -> string
+~override Incursa.Period.Equals(object obj) -> bool
+~override Incursa.Period.PeriodJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Period
+~override Incursa.Period.PeriodJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Period
+~override Incursa.Period.PeriodJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.Period value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.Period.PeriodJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter writer, Incursa.Period value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.Period.ToString() -> string
+~override Incursa.ShortCode.Equals(object obj) -> bool
+~override Incursa.ShortCode.ShortCodeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.ShortCode
+~override Incursa.ShortCode.ShortCodeJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.ShortCode
+~override Incursa.ShortCode.ShortCodeJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.ShortCode value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.ShortCode.ShortCodeJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter writer, Incursa.ShortCode value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.ShortCode.ShortCodeTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type sourceType) -> bool
+~override Incursa.ShortCode.ShortCodeTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object value) -> object?
+~override Incursa.ShortCode.ShortCodeTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type destinationType) -> object?
+~override Incursa.ShortCode.ToString() -> string
+~static Incursa.BigDecimal.Parse(string s) -> Incursa.BigDecimal
+~static Incursa.BigDecimal.Parse(string s, Incursa.BigDecimalProfile profile) -> Incursa.BigDecimal
+~static Incursa.BigDecimal.Parse(string s, System.IFormatProvider? provider) -> Incursa.BigDecimal
+~static Incursa.BigDecimal.Parse(System.ReadOnlySpan<char> s, Incursa.BigDecimalProfile profile) -> Incursa.BigDecimal
+~static Incursa.BigDecimal.TryParse(string? s, Incursa.BigDecimalProfile profile, out Incursa.BigDecimal result) -> bool
+~static Incursa.BigDecimal.TryParse(System.ReadOnlySpan<char> s, Incursa.BigDecimalProfile profile, out Incursa.BigDecimal result) -> bool
+~static Incursa.BigDecimalContext.Decimal38.get -> Incursa.BigDecimalContext
+~static Incursa.BigDecimalContext.Decimal76.get -> Incursa.BigDecimalContext
+~static Incursa.BigDecimalContext.Default.get -> Incursa.BigDecimalContext
+~static Incursa.BigDecimalProfile.Decimal38.get -> Incursa.BigDecimalProfile
+~static Incursa.BigDecimalProfile.Decimal76.get -> Incursa.BigDecimalProfile
+~static Incursa.BigDecimalProfile.VariableSafe.get -> Incursa.BigDecimalProfile
+~static Incursa.BinaryFile.FromBase64(string base64) -> Incursa.BinaryFile
+~static Incursa.BinaryFile.FromBase64(string base64, string fileName) -> Incursa.BinaryFile
+~static Incursa.BinaryFile.FromBase64(string base64, string fileName, string contentType) -> Incursa.BinaryFile
+~static Incursa.BinaryFile.FromFileInfo(System.IO.FileInfo fileInfo) -> Incursa.BinaryFile
+~static Incursa.BinaryFile.FromPath(string path) -> Incursa.BinaryFile
+~static Incursa.CalendarDuration.Parse(string value) -> Incursa.CalendarDuration
+~static Incursa.Duration.From(string value) -> Incursa.Duration
+~static Incursa.Duration.Parse(string value) -> Incursa.Duration
+~static Incursa.Duration.TryParse(string value) -> Incursa.Duration?
+~static Incursa.Duration.TryParse(string value, out Incursa.Duration id) -> bool
+~static Incursa.ElapsedDuration.Parse(string s) -> Incursa.ElapsedDuration
+~static Incursa.ElapsedDuration.Parse(string s, System.IFormatProvider? provider) -> Incursa.ElapsedDuration
+~static Incursa.ExactPeriod.FromCalendarDuration(Incursa.LocalDateTime start, Incursa.CalendarDuration duration, System.TimeZoneInfo timeZone, Incursa.LocalTimeResolution resolution) -> Incursa.ExactPeriod
+~static Incursa.ExactPeriod.Parse(string value) -> Incursa.ExactPeriod
+~static Incursa.LocalDateTime.Parse(string s) -> Incursa.LocalDateTime
+~static Incursa.LocalDateTime.Parse(string s, System.IFormatProvider? provider) -> Incursa.LocalDateTime
+~static Incursa.Maybe<T>.implicit operator Incursa.Maybe<object>(Incursa.Maybe<T> value) -> Incursa.Maybe<object>
+~static Incursa.Maybe<T>.implicit operator Incursa.Maybe<object>(Incursa.Maybe<T>? value) -> Incursa.Maybe<object>
+~static Incursa.Money.Parse(string s, System.IFormatProvider? provider) -> Incursa.Money
+~static Incursa.Money.Parse(string value) -> Incursa.Money
+~static Incursa.Money.Parse(string value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money
+~static Incursa.Money.TryParse(string value) -> Incursa.Money?
+~static Incursa.Money.TryParse(string value, out Incursa.Money id) -> bool
+~static Incursa.MoneyExtensions.Sum(this System.Collections.Generic.IEnumerable<Incursa.Money> source) -> Incursa.Money
+~static Incursa.MoneyExtensions.Sum(this System.Collections.Generic.IEnumerable<Incursa.Money?> source) -> Incursa.Money
+~static Incursa.MoneyExtensions.Sum<TSource>(this System.Collections.Generic.IEnumerable<TSource> source, System.Func<TSource, Incursa.Money> selector) -> Incursa.Money
+~static Incursa.MoneyExtensions.Sum<TSource>(this System.Collections.Generic.IEnumerable<TSource> source, System.Func<TSource, Incursa.Money?> selector) -> Incursa.Money?
+~static Incursa.Percentage.Parse(string s, System.IFormatProvider provider) -> Incursa.Percentage
+~static Incursa.Percentage.Parse(string value) -> Incursa.Percentage
+~static Incursa.Percentage.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider provider) -> Incursa.Percentage
+~static Incursa.Percentage.ParseScaled(string value) -> Incursa.Percentage
+~static Incursa.Percentage.TryParse(string s, System.IFormatProvider provider, out Incursa.Percentage result) -> bool
+~static Incursa.Percentage.TryParse(string value) -> Incursa.Percentage?
+~static Incursa.Percentage.TryParse(string value, out Incursa.Percentage id) -> bool
+~static Incursa.Percentage.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider provider, out Incursa.Percentage result) -> bool
+~static Incursa.Percentage.TryParseScaled(string value) -> Incursa.Percentage?
+~static Incursa.Percentage.TryParseScaled(string value, out Incursa.Percentage id) -> bool
+~static Incursa.Period.Parse(string value) -> Incursa.Period
+~static Incursa.Period.TryParse(string value) -> Incursa.Period?
+~static Incursa.Period.TryParse(string value, out Incursa.Period result) -> bool
+~static Incursa.ShortCode.Parse(string s, System.IFormatProvider? provider) -> Incursa.ShortCode
+~static Incursa.ShortCode.Parse(string value) -> Incursa.ShortCode
+~static readonly Incursa.Money.MoneyAccountingFormatInfo -> System.Globalization.NumberFormatInfo
+~static readonly Incursa.Money.MoneyFormatInfo -> System.Globalization.NumberFormatInfo
+~static readonly Incursa.Money.MoneyNumericFormatInfo -> System.Globalization.NumberFormatInfo

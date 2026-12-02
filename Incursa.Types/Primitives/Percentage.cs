@@ -26,9 +26,12 @@ namespace Incursa;
 [TypeConverter(typeof(PercentageTypeConverter))]
 public readonly record struct Percentage
         : IComparable,
-          IComparable<Percentage>,
+          IComparable<Percentage>
+#if NET8_0_OR_GREATER
+          ,
           ISpanParsable<Percentage>,
           IDecimalBackedType<Percentage>
+#endif
 {
     private readonly decimal rawValue;
 
@@ -185,12 +188,12 @@ public readonly record struct Percentage
 
     public static Percentage? TryParse(string value)
     {
-        return decimal.TryParse(value, CultureInfo.InvariantCulture, out var result) ? new Percentage(result) : null;
+        return decimal.TryParse(value, NumberStyles.Number, CultureInfo.InvariantCulture, out var result) ? new Percentage(result) : null;
     }
 
     public static bool TryParse(string value, out Percentage id)
     {
-        if (decimal.TryParse(value, CultureInfo.InvariantCulture, out var result))
+        if (decimal.TryParse(value, NumberStyles.Number, CultureInfo.InvariantCulture, out var result))
         {
             id = new Percentage(result);
             return true;
@@ -221,11 +224,11 @@ public readonly record struct Percentage
 
     public static Percentage ParseScaled(string value) => new(decimal.Parse(value, NumberStyles.Number, CultureInfo.InvariantCulture) / 100);
 
-    public static Percentage Parse(ReadOnlySpan<char> s, IFormatProvider provider) => new(decimal.Parse(s, NumberStyles.Number, provider ?? CultureInfo.InvariantCulture));
+    public static Percentage Parse(ReadOnlySpan<char> s, IFormatProvider provider) => new(decimal.Parse(s.ToString(), NumberStyles.Number, provider ?? CultureInfo.InvariantCulture));
 
     public static bool TryParse(ReadOnlySpan<char> s, IFormatProvider provider, [MaybeNullWhen(false)] out Percentage result)
     {
-        if (decimal.TryParse(s, NumberStyles.Number, provider ?? CultureInfo.InvariantCulture, out var value))
+        if (decimal.TryParse(s.ToString(), NumberStyles.Number, provider ?? CultureInfo.InvariantCulture, out var value))
         {
             result = new Percentage(value);
             return true;

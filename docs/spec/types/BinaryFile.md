@@ -3,14 +3,13 @@ workbench:
   type: doc
   workItems: []
   codeRefs: []
-  pathHistory:
-    - "C:/docs/spec/types/BvFile.md"
-  path: /docs/spec/types/BvFile.md
+  pathHistory: []
+  path: /docs/spec/types/BinaryFile.md
 ---
 
-# BvFile Behavioral Specification
+# BinaryFile Behavioral Specification
 
-- Type: `BvFile`
+- Type: `BinaryFile`
 - Namespace: `Incursa`
 - Status: `Approved`
 - Last Updated: `2026-02-19`
@@ -43,7 +42,7 @@ Represents binary file content with optional file name and content type metadata
 - Factory methods delegate to constructors with validated inputs.
 
 ### Parse/TryParse
-- Not applicable: `BvFile` does not expose `Parse`/`TryParse`.
+- Not applicable: `BinaryFile` does not expose `Parse`/`TryParse`.
 
 ### Formatting/ToString
 - Not applicable: no dedicated formatting API.
@@ -60,8 +59,8 @@ Represents binary file content with optional file name and content type metadata
 
 ## Test Requirements
 - Required scenario IDs for traceability:
-  - BVFILE-CONSTRUCT-001
-  - BVFILE-PARSE-001
-  - BVFILE-TRYPARSE-001
-  - BVFILE-FORMAT-001
-  - BVFILE-CONVERT-001
+  - BINARYFILE-CONSTRUCT-001
+  - BINARYFILE-PARSE-001
+  - BINARYFILE-TRYPARSE-001
+  - BINARYFILE-FORMAT-001
+  - BINARYFILE-CONVERT-001

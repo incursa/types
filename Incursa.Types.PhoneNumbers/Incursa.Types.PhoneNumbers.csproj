@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;netstandard2.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Incursa</RootNamespace>
+    <PackageId>Incursa.Types.PhoneNumbers</PackageId>
+    <Description>Optional libphonenumber backed parsing and validation for Incursa.Types.PhoneNumber.</Description>
+    <PackageProjectUrl>https://github.com/incursa/types</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/incursa/types</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <Authors>Incursa</Authors>
+    <Company>Incursa</Company>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Incursa.Types\Incursa.Types.csproj" />
+    <PackageReference Include="libphonenumber-csharp" Version="9.0.21" />
+    <PackageReference Update="Microsoft.CodeAnalysis.AnalyzerUtilities" Version="3.3.4" />
+  </ItemGroup>
+</Project>
