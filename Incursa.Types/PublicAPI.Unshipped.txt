@@ -1,1 +1,117 @@
 #nullable enable
+*REMOVED*~override Incursa.Money.Equals(object obj) -> bool
+const Incursa.BigMoney.MaximumSupportedScale = 4 -> int
+const Incursa.Money.MaximumSupportedScale = 4 -> int
+const Incursa.Money128.MaximumSupportedScale = 4 -> int
+Incursa.BigMoney
+Incursa.BigMoney.BigMoney() -> void
+Incursa.BigMoney.BigMoneyJsonConverter
+Incursa.BigMoney.BigMoneyJsonConverter.BigMoneyJsonConverter() -> void
+Incursa.BigMoney.CompareTo(Incursa.BigMoney other) -> int
+Incursa.BigMoney.CompareTo(object? obj) -> int
+Incursa.BigMoney.Currency.get -> Incursa.CurrencyCode
+Incursa.BigMoney.DivideAndFinalize(Incursa.BigDecimal divisor, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigMoney
+Incursa.BigMoney.Equals(Incursa.BigMoney other) -> bool
+Incursa.BigMoney.IsValid.get -> bool
+Incursa.BigMoney.MinorUnits.get -> System.Numerics.BigInteger
+Incursa.BigMoney.MultiplyAndFinalize(Incursa.BigDecimal multiplier, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigMoney
+Incursa.BigMoney.Scale.get -> int
+Incursa.BigMoney.ToBigDecimalExact() -> Incursa.BigDecimal
+Incursa.BigMoney.ToDecimalExact() -> decimal
+Incursa.Money.Currency.get -> Incursa.CurrencyCode
+Incursa.Money.DivideAndFinalize(Incursa.BigDecimal divisor, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money
+Incursa.Money.IsValid.get -> bool
+Incursa.Money.MinorUnits.get -> long
+Incursa.Money.MultiplyAndFinalize(Incursa.BigDecimal multiplier, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money
+Incursa.Money.Scale.get -> int
+Incursa.Money.ToDecimalExact() -> decimal
+Incursa.Money128
+Incursa.Money128.CompareTo(Incursa.Money128 other) -> int
+Incursa.Money128.CompareTo(object? obj) -> int
+Incursa.Money128.Currency.get -> Incursa.CurrencyCode
+Incursa.Money128.DivideAndFinalize(Incursa.BigDecimal divisor, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money128
+Incursa.Money128.Equals(Incursa.Money128 other) -> bool
+Incursa.Money128.IsValid.get -> bool
+Incursa.Money128.MinorUnits.get -> System.Int128
+Incursa.Money128.Money128() -> void
+Incursa.Money128.Money128JsonConverter
+Incursa.Money128.Money128JsonConverter.Money128JsonConverter() -> void
+Incursa.Money128.MultiplyAndFinalize(Incursa.BigDecimal multiplier, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money128
+Incursa.Money128.Scale.get -> int
+Incursa.Money128.ToBigDecimalExact() -> Incursa.BigDecimal
+Incursa.Money128.ToDecimalExact() -> decimal
+override Incursa.BigMoney.Equals(object? obj) -> bool
+override Incursa.BigMoney.GetHashCode() -> int
+override Incursa.Money.Equals(object? obj) -> bool
+override Incursa.Money128.Equals(object? obj) -> bool
+override Incursa.Money128.GetHashCode() -> int
+static Incursa.BigMoney.explicit operator Incursa.Money(Incursa.BigMoney value) -> Incursa.Money
+static Incursa.BigMoney.explicit operator Incursa.Money128(Incursa.BigMoney value) -> Incursa.Money128
+static Incursa.BigMoney.FromBigDecimal(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigMoney
+static Incursa.BigMoney.FromBigDecimalExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency) -> Incursa.BigMoney
+static Incursa.BigMoney.FromDecimal(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigMoney
+static Incursa.BigMoney.FromDecimalExact(decimal value, Incursa.CurrencyCode currency) -> Incursa.BigMoney
+static Incursa.BigMoney.FromMinorUnits(System.Numerics.BigInteger minorUnits, Incursa.CurrencyCode currency) -> Incursa.BigMoney
+static Incursa.BigMoney.operator !=(Incursa.BigMoney left, Incursa.BigMoney right) -> bool
+static Incursa.BigMoney.operator +(Incursa.BigMoney left, Incursa.BigMoney right) -> Incursa.BigMoney
+static Incursa.BigMoney.operator +(Incursa.BigMoney value) -> Incursa.BigMoney
+static Incursa.BigMoney.operator -(Incursa.BigMoney left, Incursa.BigMoney right) -> Incursa.BigMoney
+static Incursa.BigMoney.operator -(Incursa.BigMoney value) -> Incursa.BigMoney
+static Incursa.BigMoney.operator <(Incursa.BigMoney left, Incursa.BigMoney right) -> bool
+static Incursa.BigMoney.operator <=(Incursa.BigMoney left, Incursa.BigMoney right) -> bool
+static Incursa.BigMoney.operator ==(Incursa.BigMoney left, Incursa.BigMoney right) -> bool
+static Incursa.BigMoney.operator >(Incursa.BigMoney left, Incursa.BigMoney right) -> bool
+static Incursa.BigMoney.operator >=(Incursa.BigMoney left, Incursa.BigMoney right) -> bool
+static Incursa.BigMoney.TryParseCanonical(string? text, out Incursa.BigMoney result) -> bool
+static Incursa.Money.FromBigDecimal(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money
+static Incursa.Money.FromBigDecimalExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency) -> Incursa.Money
+static Incursa.Money.FromDecimal(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money
+static Incursa.Money.FromDecimalExact(decimal value, Incursa.CurrencyCode currency) -> Incursa.Money
+static Incursa.Money.FromMinorUnits(long minorUnits, Incursa.CurrencyCode currency) -> Incursa.Money
+static Incursa.Money.implicit operator Incursa.BigMoney(Incursa.Money value) -> Incursa.BigMoney
+static Incursa.Money.implicit operator Incursa.Money128(Incursa.Money value) -> Incursa.Money128
+static Incursa.Money.operator +(Incursa.Money left, Incursa.Money right) -> Incursa.Money
+static Incursa.Money.operator +(Incursa.Money value) -> Incursa.Money
+static Incursa.Money.operator -(Incursa.Money left, Incursa.Money right) -> Incursa.Money
+static Incursa.Money.operator -(Incursa.Money value) -> Incursa.Money
+static Incursa.Money.operator <(Incursa.Money left, Incursa.Money right) -> bool
+static Incursa.Money.operator <=(Incursa.Money left, Incursa.Money right) -> bool
+static Incursa.Money.operator >(Incursa.Money left, Incursa.Money right) -> bool
+static Incursa.Money.operator >=(Incursa.Money left, Incursa.Money right) -> bool
+static Incursa.Money.TryParseCanonical(string? text, out Incursa.Money result) -> bool
+static Incursa.Money128.explicit operator Incursa.Money(Incursa.Money128 value) -> Incursa.Money
+static Incursa.Money128.FromBigDecimal(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money128
+static Incursa.Money128.FromBigDecimalExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency) -> Incursa.Money128
+static Incursa.Money128.FromDecimal(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money128
+static Incursa.Money128.FromDecimalExact(decimal value, Incursa.CurrencyCode currency) -> Incursa.Money128
+static Incursa.Money128.FromMinorUnits(System.Int128 minorUnits, Incursa.CurrencyCode currency) -> Incursa.Money128
+static Incursa.Money128.implicit operator Incursa.BigMoney(Incursa.Money128 value) -> Incursa.BigMoney
+static Incursa.Money128.operator !=(Incursa.Money128 left, Incursa.Money128 right) -> bool
+static Incursa.Money128.operator +(Incursa.Money128 left, Incursa.Money128 right) -> Incursa.Money128
+static Incursa.Money128.operator +(Incursa.Money128 value) -> Incursa.Money128
+static Incursa.Money128.operator -(Incursa.Money128 left, Incursa.Money128 right) -> Incursa.Money128
+static Incursa.Money128.operator -(Incursa.Money128 value) -> Incursa.Money128
+static Incursa.Money128.operator <(Incursa.Money128 left, Incursa.Money128 right) -> bool
+static Incursa.Money128.operator <=(Incursa.Money128 left, Incursa.Money128 right) -> bool
+static Incursa.Money128.operator ==(Incursa.Money128 left, Incursa.Money128 right) -> bool
+static Incursa.Money128.operator >(Incursa.Money128 left, Incursa.Money128 right) -> bool
+static Incursa.Money128.operator >=(Incursa.Money128 left, Incursa.Money128 right) -> bool
+static Incursa.Money128.TryParseCanonical(string? text, out Incursa.Money128 result) -> bool
+~Incursa.BigMoney.ToLocalizedString(System.Globalization.CultureInfo culture) -> string
+~Incursa.Money.ToLocalizedString(System.Globalization.CultureInfo culture) -> string
+~Incursa.Money128.ToLocalizedString(System.Globalization.CultureInfo culture) -> string
+~override Incursa.BigMoney.BigMoneyJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.BigMoney
+~override Incursa.BigMoney.BigMoneyJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.BigMoney value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.BigMoney.ToString() -> string
+~override Incursa.Money128.Money128JsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Money128
+~override Incursa.Money128.Money128JsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.Money128 value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.Money128.ToString() -> string
+~static Incursa.BigMoney.ParseCanonical(string text) -> Incursa.BigMoney
+~static Incursa.BigMoney.ParseLocalized(string text, Incursa.CurrencyCode currency, System.Globalization.CultureInfo culture, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigMoney
+~static Incursa.BigMoney.Sum(System.Collections.Generic.IEnumerable<Incursa.BigMoney> values, Incursa.CurrencyCode currency) -> Incursa.BigMoney
+~static Incursa.Money.ParseCanonical(string text) -> Incursa.Money
+~static Incursa.Money.ParseLocalized(string text, Incursa.CurrencyCode currency, System.Globalization.CultureInfo culture, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money
+~static Incursa.Money.Sum(System.Collections.Generic.IEnumerable<Incursa.Money> values, Incursa.CurrencyCode currency) -> Incursa.Money
+~static Incursa.Money128.ParseCanonical(string text) -> Incursa.Money128
+~static Incursa.Money128.ParseLocalized(string text, Incursa.CurrencyCode currency, System.Globalization.CultureInfo culture, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money128
+~static Incursa.Money128.Sum(System.Collections.Generic.IEnumerable<Incursa.Money128> values, Incursa.CurrencyCode currency) -> Incursa.Money128
