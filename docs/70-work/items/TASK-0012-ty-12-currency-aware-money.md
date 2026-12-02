@@ -5,7 +5,7 @@ status: in-progress
 priority: high
 owner: platform
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-02
 tags:
   - money
   - currency
@@ -31,19 +31,19 @@ ClickUp coordination: [TY-12](https://app.clickup.com/t/1k5t0e20jd7) and
 
 ## Summary
 
-Prepare a reviewable evolution of the existing `Money` value so an explicit
-`CurrencyCode` selects the applicable minor-unit precision. Preserve every
-legacy currency-less behavior and wire shape while separating exact numeric
-intermediates from finalized monetary values. This work is a bounded proving
-candidate; it does not approve a value-type layout change, publish packages,
-or authorize downstream removal of `MonetaryAmount`.
+Prepare a reviewable three-tier finalized money family. `Money` uses an
+`Int64` minor-unit count, `Money128` uses `Int128` on modern .NET targets, and
+`BigMoney` uses `BigInteger`. Every valid value has an explicit
+`CurrencyCode`; exact numeric intermediates remain separate from finalized
+money. Package publication and downstream migration remain separate work.
 
 ## Acceptance criteria
 
-- [ ] Preserve the approved legacy `Money` contract and requirement IDs.
+- [ ] Treat the currency-less decimal Money contract as an explicit breaking
+  migration rather than silently assigning a currency.
 - [ ] Demonstrate 0, 2, 3, and 4 fractional-digit currencies and explicit
   rounding modes at a finalization boundary.
-- [ ] Reject mixed explicit currencies and legacy/explicit arithmetic.
+- [ ] Reject mixed currencies and invalid default values.
 - [ ] Treat missing source currency as unresolved, never implicit USD, and
   prove that legacy two-decimal Money is not an unrounded holding value.
 - [ ] Prove exact currency-aware text/JSON parsing and keep exchange conversion
@@ -55,8 +55,11 @@ or authorize downstream removal of `MonetaryAmount`.
   sizes rather than assuming packing.
 - [ ] Bound custom currencies until a deterministic, versioned, cross-process
   identity contract is reviewed.
+- [ ] Provide implicit lossless widening and explicit checked narrowing among
+  `Money`, `Money128`, and `BigMoney`.
+- [ ] Measure fixed layouts plus inline and array-backed `BigInteger` behavior.
 - [ ] Prove source, ordinary compiled-consumer, serialization, package graph,
-  and value-type layout compatibility separately.
+  and value-type layout compatibility or expected breaking behavior separately.
 - [ ] Add granular draft SpecAttest requirements and independent scenarios.
 - [ ] Coordinate a staged Financial Calculations migration without publishing
   or creating a second permanent monetary authority.

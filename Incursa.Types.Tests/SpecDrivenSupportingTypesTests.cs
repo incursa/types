@@ -176,24 +176,31 @@ public class SpecDrivenSupportingTypesTests
     }
 
     [Fact]
-    public void MoneyExtensions_Sum_WorksForEnumerableAndSelector()
+    public void Money_Sum_WorksForEnumerableAndProjection()
     {
-        var values = new[] { new Money(1.11m), new Money(2.22m), new Money(3.33m) };
-        var selectorSum = values.Sum(v => v);
-        var directSum = values.Sum();
+        CurrencyCode usd = CurrencyCode.Parse("USD");
+        var values = new[]
+        {
+            Money.FromDecimalExact(1.11m, usd),
+            Money.FromDecimalExact(2.22m, usd),
+            Money.FromDecimalExact(3.33m, usd),
+        };
+        Money selectorSum = Money.Sum(values.Select(v => v), usd);
+        Money directSum = Money.Sum(values, usd);
 
-        Assert.Equal(new Money(6.66m), selectorSum);
-        Assert.Equal(new Money(6.66m), directSum);
+        Assert.Equal(Money.FromDecimalExact(6.66m, usd), selectorSum);
+        Assert.Equal(Money.FromDecimalExact(6.66m, usd), directSum);
     }
 
     [Fact]
-    public void MoneyExtensions_Sum_NullableSource_UsesZeroForNulls()
+    public void Money_Sum_NullableSource_UsesDefinedValues()
     {
-        Money?[] values = [new Money(1.10m), null, new Money(2.20m)];
+        CurrencyCode usd = CurrencyCode.Parse("USD");
+        Money?[] values = [Money.FromDecimalExact(1.10m, usd), null, Money.FromDecimalExact(2.20m, usd)];
 
-        var sum = values.Sum();
+        Money sum = Money.Sum(values.Where(v => v.HasValue).Select(v => v!.Value), usd);
 
-        Assert.Equal(new Money(3.30m), sum);
+        Assert.Equal(Money.FromDecimalExact(3.30m, usd), sum);
     }
 
     [Fact]

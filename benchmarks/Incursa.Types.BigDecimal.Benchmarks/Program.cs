@@ -13,6 +13,7 @@
 // limitations under the License.
 
 using System.Diagnostics;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using Incursa;
 
@@ -20,19 +21,25 @@ const int Iterations = 200_000;
 Console.WriteLine(
     $"CurrencyCode size {Unsafe.SizeOf<CurrencyCode>()} bytes; " +
     $"Money size {Unsafe.SizeOf<Money>()} bytes; " +
-    $"MinorUnitMoney size {Unsafe.SizeOf<MinorUnitMoney>()} bytes");
+    $"Money128 size {Unsafe.SizeOf<Money128>()} bytes; " +
+    $"BigMoney size {Unsafe.SizeOf<BigMoney>()} bytes");
 BigDecimal left = BigDecimal.Parse("12345678901234567890.125");
 BigDecimal right = BigDecimal.Parse("2500.25");
 BigDecimal terminatingDivisor = BigDecimal.Parse("125");
 BigDecimal multiplier = BigDecimal.Parse("1.075");
 BigDecimal divisor = BigDecimal.Parse("3");
 CurrencyCode usd = CurrencyCode.Parse("USD");
-Money moneyLeft = new(1234.56m, usd);
-Money moneyRight = new(78.90m, usd);
-MinorUnitMoney compactLeft = MinorUnitMoney.FromMinorUnits(123456, usd);
-MinorUnitMoney compactRight = MinorUnitMoney.FromMinorUnits(7890, usd);
+Money moneyLeft = Money.FromMinorUnits(123456, usd);
+Money moneyRight = Money.FromMinorUnits(7890, usd);
+Money128 wideLeft = moneyLeft;
+Money128 wideRight = moneyRight;
+BigMoney bigLeft = moneyLeft;
+BigMoney bigRight = moneyRight;
+BigMoney bigArrayLeft = BigMoney.FromMinorUnits((BigInteger)long.MaxValue * 10, usd);
+BigMoney bigArrayRight = BigMoney.FromMinorUnits((BigInteger)long.MaxValue * 2, usd);
 Money[] moneyValues = Enumerable.Repeat(moneyLeft, 16).ToArray();
-MinorUnitMoney[] compactValues = Enumerable.Repeat(compactLeft, 16).ToArray();
+Money128[] wideValues = Enumerable.Repeat(wideLeft, 16).ToArray();
+BigMoney[] bigValues = Enumerable.Repeat(bigLeft, 16).ToArray();
 object? sink = null;
 
 Measure("bigdecimal-parse", () => sink = BigDecimal.Parse("12345678901234567890.125"));
@@ -49,35 +56,39 @@ Measure("bigdecimal-quantize", () => sink = left.Quantize(2, BigDecimalRoundingM
 Measure("bigdecimal-property", () => sink = (left.Coefficient, left.Exponent));
 
 Console.WriteLine();
-Measure("money-construct", () => sink = new Money(1234.567m, usd));
-Measure(
-    "compact-construct",
-    () => sink = MinorUnitMoney.FromDecimal(
-        1234.567m,
-        usd,
-        BigDecimalRoundingMode.ToNearestTiesToEven));
-Measure("money-parse", () => sink = Money.Parse("1234.56", usd));
-Measure("compact-parse", () => sink = MinorUnitMoney.ParseCanonical("USD 1234.56"));
-Measure("money-format", () => sink = moneyLeft.ToCurrencyCodeString());
-Measure("compact-format", () => sink = compactLeft.ToString());
+Measure("money-construct", () => sink = Money.FromDecimal(1234.567m, usd, BigDecimalRoundingMode.ToNearestTiesToEven));
+Measure("money128-construct", () => sink = Money128.FromDecimal(1234.567m, usd, BigDecimalRoundingMode.ToNearestTiesToEven));
+Measure("big-small-final", () => sink = BigMoney.FromDecimal(1234.567m, usd, BigDecimalRoundingMode.ToNearestTiesToEven));
+Measure("big-small-units", () => sink = BigMoney.FromMinorUnits(123456, usd));
+Measure("big-array-units", () => sink = BigMoney.FromMinorUnits((BigInteger)long.MaxValue * 10, usd));
+Measure("money-parse", () => sink = Money.ParseCanonical("USD 1234.56"));
+Measure("money128-parse", () => sink = Money128.ParseCanonical("USD 1234.56"));
+Measure("big-parse", () => sink = BigMoney.ParseCanonical("USD 1234.56"));
+Measure("money-format", () => sink = moneyLeft.ToString());
+Measure("money128-format", () => sink = wideLeft.ToString());
+Measure("big-format", () => sink = bigLeft.ToString());
 Measure("money-add", () => sink = moneyLeft + moneyRight);
-Measure("compact-add", () => sink = compactLeft + compactRight);
+Measure("money128-add", () => sink = wideLeft + wideRight);
+Measure("big-small-add", () => sink = bigLeft + bigRight);
+Measure("big-array-add", () => sink = bigArrayLeft + bigArrayRight);
 Measure("money-compare", () => sink = moneyLeft.CompareTo(moneyRight));
-Measure("compact-compare", () => sink = compactLeft.CompareTo(compactRight));
+Measure("money128-compare", () => sink = wideLeft.CompareTo(wideRight));
+Measure("big-compare", () => sink = bigLeft.CompareTo(bigRight));
 Measure("money-hash", () => sink = moneyLeft.GetHashCode());
-Measure("compact-hash", () => sink = compactLeft.GetHashCode());
-Measure("money-aggregate", () => sink = moneyValues.Sum());
-Measure("compact-aggregate", () => sink = MinorUnitMoney.Sum(compactValues, usd));
-Measure("money-multiply", () => sink = moneyLeft * 1.075m);
-Measure(
-    "compact-multiply",
-    () => sink = compactLeft.MultiplyAndFinalize(multiplier, BigDecimalRoundingMode.ToNearestTiesToEven));
-Measure("money-divide", () => sink = moneyLeft / 3m);
-Measure(
-    "compact-divide",
-    () => sink = compactLeft.DivideAndFinalize(divisor, BigDecimalRoundingMode.ToNearestTiesToEven));
-Measure("money-property", () => sink = (moneyLeft.Value, moneyLeft.Currency));
-Measure("compact-property", () => sink = (compactLeft.MinorUnits, compactLeft.Currency));
+Measure("money128-hash", () => sink = wideLeft.GetHashCode());
+Measure("big-hash", () => sink = bigLeft.GetHashCode());
+Measure("money-aggregate", () => sink = Money.Sum(moneyValues, usd));
+Measure("money128-aggr", () => sink = Money128.Sum(wideValues, usd));
+Measure("big-aggregate", () => sink = BigMoney.Sum(bigValues, usd));
+Measure("money-multiply", () => sink = moneyLeft.MultiplyAndFinalize(multiplier, BigDecimalRoundingMode.ToNearestTiesToEven));
+Measure("money128-mult", () => sink = wideLeft.MultiplyAndFinalize(multiplier, BigDecimalRoundingMode.ToNearestTiesToEven));
+Measure("big-multiply", () => sink = bigLeft.MultiplyAndFinalize(multiplier, BigDecimalRoundingMode.ToNearestTiesToEven));
+Measure("money-divide", () => sink = moneyLeft.DivideAndFinalize(divisor, BigDecimalRoundingMode.ToNearestTiesToEven));
+Measure("money128-divide", () => sink = wideLeft.DivideAndFinalize(divisor, BigDecimalRoundingMode.ToNearestTiesToEven));
+Measure("big-divide", () => sink = bigLeft.DivideAndFinalize(divisor, BigDecimalRoundingMode.ToNearestTiesToEven));
+Measure("money-property", () => sink = (moneyLeft.MinorUnits, moneyLeft.Currency));
+Measure("money128-prop", () => sink = (wideLeft.MinorUnits, wideLeft.Currency));
+Measure("big-property", () => sink = (bigLeft.MinorUnits, bigLeft.Currency));
 GC.KeepAlive(sink);
 
 void Measure(string name, Action operation)

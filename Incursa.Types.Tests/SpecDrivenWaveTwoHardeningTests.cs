@@ -124,25 +124,20 @@ public partial class SpecDrivenWaveTwoHardeningTests
     }
 
     [Fact]
-    public void Money_PercentageAndFormattingEdgeCases_AreDeterministic()
+    public void Money_LocalizedAndCanonicalBoundaries_AreDeterministic()
     {
-        Money.CalculateRelativePercentage(null, null).ShouldBe(Percentage.Hundred);
-        Money.CalculateRelativePercentage(new Money(10), Money.Zero).ShouldBe(Percentage.Zero);
-        Money.CalculateRelativePercentage(new Money(5), new Money(20)).Value.ShouldBe(0.25m);
+        CurrencyCode eur = CurrencyCode.Parse("EUR");
+        Money parsedFr = Money.ParseLocalized(
+            "1,23",
+            eur,
+            new CultureInfo("fr-FR"),
+            BigDecimalRoundingMode.ToNearestTiesToEven);
 
-        new Money(20).CalculateRelativePercentageFrom(Money.Zero).ShouldBe(Percentage.Zero);
-        new Money(20).CalculateRelativePercentageFrom(new Money(40)).Value.ShouldBe(0.5m);
-        Money.Zero.CalculateRelativePercentageTo(new Money(20)).ShouldBe(Percentage.Zero);
-        new Money(20).CalculateRelativePercentageTo(new Money(10)).Value.ShouldBe(0.5m);
-
-        Money.Parse("1,23", new CultureInfo("fr-FR")).Value.ShouldBe(1.23m);
-        Money.TryParse("1,23", new CultureInfo("fr-FR"), out Money parsedFr).ShouldBeTrue();
-        parsedFr.Value.ShouldBe(1.23m);
-
-        new Money(-1234.5m).ToAccounting(flipSign: true, includeCurrencySymbol: false).ShouldBe("1,234.50");
-        new Money(1234.5m).ToPlainNumberString().ShouldBe("1234.50");
-
-        Should.Throw<ArgumentException>(() => new Money(1).CompareTo("x"));
+        parsedFr.MinorUnits.ShouldBe(123);
+        parsedFr.ToString().ShouldBe("EUR 1.23");
+        parsedFr.ToLocalizedString(new CultureInfo("fr-FR")).ShouldBe("1,23");
+        Money.ParseCanonical("EUR 1.23").ShouldBe(parsedFr);
+        Should.Throw<ArgumentException>(() => parsedFr.CompareTo("x"));
     }
 
     [Fact]
