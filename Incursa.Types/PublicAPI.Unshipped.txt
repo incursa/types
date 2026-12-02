@@ -1,5 +1,96 @@
 #nullable enable
-*REMOVED*~override Incursa.Money.Equals(object obj) -> bool
+*REMOVED*Incursa.Money.CalculateRelativePercentageFrom(Incursa.Money denominator) -> Incursa.Percentage
+*REMOVED*Incursa.Money.CalculateRelativePercentageTo(Incursa.Money numerator) -> Incursa.Percentage
+*REMOVED*Incursa.Money.Currency.get -> Incursa.CurrencyCode?
+*REMOVED*Incursa.Money.FractionalDigits.get -> int
+*REMOVED*Incursa.Money.FractionalValue.get -> long
+*REMOVED*Incursa.Money.HasCurrency.get -> bool
+*REMOVED*Incursa.Money.IntegerValue.get -> long
+*REMOVED*Incursa.Money.Money(decimal value) -> void
+*REMOVED*Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency) -> void
+*REMOVED*Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> void
+*REMOVED*Incursa.Money.MoneyTypeConverter
+*REMOVED*Incursa.Money.MoneyTypeConverter.MoneyTypeConverter() -> void
+*REMOVED*Incursa.Money.Normalize() -> Incursa.Money
+*REMOVED*Incursa.Money.RequireCurrency() -> Incursa.CurrencyCode
+*REMOVED*Incursa.Money.ToDecimal() -> decimal
+*REMOVED*Incursa.Money.Value.get -> decimal
+*REMOVED*Incursa.MoneyExtensions
+*REMOVED*override Incursa.Money.MoneyTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
+*REMOVED*static Incursa.Money.CalculateRelativePercentage(Incursa.Money? numerator, Incursa.Money? denominator) -> Incursa.Percentage
+*REMOVED*static Incursa.Money.From(decimal value) -> Incursa.Money
+*REMOVED*static Incursa.Money.From(decimal? value) -> Incursa.Money?
+*REMOVED*static Incursa.Money.FromExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money
+*REMOVED*static Incursa.Money.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Incursa.Money
+*REMOVED*static Incursa.Money.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Incursa.Money result) -> bool
+*REMOVED*static Incursa.Money.TryParse(string? s, System.IFormatProvider? provider, out Incursa.Money result) -> bool
+*REMOVED*static Incursa.Money.TryParse(string? value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode, out Incursa.Money result) -> bool
+*REMOVED*static Incursa.Money.TryParse(string? value, Incursa.CurrencyCode currency, out Incursa.Money result) -> bool
+*REMOVED*static Incursa.Money.operator !=(Incursa.Money a, decimal b) -> bool
+*REMOVED*static Incursa.Money.operator !=(Incursa.Money a, int b) -> bool
+*REMOVED*static Incursa.Money.operator !=(decimal a, Incursa.Money b) -> bool
+*REMOVED*static Incursa.Money.operator !=(int a, Incursa.Money b) -> bool
+*REMOVED*static Incursa.Money.operator %(Incursa.Money a, Incursa.Money b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator %(Incursa.Money a, decimal b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator *(Incursa.Money a, Incursa.Percentage b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator *(Incursa.Money a, decimal b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator *(Incursa.Money a, int b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator *(Incursa.Percentage a, Incursa.Money b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator *(decimal a, Incursa.Money b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator *(int a, Incursa.Money b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator +(Incursa.Money a) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator +(Incursa.Money a, Incursa.Money b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator +(Incursa.Money a, decimal b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator +(Incursa.Money a, int b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator +(decimal a, Incursa.Money b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator +(int a, Incursa.Money b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator -(Incursa.Money a) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator -(Incursa.Money a, Incursa.Money b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator -(Incursa.Money a, decimal b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator -(Incursa.Money a, int b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator -(decimal a, Incursa.Money b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator -(int a, Incursa.Money b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator /(Incursa.Money a, Incursa.Money b) -> decimal
+*REMOVED*static Incursa.Money.operator /(Incursa.Money a, decimal b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator /(Incursa.Money a, int b) -> Incursa.Money
+*REMOVED*static Incursa.Money.operator <(Incursa.Money a, Incursa.Money b) -> bool
+*REMOVED*static Incursa.Money.operator <(Incursa.Money a, decimal b) -> bool
+*REMOVED*static Incursa.Money.operator <(Incursa.Money a, int b) -> bool
+*REMOVED*static Incursa.Money.operator <=(Incursa.Money a, Incursa.Money b) -> bool
+*REMOVED*static Incursa.Money.operator <=(Incursa.Money a, decimal b) -> bool
+*REMOVED*static Incursa.Money.operator <=(Incursa.Money a, int b) -> bool
+*REMOVED*static Incursa.Money.operator ==(Incursa.Money a, decimal b) -> bool
+*REMOVED*static Incursa.Money.operator ==(Incursa.Money a, int b) -> bool
+*REMOVED*static Incursa.Money.operator ==(decimal a, Incursa.Money b) -> bool
+*REMOVED*static Incursa.Money.operator ==(int a, Incursa.Money b) -> bool
+*REMOVED*static Incursa.Money.operator >(Incursa.Money a, Incursa.Money b) -> bool
+*REMOVED*static Incursa.Money.operator >(Incursa.Money a, decimal b) -> bool
+*REMOVED*static Incursa.Money.operator >(Incursa.Money a, int b) -> bool
+*REMOVED*static Incursa.Money.operator >=(Incursa.Money a, Incursa.Money b) -> bool
+*REMOVED*static Incursa.Money.operator >=(Incursa.Money a, decimal b) -> bool
+*REMOVED*static Incursa.Money.operator >=(Incursa.Money a, int b) -> bool
+*REMOVED*static readonly Incursa.Money.Zero -> Incursa.Money
+*REMOVED*~Incursa.Money.ToAccounting(bool flipSign = false, bool includeCurrencySymbol = true) -> string
+*REMOVED*~Incursa.Money.ToCurrency() -> string
+*REMOVED*~Incursa.Money.ToCurrencyCodeString() -> string
+*REMOVED*~Incursa.Money.ToNumberString() -> string
+*REMOVED*~Incursa.Money.ToPlainNumberString() -> string
+*REMOVED*~Incursa.Money.ToWords() -> string
+*REMOVED*~override Incursa.Money.MoneyTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type sourceType) -> bool
+*REMOVED*~override Incursa.Money.MoneyTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object value) -> object
+*REMOVED*~override Incursa.Money.MoneyTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type destinationType) -> object
+*REMOVED*~static Incursa.Money.Parse(string s, System.IFormatProvider? provider) -> Incursa.Money
+*REMOVED*~static Incursa.Money.Parse(string value) -> Incursa.Money
+*REMOVED*~static Incursa.Money.Parse(string value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money
+*REMOVED*~static Incursa.Money.TryParse(string value) -> Incursa.Money?
+*REMOVED*~static Incursa.Money.TryParse(string value, out Incursa.Money id) -> bool
+*REMOVED*~static Incursa.MoneyExtensions.Sum(this System.Collections.Generic.IEnumerable<Incursa.Money> source) -> Incursa.Money
+*REMOVED*~static Incursa.MoneyExtensions.Sum(this System.Collections.Generic.IEnumerable<Incursa.Money?> source) -> Incursa.Money
+*REMOVED*~static Incursa.MoneyExtensions.Sum<TSource>(this System.Collections.Generic.IEnumerable<TSource> source, System.Func<TSource, Incursa.Money> selector) -> Incursa.Money
+*REMOVED*~static Incursa.MoneyExtensions.Sum<TSource>(this System.Collections.Generic.IEnumerable<TSource> source, System.Func<TSource, Incursa.Money?> selector) -> Incursa.Money?
+*REMOVED*~static readonly Incursa.Money.MoneyAccountingFormatInfo -> System.Globalization.NumberFormatInfo
+*REMOVED*~static readonly Incursa.Money.MoneyFormatInfo -> System.Globalization.NumberFormatInfo
+*REMOVED*~static readonly Incursa.Money.MoneyNumericFormatInfo -> System.Globalization.NumberFormatInfo
 const Incursa.BigMoney.MaximumSupportedScale = 4 -> int
 const Incursa.Money.MaximumSupportedScale = 4 -> int
 const Incursa.Money128.MaximumSupportedScale = 4 -> int
