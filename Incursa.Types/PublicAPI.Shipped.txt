@@ -832,30 +832,13 @@ Incursa.Maybe<T>.Or(T value) -> T
 Incursa.Maybe<T>.TryGetValue(out T value) -> bool
 Incursa.Maybe<T>.Value.get -> T
 Incursa.Money
-Incursa.Money.CalculateRelativePercentageFrom(Incursa.Money denominator) -> Incursa.Percentage
-Incursa.Money.CalculateRelativePercentageTo(Incursa.Money numerator) -> Incursa.Percentage
 Incursa.Money.CompareTo(Incursa.Money other) -> int
 Incursa.Money.CompareTo(object? obj) -> int
-Incursa.Money.Currency.get -> Incursa.CurrencyCode?
 Incursa.Money.Equals(Incursa.Money other) -> bool
-Incursa.Money.FractionalDigits.get -> int
-Incursa.Money.FractionalValue.get -> long
-Incursa.Money.HasCurrency.get -> bool
-Incursa.Money.IntegerValue.get -> long
 Incursa.Money.Money() -> void
-Incursa.Money.Money(decimal value) -> void
-Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency) -> void
-Incursa.Money.Money(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> void
 Incursa.Money.MoneyJsonConverter
 Incursa.Money.MoneyJsonConverter.MoneyJsonConverter() -> void
-Incursa.Money.MoneyTypeConverter
-Incursa.Money.MoneyTypeConverter.MoneyTypeConverter() -> void
-Incursa.Money.Normalize() -> Incursa.Money
-Incursa.Money.RequireCurrency() -> Incursa.CurrencyCode
 Incursa.Money.ToBigDecimalExact() -> Incursa.BigDecimal
-Incursa.Money.ToDecimal() -> decimal
-Incursa.Money.Value.get -> decimal
-Incursa.MoneyExtensions
 Incursa.MonthOnly.ToDateTime(System.TimeSpan timeOfDay) -> System.DateTime
 Incursa.MonthOnly.ToDateTime(System.TimeSpan timeOfDay, System.DateTimeKind kind) -> System.DateTime
 Incursa.Percentage
@@ -930,7 +913,6 @@ override Incursa.FastId.ToString() -> string!
 override Incursa.LocalDateTime.GetHashCode() -> int
 override Incursa.Maybe<T>.GetHashCode() -> int
 override Incursa.Money.GetHashCode() -> int
-override Incursa.Money.MoneyTypeConverter.CanConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Type? destinationType) -> bool
 override Incursa.Percentage.GetHashCode() -> int
 override Incursa.Period.GetHashCode() -> int
 override Incursa.ShortCode.GetHashCode() -> int
@@ -1033,60 +1015,8 @@ static Incursa.LocalDateTime.TryParse(System.ReadOnlySpan<char> s, System.IForma
 static Incursa.Maybe<T>.implicit operator Incursa.Maybe<T>(T value) -> Incursa.Maybe<T>
 static Incursa.Maybe<T>.operator !=(Incursa.Maybe<T> left, Incursa.Maybe<T> right) -> bool
 static Incursa.Maybe<T>.operator ==(Incursa.Maybe<T> left, Incursa.Maybe<T> right) -> bool
-static Incursa.Money.CalculateRelativePercentage(Incursa.Money? numerator, Incursa.Money? denominator) -> Incursa.Percentage
-static Incursa.Money.From(decimal value) -> Incursa.Money
-static Incursa.Money.From(decimal? value) -> Incursa.Money?
-static Incursa.Money.FromExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money
-static Incursa.Money.operator !=(decimal a, Incursa.Money b) -> bool
-static Incursa.Money.operator !=(Incursa.Money a, decimal b) -> bool
-static Incursa.Money.operator !=(Incursa.Money a, int b) -> bool
 static Incursa.Money.operator !=(Incursa.Money left, Incursa.Money right) -> bool
-static Incursa.Money.operator !=(int a, Incursa.Money b) -> bool
-static Incursa.Money.operator %(Incursa.Money a, decimal b) -> Incursa.Money
-static Incursa.Money.operator %(Incursa.Money a, Incursa.Money b) -> Incursa.Money
-static Incursa.Money.operator *(decimal a, Incursa.Money b) -> Incursa.Money
-static Incursa.Money.operator *(Incursa.Money a, decimal b) -> Incursa.Money
-static Incursa.Money.operator *(Incursa.Money a, Incursa.Percentage b) -> Incursa.Money
-static Incursa.Money.operator *(Incursa.Money a, int b) -> Incursa.Money
-static Incursa.Money.operator *(Incursa.Percentage a, Incursa.Money b) -> Incursa.Money
-static Incursa.Money.operator *(int a, Incursa.Money b) -> Incursa.Money
-static Incursa.Money.operator +(decimal a, Incursa.Money b) -> Incursa.Money
-static Incursa.Money.operator +(Incursa.Money a) -> Incursa.Money
-static Incursa.Money.operator +(Incursa.Money a, decimal b) -> Incursa.Money
-static Incursa.Money.operator +(Incursa.Money a, Incursa.Money b) -> Incursa.Money
-static Incursa.Money.operator +(Incursa.Money a, int b) -> Incursa.Money
-static Incursa.Money.operator +(int a, Incursa.Money b) -> Incursa.Money
-static Incursa.Money.operator -(decimal a, Incursa.Money b) -> Incursa.Money
-static Incursa.Money.operator -(Incursa.Money a) -> Incursa.Money
-static Incursa.Money.operator -(Incursa.Money a, decimal b) -> Incursa.Money
-static Incursa.Money.operator -(Incursa.Money a, Incursa.Money b) -> Incursa.Money
-static Incursa.Money.operator -(Incursa.Money a, int b) -> Incursa.Money
-static Incursa.Money.operator -(int a, Incursa.Money b) -> Incursa.Money
-static Incursa.Money.operator /(Incursa.Money a, decimal b) -> Incursa.Money
-static Incursa.Money.operator /(Incursa.Money a, Incursa.Money b) -> decimal
-static Incursa.Money.operator /(Incursa.Money a, int b) -> Incursa.Money
-static Incursa.Money.operator <(Incursa.Money a, decimal b) -> bool
-static Incursa.Money.operator <(Incursa.Money a, Incursa.Money b) -> bool
-static Incursa.Money.operator <(Incursa.Money a, int b) -> bool
-static Incursa.Money.operator <=(Incursa.Money a, decimal b) -> bool
-static Incursa.Money.operator <=(Incursa.Money a, Incursa.Money b) -> bool
-static Incursa.Money.operator <=(Incursa.Money a, int b) -> bool
-static Incursa.Money.operator ==(decimal a, Incursa.Money b) -> bool
-static Incursa.Money.operator ==(Incursa.Money a, decimal b) -> bool
-static Incursa.Money.operator ==(Incursa.Money a, int b) -> bool
 static Incursa.Money.operator ==(Incursa.Money left, Incursa.Money right) -> bool
-static Incursa.Money.operator ==(int a, Incursa.Money b) -> bool
-static Incursa.Money.operator >(Incursa.Money a, decimal b) -> bool
-static Incursa.Money.operator >(Incursa.Money a, Incursa.Money b) -> bool
-static Incursa.Money.operator >(Incursa.Money a, int b) -> bool
-static Incursa.Money.operator >=(Incursa.Money a, decimal b) -> bool
-static Incursa.Money.operator >=(Incursa.Money a, Incursa.Money b) -> bool
-static Incursa.Money.operator >=(Incursa.Money a, int b) -> bool
-static Incursa.Money.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Incursa.Money
-static Incursa.Money.TryParse(string? s, System.IFormatProvider? provider, out Incursa.Money result) -> bool
-static Incursa.Money.TryParse(string? value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode, out Incursa.Money result) -> bool
-static Incursa.Money.TryParse(string? value, Incursa.CurrencyCode currency, out Incursa.Money result) -> bool
-static Incursa.Money.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Incursa.Money result) -> bool
 static Incursa.Percentage.From(decimal value) -> Incursa.Percentage
 static Incursa.Percentage.From(decimal? value) -> Incursa.Percentage?
 static Incursa.Percentage.operator !=(Incursa.Percentage left, Incursa.Percentage right) -> bool
@@ -1119,7 +1049,6 @@ static readonly Incursa.ElapsedDuration.Zero -> Incursa.ElapsedDuration
 static readonly Incursa.FastId.CustomEpoch -> System.DateTimeOffset
 static readonly Incursa.FastId.Empty -> Incursa.FastId
 static readonly Incursa.Maybe<T>.None -> Incursa.Maybe<T>
-static readonly Incursa.Money.Zero -> Incursa.Money
 static readonly Incursa.Percentage.Hundred -> Incursa.Percentage
 static readonly Incursa.Percentage.Zero -> Incursa.Percentage
 static readonly Incursa.ShortCode.Empty -> Incursa.ShortCode
@@ -1189,12 +1118,6 @@ static readonly Incursa.ShortCode.Empty -> Incursa.ShortCode
 ~Incursa.Maybe<T>.Select<TResult>(System.Func<T, TResult> f) -> Incursa.Maybe<TResult>
 ~Incursa.Maybe<T>.SelectMany<TCollection, TResult>(System.Func<T, Incursa.Maybe<TCollection>> collectionSelector, System.Func<T, TCollection, TResult> resultSelector) -> Incursa.Maybe<TResult>
 ~Incursa.Maybe<T>.SelectMany<TResult>(System.Func<T, Incursa.Maybe<TResult>> f) -> Incursa.Maybe<TResult>
-~Incursa.Money.ToAccounting(bool flipSign = false, bool includeCurrencySymbol = true) -> string
-~Incursa.Money.ToCurrency() -> string
-~Incursa.Money.ToCurrencyCodeString() -> string
-~Incursa.Money.ToNumberString() -> string
-~Incursa.Money.ToPlainNumberString() -> string
-~Incursa.Money.ToWords() -> string
 ~Incursa.Percentage.CompareTo(object obj) -> int
 ~Incursa.Percentage.ToString(int decimals) -> string
 ~Incursa.Percentage.ToStringRaw() -> string
@@ -1230,9 +1153,6 @@ static readonly Incursa.ShortCode.Empty -> Incursa.ShortCode
 ~override Incursa.Money.Equals(object obj) -> bool
 ~override Incursa.Money.MoneyJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Money
 ~override Incursa.Money.MoneyJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.Money value, System.Text.Json.JsonSerializerOptions options) -> void
-~override Incursa.Money.MoneyTypeConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Type sourceType) -> bool
-~override Incursa.Money.MoneyTypeConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object value) -> object
-~override Incursa.Money.MoneyTypeConverter.ConvertTo(System.ComponentModel.ITypeDescriptorContext? context, System.Globalization.CultureInfo? culture, object? value, System.Type destinationType) -> object
 ~override Incursa.Money.ToString() -> string
 ~override Incursa.Percentage.Equals(object obj) -> bool
 ~override Incursa.Percentage.PercentageJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Percentage
@@ -1287,15 +1207,6 @@ static readonly Incursa.ShortCode.Empty -> Incursa.ShortCode
 ~static Incursa.LocalDateTime.Parse(string s, System.IFormatProvider? provider) -> Incursa.LocalDateTime
 ~static Incursa.Maybe<T>.implicit operator Incursa.Maybe<object>(Incursa.Maybe<T> value) -> Incursa.Maybe<object>
 ~static Incursa.Maybe<T>.implicit operator Incursa.Maybe<object>(Incursa.Maybe<T>? value) -> Incursa.Maybe<object>
-~static Incursa.Money.Parse(string s, System.IFormatProvider? provider) -> Incursa.Money
-~static Incursa.Money.Parse(string value) -> Incursa.Money
-~static Incursa.Money.Parse(string value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode = Incursa.BigDecimalRoundingMode.ToNearestTiesToEven) -> Incursa.Money
-~static Incursa.Money.TryParse(string value) -> Incursa.Money?
-~static Incursa.Money.TryParse(string value, out Incursa.Money id) -> bool
-~static Incursa.MoneyExtensions.Sum(this System.Collections.Generic.IEnumerable<Incursa.Money> source) -> Incursa.Money
-~static Incursa.MoneyExtensions.Sum(this System.Collections.Generic.IEnumerable<Incursa.Money?> source) -> Incursa.Money
-~static Incursa.MoneyExtensions.Sum<TSource>(this System.Collections.Generic.IEnumerable<TSource> source, System.Func<TSource, Incursa.Money> selector) -> Incursa.Money
-~static Incursa.MoneyExtensions.Sum<TSource>(this System.Collections.Generic.IEnumerable<TSource> source, System.Func<TSource, Incursa.Money?> selector) -> Incursa.Money?
 ~static Incursa.Percentage.Parse(string s, System.IFormatProvider provider) -> Incursa.Percentage
 ~static Incursa.Percentage.Parse(string value) -> Incursa.Percentage
 ~static Incursa.Percentage.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider provider) -> Incursa.Percentage
@@ -1311,6 +1222,118 @@ static readonly Incursa.ShortCode.Empty -> Incursa.ShortCode
 ~static Incursa.Period.TryParse(string value, out Incursa.Period result) -> bool
 ~static Incursa.ShortCode.Parse(string s, System.IFormatProvider? provider) -> Incursa.ShortCode
 ~static Incursa.ShortCode.Parse(string value) -> Incursa.ShortCode
-~static readonly Incursa.Money.MoneyAccountingFormatInfo -> System.Globalization.NumberFormatInfo
-~static readonly Incursa.Money.MoneyFormatInfo -> System.Globalization.NumberFormatInfo
-~static readonly Incursa.Money.MoneyNumericFormatInfo -> System.Globalization.NumberFormatInfo
+const Incursa.BigMoney.MaximumSupportedScale = 4 -> int
+const Incursa.Money.MaximumSupportedScale = 4 -> int
+const Incursa.Money128.MaximumSupportedScale = 4 -> int
+Incursa.BigMoney
+Incursa.BigMoney.BigMoney() -> void
+Incursa.BigMoney.BigMoneyJsonConverter
+Incursa.BigMoney.BigMoneyJsonConverter.BigMoneyJsonConverter() -> void
+Incursa.BigMoney.CompareTo(Incursa.BigMoney other) -> int
+Incursa.BigMoney.CompareTo(object? obj) -> int
+Incursa.BigMoney.Currency.get -> Incursa.CurrencyCode
+Incursa.BigMoney.DivideAndFinalize(Incursa.BigDecimal divisor, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigMoney
+Incursa.BigMoney.Equals(Incursa.BigMoney other) -> bool
+Incursa.BigMoney.IsValid.get -> bool
+Incursa.BigMoney.MinorUnits.get -> System.Numerics.BigInteger
+Incursa.BigMoney.MultiplyAndFinalize(Incursa.BigDecimal multiplier, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigMoney
+Incursa.BigMoney.Scale.get -> int
+Incursa.BigMoney.ToBigDecimalExact() -> Incursa.BigDecimal
+Incursa.BigMoney.ToDecimalExact() -> decimal
+Incursa.Money.Currency.get -> Incursa.CurrencyCode
+Incursa.Money.DivideAndFinalize(Incursa.BigDecimal divisor, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money
+Incursa.Money.IsValid.get -> bool
+Incursa.Money.MinorUnits.get -> long
+Incursa.Money.MultiplyAndFinalize(Incursa.BigDecimal multiplier, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money
+Incursa.Money.Scale.get -> int
+Incursa.Money.ToDecimalExact() -> decimal
+Incursa.Money128
+Incursa.Money128.CompareTo(Incursa.Money128 other) -> int
+Incursa.Money128.CompareTo(object? obj) -> int
+Incursa.Money128.Currency.get -> Incursa.CurrencyCode
+Incursa.Money128.DivideAndFinalize(Incursa.BigDecimal divisor, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money128
+Incursa.Money128.Equals(Incursa.Money128 other) -> bool
+Incursa.Money128.IsValid.get -> bool
+Incursa.Money128.MinorUnits.get -> System.Int128
+Incursa.Money128.Money128() -> void
+Incursa.Money128.Money128JsonConverter
+Incursa.Money128.Money128JsonConverter.Money128JsonConverter() -> void
+Incursa.Money128.MultiplyAndFinalize(Incursa.BigDecimal multiplier, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money128
+Incursa.Money128.Scale.get -> int
+Incursa.Money128.ToBigDecimalExact() -> Incursa.BigDecimal
+Incursa.Money128.ToDecimalExact() -> decimal
+override Incursa.BigMoney.Equals(object? obj) -> bool
+override Incursa.BigMoney.GetHashCode() -> int
+override Incursa.Money.Equals(object? obj) -> bool
+override Incursa.Money128.Equals(object? obj) -> bool
+override Incursa.Money128.GetHashCode() -> int
+static Incursa.BigMoney.explicit operator Incursa.Money(Incursa.BigMoney value) -> Incursa.Money
+static Incursa.BigMoney.explicit operator Incursa.Money128(Incursa.BigMoney value) -> Incursa.Money128
+static Incursa.BigMoney.FromBigDecimal(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigMoney
+static Incursa.BigMoney.FromBigDecimalExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency) -> Incursa.BigMoney
+static Incursa.BigMoney.FromDecimal(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigMoney
+static Incursa.BigMoney.FromDecimalExact(decimal value, Incursa.CurrencyCode currency) -> Incursa.BigMoney
+static Incursa.BigMoney.FromMinorUnits(System.Numerics.BigInteger minorUnits, Incursa.CurrencyCode currency) -> Incursa.BigMoney
+static Incursa.BigMoney.operator !=(Incursa.BigMoney left, Incursa.BigMoney right) -> bool
+static Incursa.BigMoney.operator +(Incursa.BigMoney left, Incursa.BigMoney right) -> Incursa.BigMoney
+static Incursa.BigMoney.operator +(Incursa.BigMoney value) -> Incursa.BigMoney
+static Incursa.BigMoney.operator -(Incursa.BigMoney left, Incursa.BigMoney right) -> Incursa.BigMoney
+static Incursa.BigMoney.operator -(Incursa.BigMoney value) -> Incursa.BigMoney
+static Incursa.BigMoney.operator <(Incursa.BigMoney left, Incursa.BigMoney right) -> bool
+static Incursa.BigMoney.operator <=(Incursa.BigMoney left, Incursa.BigMoney right) -> bool
+static Incursa.BigMoney.operator ==(Incursa.BigMoney left, Incursa.BigMoney right) -> bool
+static Incursa.BigMoney.operator >(Incursa.BigMoney left, Incursa.BigMoney right) -> bool
+static Incursa.BigMoney.operator >=(Incursa.BigMoney left, Incursa.BigMoney right) -> bool
+static Incursa.BigMoney.TryParseCanonical(string? text, out Incursa.BigMoney result) -> bool
+static Incursa.Money.FromBigDecimal(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money
+static Incursa.Money.FromBigDecimalExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency) -> Incursa.Money
+static Incursa.Money.FromDecimal(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money
+static Incursa.Money.FromDecimalExact(decimal value, Incursa.CurrencyCode currency) -> Incursa.Money
+static Incursa.Money.FromMinorUnits(long minorUnits, Incursa.CurrencyCode currency) -> Incursa.Money
+static Incursa.Money.implicit operator Incursa.BigMoney(Incursa.Money value) -> Incursa.BigMoney
+static Incursa.Money.implicit operator Incursa.Money128(Incursa.Money value) -> Incursa.Money128
+static Incursa.Money.operator +(Incursa.Money left, Incursa.Money right) -> Incursa.Money
+static Incursa.Money.operator +(Incursa.Money value) -> Incursa.Money
+static Incursa.Money.operator -(Incursa.Money left, Incursa.Money right) -> Incursa.Money
+static Incursa.Money.operator -(Incursa.Money value) -> Incursa.Money
+static Incursa.Money.operator <(Incursa.Money left, Incursa.Money right) -> bool
+static Incursa.Money.operator <=(Incursa.Money left, Incursa.Money right) -> bool
+static Incursa.Money.operator >(Incursa.Money left, Incursa.Money right) -> bool
+static Incursa.Money.operator >=(Incursa.Money left, Incursa.Money right) -> bool
+static Incursa.Money.TryParseCanonical(string? text, out Incursa.Money result) -> bool
+static Incursa.Money128.explicit operator Incursa.Money(Incursa.Money128 value) -> Incursa.Money
+static Incursa.Money128.FromBigDecimal(Incursa.BigDecimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money128
+static Incursa.Money128.FromBigDecimalExact(Incursa.BigDecimal value, Incursa.CurrencyCode currency) -> Incursa.Money128
+static Incursa.Money128.FromDecimal(decimal value, Incursa.CurrencyCode currency, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money128
+static Incursa.Money128.FromDecimalExact(decimal value, Incursa.CurrencyCode currency) -> Incursa.Money128
+static Incursa.Money128.FromMinorUnits(System.Int128 minorUnits, Incursa.CurrencyCode currency) -> Incursa.Money128
+static Incursa.Money128.implicit operator Incursa.BigMoney(Incursa.Money128 value) -> Incursa.BigMoney
+static Incursa.Money128.operator !=(Incursa.Money128 left, Incursa.Money128 right) -> bool
+static Incursa.Money128.operator +(Incursa.Money128 left, Incursa.Money128 right) -> Incursa.Money128
+static Incursa.Money128.operator +(Incursa.Money128 value) -> Incursa.Money128
+static Incursa.Money128.operator -(Incursa.Money128 left, Incursa.Money128 right) -> Incursa.Money128
+static Incursa.Money128.operator -(Incursa.Money128 value) -> Incursa.Money128
+static Incursa.Money128.operator <(Incursa.Money128 left, Incursa.Money128 right) -> bool
+static Incursa.Money128.operator <=(Incursa.Money128 left, Incursa.Money128 right) -> bool
+static Incursa.Money128.operator ==(Incursa.Money128 left, Incursa.Money128 right) -> bool
+static Incursa.Money128.operator >(Incursa.Money128 left, Incursa.Money128 right) -> bool
+static Incursa.Money128.operator >=(Incursa.Money128 left, Incursa.Money128 right) -> bool
+static Incursa.Money128.TryParseCanonical(string? text, out Incursa.Money128 result) -> bool
+~Incursa.BigMoney.ToLocalizedString(System.Globalization.CultureInfo culture) -> string
+~Incursa.Money.ToLocalizedString(System.Globalization.CultureInfo culture) -> string
+~Incursa.Money128.ToLocalizedString(System.Globalization.CultureInfo culture) -> string
+~override Incursa.BigMoney.BigMoneyJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.BigMoney
+~override Incursa.BigMoney.BigMoneyJsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.BigMoney value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.BigMoney.ToString() -> string
+~override Incursa.Money128.Money128JsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options) -> Incursa.Money128
+~override Incursa.Money128.Money128JsonConverter.Write(System.Text.Json.Utf8JsonWriter writer, Incursa.Money128 value, System.Text.Json.JsonSerializerOptions options) -> void
+~override Incursa.Money128.ToString() -> string
+~static Incursa.BigMoney.ParseCanonical(string text) -> Incursa.BigMoney
+~static Incursa.BigMoney.ParseLocalized(string text, Incursa.CurrencyCode currency, System.Globalization.CultureInfo culture, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.BigMoney
+~static Incursa.BigMoney.Sum(System.Collections.Generic.IEnumerable<Incursa.BigMoney> values, Incursa.CurrencyCode currency) -> Incursa.BigMoney
+~static Incursa.Money.ParseCanonical(string text) -> Incursa.Money
+~static Incursa.Money.ParseLocalized(string text, Incursa.CurrencyCode currency, System.Globalization.CultureInfo culture, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money
+~static Incursa.Money.Sum(System.Collections.Generic.IEnumerable<Incursa.Money> values, Incursa.CurrencyCode currency) -> Incursa.Money
+~static Incursa.Money128.ParseCanonical(string text) -> Incursa.Money128
+~static Incursa.Money128.ParseLocalized(string text, Incursa.CurrencyCode currency, System.Globalization.CultureInfo culture, Incursa.BigDecimalRoundingMode roundingMode) -> Incursa.Money128
+~static Incursa.Money128.Sum(System.Collections.Generic.IEnumerable<Incursa.Money128> values, Incursa.CurrencyCode currency) -> Incursa.Money128
