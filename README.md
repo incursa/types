@@ -40,11 +40,15 @@ contracts are omitted; concrete string-based parsing methods remain available.
 ```csharp
 using Incursa;
 
-// Money and Percentage
-var subtotal = new Money(12.34m);
+// Finalized Money and Percentage
+var usd = CurrencyCode.Parse("USD");
+var subtotal = Money.FromDecimalExact(12.34m, usd);
 var taxRate = Percentage.ParseScaled("8.25");
-var total = subtotal + (subtotal * taxRate);
-Console.WriteLine(total.ToAccounting()); // $13.35
+var tax = subtotal.MultiplyAndFinalize(
+    BigDecimal.FromDecimalExact(taxRate.Value),
+    BigDecimalRoundingMode.ToNearestTiesToEven);
+var total = subtotal + tax;
+Console.WriteLine(total); // USD 13.36
 
 // Exact finite decimal identity (coefficient × 10^exponent)
 var exact = BigDecimal.Parse("12345678901234567890.0100");
@@ -114,7 +118,7 @@ Pop-Location
 ## Type catalog
 
 * **FastId** – Snowflake-like, time-sortable identifier with deterministic GUID/string conversion helpers.
-* **Money** – Banker-rounded two-decimal monetary amounts with accounting/number formatting helpers.
+* **Money family** – Currency-defined finalized minor units using `Int64` (`Money`), modern `Int128` (`Money128`), or arbitrary-precision `BigInteger` (`BigMoney`), with checked conversions and explicit rounding boundaries.
 * **Percentage** – Percentage value object that truncates to two decimal places and supports arithmetic.
 * **BigDecimal** – dependency-free exact finite decimal with bounded parsing, canonical identity, named profiles, checked exact arithmetic, explicit rounding, and exact native conversions.
 * **ElapsedDuration** – signed exact 100-nanosecond elapsed units with checked arithmetic and canonical seconds text.

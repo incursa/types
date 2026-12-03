@@ -12,6 +12,10 @@ workbench:
 
 # Currency-aware Money proposal
 
+> This proposal is retained as design history. The adopted contract is the
+> minor-unit three-type family specified in `docs/spec/types/Money.md` and
+> evaluated in `docs/30-contracts/minor-unit-money-evaluation.md`.
+
 ## Status and authority
 
 This is a draft owner-decision packet and bounded proving contract for TY-12

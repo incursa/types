@@ -126,10 +126,10 @@ public class HardeningRegressionTests
             CultureInfo.CurrentCulture = new CultureInfo("fr-FR");
             CultureInfo.CurrentUICulture = new CultureInfo("fr-FR");
 
-            string money = JsonSerializer.Serialize(new Money(12.34m));
+            string money = JsonSerializer.Serialize(Money.FromDecimalExact(12.34m, CurrencyCode.Parse("USD")));
             string percentage = JsonSerializer.Serialize(new Percentage(0.1234m));
 
-            money.ShouldBe("\"12.34\"");
+            money.ShouldBe("{\"amount\":\"12.34\",\"currency\":\"USD\"}");
             percentage.ShouldBe("\"0.1234\"");
         }
         finally

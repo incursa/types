@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Incursa.Types\Incursa.Types.csproj" />
+    <ProjectReference Include="..\Incursa.Types.Email.MimeKit\Incursa.Types.Email.MimeKit.csproj" />
     <ProjectReference Include="..\Incursa.Types.PhoneNumbers\Incursa.Types.PhoneNumbers.csproj" />
     <ProjectReference Include="..\Incursa.Types.Recurrence.Cron\Incursa.Types.Recurrence.Cron.csproj" />
   </ItemGroup>

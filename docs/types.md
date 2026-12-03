@@ -72,22 +72,29 @@ This document provides quick guidance for the most commonly used value objects. 
 * Use it to validate and preserve ACL key identity; the type does not authorize access or interpret the resource hierarchy.
 
 ## BinaryFile
-* In-memory file payload storing `BinaryData`, file name, and MIME type.
-* Factory helpers for base64 strings and filesystem paths (MIME inferred by `MimeKit`).
+* In-memory file payload storing an owned byte copy, file name, and media type.
+* Factory helpers for base64 strings and filesystem paths use a bounded owned
+  extension table with `application/octet-stream` fallback.
+* `ToArray()` returns a copy and `OpenRead()` returns a fresh read-only stream.
 
 ## Maybe<T>
 * Option type with `Match`, `Select`, and `SelectMany` helpers for LINQ-style composition.
 * `None` singleton indicates absence; `Value` throws if accessed when empty.
 
 ## Contact and identity
-* `EmailAddress`: RFC 5322 parsing via MimeKit with IDN/punycode normalization and lower-cased domains.
-* `PhoneNumber`: libphonenumber-backed parsing that emits E.164 strings and rejects ambiguous short codes; exposes region codes.
+* `EmailAddress`: bounded single-address parsing in core with IDN/punycode
+  normalization. `Incursa.Types.Email.MimeKit` provides opt-in richer mailbox
+  parsing and returns the same core value.
+* `PhoneNumber`: dependency-free E.164 values in core. The optional
+  `Incursa.Types.PhoneNumbers` package provides libphonenumber-backed regional
+  parsing and validation.
 * `EncryptedString`: strict Base64 ciphertext wrapper for encrypted payload boundaries.
 
 ## Locale and geography
 * `CountryCode`: ISO 3166-1 alpha-2/alpha-3 handling via `RegionInfo`, case-insensitive parsing, and accessible English names.
 * `CurrencyCode`: ISO 4217 catalog with numeric code and minor-unit metadata for Money rounding.
-* `TimeZoneId`: IANA/Windows identifier bridge powered by `TimeZoneConverter` for cross-platform scheduling.
+* `TimeZoneId`: platform-backed IANA/Windows identifier bridge for
+  cross-platform scheduling.
 * `Locale`: BCP-47 language tag normalization with `CultureInfo` fallback handling for private subtags.
 
 ## Networking
