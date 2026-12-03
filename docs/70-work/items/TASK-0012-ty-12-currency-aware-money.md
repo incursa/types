@@ -16,7 +16,10 @@ related:
     - /docs/spec/types/CurrencyCode.md
     - /docs/30-contracts/currency-aware-money-proposal.md
   adrs: []
-  files: []
+  files:
+    - /docs/30-contracts/minor-unit-money-evaluation.md
+    - /docs/60-tracking/minor-unit-money-evaluation-2026-12-02.md
+    - /docs/60-tracking/money-family-evidence-2026-12-02.md
   prs: []
   issues: []
   branches:
