@@ -12,30 +12,45 @@ workbench:
 - Type: `PhoneNumber`
 - Namespace: `Incursa`
 - Status: `Draft`
-- Last Updated: `2026-02-19`
+- Last Updated: `2026-12-02`
 
 ## Domain Purpose
-Represents a normalized E.164 telephone number and region metadata.
+Represents one project-canonical, E.164-shaped telephone-number value with
+optional region metadata supplied by an integration parser.
 
 ## Canonical Value Model
-- Backing representation: Parsed phone number with region metadata.
-- Canonical string representation: E.164 format (for example `+14155552671`).
-- Equality/comparison basis: Normalized E.164 value.
+- Backing representation: project-canonical `+` and ASCII-digit text with
+  optional region metadata.
+- Canonical string representation: E.164-shaped text (for example
+  `+14155552671`).
+- Equality/comparison basis: exact project-canonical text.
 
 ## Input Contract
 ### Accepted
-- Valid inputs for constructor/factory/parse APIs that can be normalized into the canonical model.
+- Core accepts a leading `+` followed by 2 through 15 ASCII digits. This bounded
+  shape check accepts values such as `+00` and `+01`; it does not validate an
+  E.164 country-code allocation or numbering plan.
+- `Incursa.Types.PhoneNumbers` accepts regional and international forms that
+  libphonenumber can parse and validate, then returns the core `PhoneNumber`.
 
 ### Rejected
-- `null`, empty, or malformed values that violate type invariants.
+- Core rejects null, empty, whitespace, missing-plus, non-digit, and out-of-range
+  length values.
+- The optional parser also rejects values that libphonenumber cannot parse or
+  does not consider possible and valid for its numbering-plan data.
 
 ## Normalization Rules
-- Normalize input to canonical representation on construction and parse paths.
+- Core preserves accepted project-canonical text and does not infer a region,
+  allocation, validity, reachability, or callability claim.
+- The optional parser normalizes accepted input to E.164 and attaches the
+  region code reported by libphonenumber.
 
 ## Public API Behavior
 ### Construction
-- `Parse` throws for invalid values.
-- Constructors/factories enforce invariants and normalize canonical form.
+- Core `Parse` and `FromE164` enforce only the bounded project shape. The
+  `FromE164` name does not add country-code or numbering-plan validation.
+- `PhoneNumberParser.Parse(value, defaultRegion)` is the opt-in regional parser;
+  it returns this same core type and does not introduce another phone value.
 
 ### Parse/TryParse
 - `TryParse` never throws and returns `false`/`null` on invalid input.
@@ -49,10 +64,22 @@ Represents a normalized E.164 telephone number and region metadata.
 - Invalid converter inputs fail fast with explicit exceptions.
 
 ## Error Contracts
-- Invalid input raises parse/format exceptions based on API contract.
+- Core null/whitespace input raises `ArgumentException`; malformed structural
+  input raises `FormatException`.
+- The optional parser raises `ArgumentException` for a missing value or default
+  region and wraps parsing failures or invalid-number results in
+  `FormatException`.
 
 ## Compatibility Notes
-- Behavior changes from previous runtime semantics require an entry in `docs/spec/compat-decisions.md`.
+- Core parsing is dependency-free and accepts only the project-canonical
+  E.164-shaped text described above; it does not prove full E.164 validity.
+  Consumers needing regional parsing, numbering-plan validity, or region
+  inference add `Incursa.Types.PhoneNumbers` and call `PhoneNumberParser.Parse`.
+- Project-canonical text equality and JSON text remain the shared wire identity
+  across the core and optional paths. Values produced by the optional parser
+  are normalized E.164 values within that broader core shape.
+- Other behavior changes from current runtime semantics require an entry in
+  `docs/spec/compat-decisions.md`.
 
 ## Test Requirements
 - Required scenario IDs for traceability:
