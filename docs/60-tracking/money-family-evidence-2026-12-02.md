@@ -1,6 +1,6 @@
 ---
 workbench:
-  type: evidence
+  type: doc
   workItems:
     - TASK-0012
   codeRefs:

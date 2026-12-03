@@ -1,11 +1,9 @@
 ---
 workbench:
-  type: evidence
+  type: doc
   workItems:
     - TASK-0012
   codeRefs:
-    - Incursa.Types/Primitives/MinorUnitMoney.cs
-    - Incursa.Types.Tests/MinorUnitMoneyTests.cs
     - benchmarks/Incursa.Types.BigDecimal.Benchmarks/Program.cs
   pathHistory: []
   path: /docs/60-tracking/minor-unit-money-evaluation-2026-12-02.md
