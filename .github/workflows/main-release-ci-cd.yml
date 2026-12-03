@@ -9,8 +9,8 @@ on:
   workflow_dispatch:
     inputs:
       package_version:
-        description: Optional explicit stable SemVer; must satisfy the calculated API bump
-        required: false
+        description: Explicit stable SemVer; must satisfy the calculated API bump
+        required: true
         type: string
 
 concurrency:
@@ -132,7 +132,7 @@ jobs:
           if-no-files-found: error
 
   publish_nuget_org:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -283,7 +283,7 @@ jobs:
           done < <(jq -c '.artifacts[]' release/release-manifest.json)
 
   tag_release:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     needs: [validate, publish_nuget_org]
     runs-on: ubuntu-latest
     permissions:
