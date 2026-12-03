@@ -16,6 +16,13 @@ Stable releases are calculated from the committed public API baselines:
 - packages in the same release may advance independently when their public APIs
   change at different rates.
 
-Every stable release is built and tested from source, recorded in an immutable release manifest, published to nuget.org with a short-lived trusted-publishing credential, verified on the public feed, and tagged as `v<version>` only after publication succeeds.
+Every pull request and push to `main` builds, tests, and packs the repository but
+does not publish packages. A stable release requires an explicit manual run of
+the `Build and publish public packages` workflow from `main` with a requested
+semantic version. The workflow verifies that the requested version satisfies
+the calculated API bump, records the packages in an immutable release manifest,
+publishes them to nuget.org with a short-lived trusted-publishing credential,
+verifies them on the public feed, and tags the source as `v<version>` only after
+publication succeeds.
 
 Development builds use `0.0.0-ci.<run>.<attempt>` prerelease versions and do not influence the stable release sequence.
