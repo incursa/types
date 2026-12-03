@@ -188,7 +188,13 @@ jobs:
 
             unzip -qq "$expected" -d "$expected_dir"
             unzip -qq "$actual" -d "$actual_dir"
+            # NuGet repository signing adds the signature relationship, and a
+            # repeat pack can assign a different generated core-properties
+            # part name. These OPC container details are not package payload.
             rm -f "$expected_dir/.signature.p7s" "$actual_dir/.signature.p7s"
+            rm -f "$expected_dir/_rels/.rels" "$actual_dir/_rels/.rels"
+            rm -rf "$expected_dir/package/services/metadata/core-properties" \
+              "$actual_dir/package/services/metadata/core-properties"
             (cd "$expected_dir" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$expected_manifest"
             (cd "$actual_dir" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$actual_manifest"
             diff -u "$expected_manifest" "$actual_manifest"
@@ -252,7 +258,13 @@ jobs:
 
             unzip -qq "$expected" -d "$expected_dir"
             unzip -qq "$actual" -d "$actual_dir"
+            # NuGet repository signing adds the signature relationship, and a
+            # repeat pack can assign a different generated core-properties
+            # part name. These OPC container details are not package payload.
             rm -f "$expected_dir/.signature.p7s" "$actual_dir/.signature.p7s"
+            rm -f "$expected_dir/_rels/.rels" "$actual_dir/_rels/.rels"
+            rm -rf "$expected_dir/package/services/metadata/core-properties" \
+              "$actual_dir/package/services/metadata/core-properties"
             (cd "$expected_dir" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$expected_manifest"
             (cd "$actual_dir" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$actual_manifest"
             diff -u "$expected_manifest" "$actual_manifest"
